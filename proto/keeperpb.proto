@@ -1,0 +1,17 @@
+syntax = "proto3";
+package keeperpb;
+
+import "gogoproto/gogo.proto";
+
+option (gogoproto.sizer_all) = true;
+option (gogoproto.marshaler_all) = true;
+option (gogoproto.unmarshaler_all) = true;
+
+message Member {
+    // name is the name of the member.
+    string name = 1;
+    // member_id is the unique id of the member.
+    uint64 member_id = 2;
+    repeated string peer_urls = 3;
+    string git_hash = 4;
+}
