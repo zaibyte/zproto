@@ -1,0 +1,30 @@
+syntax = "proto3";
+package metapb;
+
+import "gogoproto/gogo.proto";
+
+option (gogoproto.sizer_all) = true;
+option (gogoproto.marshaler_all) = true;
+option (gogoproto.unmarshaler_all) = true;
+
+enum ZBufState {
+  ZBuf_Up = 0; // In service
+  // The heartbeats of this instance cannot be detected currently, which might be caused by a failure or network interruption.
+  ZBuf_Disconnected = 1;
+  // Keeper does not receive heartbeats from the instance for more than an hour (the time can be configured using max-down-time).
+  // At this time, Keeper adds a replica for the data on this instance.
+  ZBuf_Down = 2;
+  // This instance is shutting down, but is still in service.
+  // It will happen when we set the instance offline, but the box still need it for migrating data.
+  ZBuf_Offline = 3;
+  // This instance is shut down and has no data on it, so the instance can be removed.
+  ZBuf_Tombstone = 4;
+}
+
+enum DiskState {
+  Disk_ReadWrite = 0;
+  Disk_Full = 1;
+  Disk_Broken = 2;
+  Disk_Offline =3;  // See ZBuf_Offline.
+  Disk_Tombstone = 4; // See ZBuf_Tombstone.
+}

@@ -7,11 +7,66 @@ option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
-message Member {
-    // name is the name of the member.
-    string name = 1;
-    // member_id is the unique id of the member.
-    uint64 member_id = 2;
-    repeated string peer_urls = 3;
-    string git_hash = 4;
+service KEEPER {
+    rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
+
+    rpc GetAllZBufs(GetAllZBufsRequest) returns (stream GetAllZBufsResponse) {}
+
+    rpc Heartbeat(stream HeartbeatRequest) returns (stream HeartbeatResponse) {}
+
+    rpc RegionHeartbeat(stream RegionHeartbeatRequest) returns (stream RegionHeartbeatResponse) {}
+
+    rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
+
+    rpc GetAllGroups(GetAllGroupsRequest) returns (stream GetAllGroupsResponse) {}
+}
+
+message RequestHeader {
+    // cluster_id is the ID of the cluster which be sent to.
+    uint64 cluster_id = 1;
+    // sender_id is the ID of the sender server, also nodeID.
+    uint64 sender_id = 2;
+}
+
+message ResponseHeader {
+    // cluster_id is the ID of the cluster which sent the response.
+    uint64 cluster_id = 1;
+    Error error = 2;
+}
+
+message Error {
+    uint32 type = 1;
+    string message = 2;
+}
+
+message GetZBufRequest {
+    RequestHeader header = 1;
+
+    uint32 instance_id = 2;
+}
+
+message ZBuf {
+    uint32 instance_id = 1;
+    string addr = 2;
+    uint32 status = 3;
+}
+
+message GetZBufResponse {
+    ResponseHeader header = 1;
+
+    ZBuf zbuf = 2;
+}
+
+message GetAllZBufsRequest {
+    RequestHeader header = 1;
+}
+
+message GetAllZBufsResponse {
+    ResponseHeader header = 1;
+
+    repeated ZBuf zbufs = 2;
+}
+
+message Group {
+    // TODO capacity & used
 }
