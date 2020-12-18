@@ -7,6 +7,14 @@ option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
+message ZBuf {
+  ZBufState state = 1;
+  uint32 id = 2;
+  string address = 3;
+  // The last heartbeat timestamp of the store.
+  int64 last_heartbeat = 4;
+}
+
 enum ZBufState {
   ZBuf_Up = 0; // In service
   // The heartbeats of this instance cannot be detected currently, which might be caused by a failure or network interruption.
@@ -21,10 +29,44 @@ enum ZBufState {
   ZBuf_Tombstone = 4;
 }
 
+enum DiskType {
+  Disk_NVMe = 0;
+  Disk_Optane = 1;
+  Disk_SATA = 2;
+}
+
+message Disk {
+  DiskState state = 1;
+  uint32 id = 2;
+  uint64 size = 3;
+  uint64 used = 4;
+  DiskType type = 5;
+}
+
 enum DiskState {
   Disk_ReadWrite = 0;
   Disk_Full = 1;
   Disk_Broken = 2;
   Disk_Offline =3;  // See ZBuf_Offline.
   Disk_Tombstone = 4; // See ZBuf_Tombstone.
+}
+
+message Extent {
+  ExtentState state = 1;
+  uint32 id = 2;
+  uint32 seq_id = 3;
+  uint64 size = 4;
+  uint64  used = 5;
+  uint32 version = 6;
+  uint32 obj_count = 7;
+  uint32 disk_id = 8;
+  uint32 instance_id = 9;
+}
+
+enum ExtentState {
+  Extent_ReadWrite = 0;
+  Extent_Full = 1;
+  Extent_Broken = 2;
+  Extent_Offline = 3;
+  Extent_Tombstone = 4;
 }

@@ -2,6 +2,7 @@ syntax = "proto3";
 package keeperpb;
 
 import "gogoproto/gogo.proto";
+import "metapb.proto";
 
 option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
@@ -12,9 +13,9 @@ service KEEPER {
 
     rpc GetAllZBufs(GetAllZBufsRequest) returns (stream GetAllZBufsResponse) {}
 
-    rpc Heartbeat(stream HeartbeatRequest) returns (stream HeartbeatResponse) {}
+    rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
-    rpc RegionHeartbeat(stream RegionHeartbeatRequest) returns (stream RegionHeartbeatResponse) {}
+    rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
 
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
 
@@ -45,16 +46,10 @@ message GetZBufRequest {
     uint32 instance_id = 2;
 }
 
-message ZBuf {
-    uint32 instance_id = 1;
-    string addr = 2;
-    uint32 status = 3;
-}
-
 message GetZBufResponse {
     ResponseHeader header = 1;
 
-    ZBuf zbuf = 2;
+    metapb.ZBuf zbuf = 2;
 }
 
 message GetAllZBufsRequest {
@@ -64,9 +59,36 @@ message GetAllZBufsRequest {
 message GetAllZBufsResponse {
     ResponseHeader header = 1;
 
-    repeated ZBuf zbufs = 2;
+    repeated metapb.ZBuf zbufs = 2;
 }
 
-message Group {
-    // TODO capacity & used
+message ZBufHeartbeatRequest {
+    RequestHeader header = 1;
+    metapb.ZBufState state = 2;
+    string address = 3;
+    repeated metapb.Disk disks = 4;
+}
+
+message CreateExtent {
+    uint32 id = 1;
+    uint32 seq_id = 2;
+    uint32 version = 3;
+    uint32 disk_id = 4;
+}
+
+message ZBufHeartbeatResponse {
+    ResponseHeader header = 1;
+    CreateExtent create_ext = 2;
+}
+
+message ExtentHeartbeatRequest {
+    RequestHeader header = 1;
+    metapb.Extent extent = 2;
+}
+
+message ExtentHeartbeatResponse {
+    ResponseHeader header = 1;
+    uint32 id = 2;
+    uint32 seq_id = 3;
+    metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
 }
