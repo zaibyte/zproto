@@ -92,3 +92,12 @@ message ExtentHeartbeatResponse {
     uint32 seq_id = 3;
     metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
 }
+
+enum JobState {
+    Job_Init = 0;
+    Job_Doing = 1;
+    Job_Failed = 2;
+    Job_Paused = 3;
+    Job_Terminated = 4;
+    Job_Done = 5;
+}
