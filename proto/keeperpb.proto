@@ -69,28 +69,8 @@ message ZBufHeartbeatRequest {
     repeated metapb.Disk disks = 4;
 }
 
-message CreateExtent {
-    uint32 id = 1;
-    uint32 seq_id = 2;
-    uint32 version = 3;
-    uint32 disk_id = 4;
-}
-
 message ZBufHeartbeatResponse {
     ResponseHeader header = 1;
-    CreateExtent create_ext = 2;
-}
-
-message ExtentHeartbeatRequest {
-    RequestHeader header = 1;
-    metapb.Extent extent = 2;
-}
-
-message ExtentHeartbeatResponse {
-    ResponseHeader header = 1;
-    uint32 id = 2;
-    uint32 seq_id = 3;
-    metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
 }
 
 enum JobState {
@@ -101,3 +81,27 @@ enum JobState {
     Job_Terminated = 4;
     Job_Done = 5;
 }
+
+message Job {
+    JobState state = 1;
+    uint64 id = 2;
+    uint64 parent_id = 3;
+    uint32 source_seq_id = 4;
+    uint64 size = 5;
+    uint64 cursor = 6;
+}
+
+message ExtentHeartbeatRequest {
+    RequestHeader header = 1;
+    metapb.Extent extent = 2;
+    Job job = 3;
+}
+
+message ExtentHeartbeatResponse {
+    ResponseHeader header = 1;
+    uint32 id = 2;
+    uint32 seq_id = 3;
+    metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
+    JobState job_state = 5; // We could modify job state if it's needed.
+}
+
