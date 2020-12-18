@@ -105,3 +105,12 @@ message ExtentHeartbeatResponse {
     JobState job_state = 5; // We could modify job state if it's needed.
 }
 
+message GetGroupRequest {
+    RequestHeader header = 1;
+    uint32 id = 2;
+}
+
+message GetGroupResponse {
+    ResponseHeader header = 1;
+    repeated metapb.Extent exts = 2;
+}
