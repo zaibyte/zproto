@@ -64,9 +64,10 @@ message GetAllZBufsResponse {
 
 message ZBufHeartbeatRequest {
     RequestHeader header = 1;
-    metapb.ZBufState state = 2;
-    string address = 3;
-    repeated metapb.Disk disks = 4;
+    uint32 id = 2;
+    metapb.ZBufState state = 3;
+    string address = 4;
+    repeated metapb.Disk disks = 5;
 }
 
 message ZBufHeartbeatResponse {
