@@ -11,7 +11,7 @@ option (gogoproto.unmarshaler_all) = true;
 service KEEPER {
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
 
-    rpc GetAllZBufs(GetAllZBufsRequest) returns (stream GetAllZBufsResponse) {}
+    rpc GetAllZBufs(GetAllZBufsRequest) returns (GetAllZBufsResponse) {}
 
     rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
@@ -19,7 +19,7 @@ service KEEPER {
 
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
 
-    rpc GetAllGroups(GetAllGroupsRequest) returns (stream GetAllGroupsResponse) {}
+    rpc GetAllGroups(GetAllGroupsRequest) returns (GetAllGroupsResponse) {}
 }
 
 message RequestHeader {
