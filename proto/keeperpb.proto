@@ -94,8 +94,9 @@ message Job {
 
 message ExtentHeartbeatRequest {
     RequestHeader header = 1;
-    metapb.Extent extent = 2;
-    Job job = 3;
+    uint32 instance_id = 2;
+    metapb.Extent extent = 3;
+    Job job = 4;
 }
 
 message ExtentHeartbeatResponse {
