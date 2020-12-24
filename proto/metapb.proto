@@ -40,7 +40,7 @@ message Disk {
   uint32 id = 2;
   uint64 size = 3;
   uint64 used = 4;
-  float weight = 5;
+  double weight = 5;
   DiskType type = 6;
 }
 
