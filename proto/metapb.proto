@@ -33,6 +33,7 @@ enum DiskType {
   Disk_NVMe = 0;
   Disk_Optane = 1;
   Disk_SATA = 2;
+  Disk_Unknown = 3;
 }
 
 message Disk {
