@@ -102,7 +102,6 @@ message ExtentHeartbeatRequest {
 message ExtentHeartbeatResponse {
     ResponseHeader header = 1;
     uint32 id = 2;
-    uint32 seq_id = 3;
     metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
     JobState job_state = 5; // We could modify job state if it's needed.
 }
