@@ -74,36 +74,18 @@ message ZBufHeartbeatResponse {
     ResponseHeader header = 1;
 }
 
-enum CloneJobState {
-    CloneJob_Init = 0;
-    CloneJob_Doing = 1;
-    CloneJob_Failed = 2;
-    CloneJob_Paused = 3;
-    CloneJob_Terminated = 4;
-    CloneJob_Done = 5;
-}
-
-message CloneJob {
-    CloneJobState state = 1;
-    uint64 id = 2;
-    uint64 parent_id = 3;
-    uint32 source_ext_id = 4;
-    uint64 size = 5;
-    uint64 cursor = 6;
-}
-
 message ExtentHeartbeatRequest {
     RequestHeader header = 1;
     uint32 instance_id = 2;
     metapb.Extent extent = 3;
-    CloneJob clone_job = 4;
+    metapb.CloneJob clone_job = 4;
 }
 
 message ExtentHeartbeatResponse {
     ResponseHeader header = 1;
     uint32 id = 2;
     metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
-    CloneJobState clone_job_state = 5; // We could modify job state if it's needed.
+    metapb.CloneJobState clone_job_state = 5; // We could modify job state if it's needed.
 }
 
 message GetGroupRequest {

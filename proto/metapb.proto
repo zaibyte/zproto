@@ -71,3 +71,21 @@ enum ExtentState {
   Extent_Offline = 3; // Same as Disk, and one more: when extent is created by job, job is unfinished.
   Extent_Tombstone = 4;
 }
+
+enum CloneJobState {
+  CloneJob_Init = 0;
+  CloneJob_Doing = 1;
+  CloneJob_Failed = 2;
+  CloneJob_Paused = 3;
+  CloneJob_Terminated = 4;
+  CloneJob_Done = 5;
+}
+
+message CloneJob {
+  CloneJobState state = 1;
+  uint64 id = 2;
+  uint64 parent_id = 3;
+  uint32 source_ext_id = 4;
+  uint64 size = 5;
+  uint64 cursor = 6;
+}

@@ -1,5 +1,5 @@
 syntax = "proto3";
-package stmpb;
+package raftpb;
 
 import "gogoproto/gogo.proto";
 
@@ -7,7 +7,7 @@ option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
-// Expression is the expression of STM.
+// Expression is the expression of Raft STM.
 message Expression {
   uint32 scope = 1;
   uint32 action = 2;
