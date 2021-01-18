@@ -92,5 +92,5 @@ message CloneJob {
   uint64 parent_id = 3;
   uint32 source_ext_id = 4;
   uint64 size = 5;
-  uint64 cursor = 6;
+  double progress = 6;
 }
