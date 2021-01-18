@@ -68,6 +68,7 @@ message ZBufHeartbeatRequest {
     metapb.ZBufState state = 3;
     string address = 4;
     repeated metapb.Disk disks = 5;
+    repeated uint32 supported_versions = 6;
 }
 
 message ZBufHeartbeatResponse {
