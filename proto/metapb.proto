@@ -56,12 +56,11 @@ enum DiskState {
 message Extent {
   ExtentState state = 1;
   uint32 id = 2;
-  uint64 size = 4;
-  uint64  used = 5;
-  uint32 version = 6;
-  uint32 obj_count = 7;
-  uint32 disk_id = 8;
-  uint32 instance_id = 9;
+  uint64 size = 3;
+  uint64  used = 4;
+  uint32 version = 5;
+  uint32 disk_id = 6;
+  uint32 instance_id = 7;
 }
 
 enum ExtentState {
