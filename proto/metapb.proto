@@ -72,6 +72,11 @@ enum ExtentState {
   Extent_Tombstone = 4;
 }
 
+enum GroupState {
+  Group_ReadWrite = 0;
+  Group_Sealed = 1; // Can't write.
+}
+
 enum CloneJobState {
   CloneJob_Init = 0;
   CloneJob_Doing = 1;

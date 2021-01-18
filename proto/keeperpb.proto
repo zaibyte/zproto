@@ -95,6 +95,7 @@ message GetGroupRequest {
 
 message Group {
     repeated metapb.Extent exts = 1;
+    metapb.GroupState state = 2;
 }
 
 message GetGroupResponse {
