@@ -44,7 +44,7 @@ func (m *RequestHeader) Reset()         { *m = RequestHeader{} }
 func (m *RequestHeader) String() string { return proto.CompactTextString(m) }
 func (*RequestHeader) ProtoMessage()    {}
 func (*RequestHeader) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{0}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{0}
 }
 func (m *RequestHeader) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -100,7 +100,7 @@ func (m *ResponseHeader) Reset()         { *m = ResponseHeader{} }
 func (m *ResponseHeader) String() string { return proto.CompactTextString(m) }
 func (*ResponseHeader) ProtoMessage()    {}
 func (*ResponseHeader) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{1}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{1}
 }
 func (m *ResponseHeader) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -155,7 +155,7 @@ func (m *Error) Reset()         { *m = Error{} }
 func (m *Error) String() string { return proto.CompactTextString(m) }
 func (*Error) ProtoMessage()    {}
 func (*Error) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{2}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{2}
 }
 func (m *Error) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -210,7 +210,7 @@ func (m *GetZBufRequest) Reset()         { *m = GetZBufRequest{} }
 func (m *GetZBufRequest) String() string { return proto.CompactTextString(m) }
 func (*GetZBufRequest) ProtoMessage()    {}
 func (*GetZBufRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{3}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{3}
 }
 func (m *GetZBufRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -265,7 +265,7 @@ func (m *GetZBufResponse) Reset()         { *m = GetZBufResponse{} }
 func (m *GetZBufResponse) String() string { return proto.CompactTextString(m) }
 func (*GetZBufResponse) ProtoMessage()    {}
 func (*GetZBufResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{4}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{4}
 }
 func (m *GetZBufResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -319,7 +319,7 @@ func (m *GetAllZBufsRequest) Reset()         { *m = GetAllZBufsRequest{} }
 func (m *GetAllZBufsRequest) String() string { return proto.CompactTextString(m) }
 func (*GetAllZBufsRequest) ProtoMessage()    {}
 func (*GetAllZBufsRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{5}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{5}
 }
 func (m *GetAllZBufsRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -367,7 +367,7 @@ func (m *GetAllZBufsResponse) Reset()         { *m = GetAllZBufsResponse{} }
 func (m *GetAllZBufsResponse) String() string { return proto.CompactTextString(m) }
 func (*GetAllZBufsResponse) ProtoMessage()    {}
 func (*GetAllZBufsResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{6}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{6}
 }
 func (m *GetAllZBufsResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -426,7 +426,7 @@ func (m *ZBufHeartbeatRequest) Reset()         { *m = ZBufHeartbeatRequest{} }
 func (m *ZBufHeartbeatRequest) String() string { return proto.CompactTextString(m) }
 func (*ZBufHeartbeatRequest) ProtoMessage()    {}
 func (*ZBufHeartbeatRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{7}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{7}
 }
 func (m *ZBufHeartbeatRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -508,7 +508,7 @@ func (m *ZBufHeartbeatResponse) Reset()         { *m = ZBufHeartbeatResponse{} }
 func (m *ZBufHeartbeatResponse) String() string { return proto.CompactTextString(m) }
 func (*ZBufHeartbeatResponse) ProtoMessage()    {}
 func (*ZBufHeartbeatResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{8}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{8}
 }
 func (m *ZBufHeartbeatResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -558,7 +558,7 @@ func (m *ExtentHeartbeatRequest) Reset()         { *m = ExtentHeartbeatRequest{}
 func (m *ExtentHeartbeatRequest) String() string { return proto.CompactTextString(m) }
 func (*ExtentHeartbeatRequest) ProtoMessage()    {}
 func (*ExtentHeartbeatRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{9}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{9}
 }
 func (m *ExtentHeartbeatRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -629,7 +629,7 @@ func (m *ExtentHeartbeatResponse) Reset()         { *m = ExtentHeartbeatResponse
 func (m *ExtentHeartbeatResponse) String() string { return proto.CompactTextString(m) }
 func (*ExtentHeartbeatResponse) ProtoMessage()    {}
 func (*ExtentHeartbeatResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{10}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{10}
 }
 func (m *ExtentHeartbeatResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -698,7 +698,7 @@ func (m *GetGroupRequest) Reset()         { *m = GetGroupRequest{} }
 func (m *GetGroupRequest) String() string { return proto.CompactTextString(m) }
 func (*GetGroupRequest) ProtoMessage()    {}
 func (*GetGroupRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{11}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{11}
 }
 func (m *GetGroupRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -753,7 +753,7 @@ func (m *Group) Reset()         { *m = Group{} }
 func (m *Group) String() string { return proto.CompactTextString(m) }
 func (*Group) ProtoMessage()    {}
 func (*Group) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{12}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{12}
 }
 func (m *Group) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -808,7 +808,7 @@ func (m *GetGroupResponse) Reset()         { *m = GetGroupResponse{} }
 func (m *GetGroupResponse) String() string { return proto.CompactTextString(m) }
 func (*GetGroupResponse) ProtoMessage()    {}
 func (*GetGroupResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{13}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{13}
 }
 func (m *GetGroupResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -862,7 +862,7 @@ func (m *GetAllGroupsRequest) Reset()         { *m = GetAllGroupsRequest{} }
 func (m *GetAllGroupsRequest) String() string { return proto.CompactTextString(m) }
 func (*GetAllGroupsRequest) ProtoMessage()    {}
 func (*GetAllGroupsRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{14}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{14}
 }
 func (m *GetAllGroupsRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -910,7 +910,7 @@ func (m *GetAllGroupsResponse) Reset()         { *m = GetAllGroupsResponse{} }
 func (m *GetAllGroupsResponse) String() string { return proto.CompactTextString(m) }
 func (*GetAllGroupsResponse) ProtoMessage()    {}
 func (*GetAllGroupsResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_1a0ad861f3601323, []int{15}
+	return fileDescriptor_keeperpb_724a72df1a5d95ce, []int{15}
 }
 func (m *GetAllGroupsResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -4279,9 +4279,9 @@ var (
 	ErrIntOverflowKeeperpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("keeperpb.proto", fileDescriptor_keeperpb_1a0ad861f3601323) }
+func init() { proto.RegisterFile("keeperpb.proto", fileDescriptor_keeperpb_724a72df1a5d95ce) }
 
-var fileDescriptor_keeperpb_1a0ad861f3601323 = []byte{
+var fileDescriptor_keeperpb_724a72df1a5d95ce = []byte{
 	// 813 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x56, 0x4d, 0x6f, 0xeb, 0x44,
 	0x14, 0xad, 0x93, 0x38, 0x4d, 0x6e, 0x9a, 0x8f, 0x4e, 0x5b, 0x6a, 0x0c, 0x4d, 0xc3, 0x48, 0x85,
