@@ -70,6 +70,7 @@ enum ExtentState {
   Extent_Broken = 2;
   Extent_Offline = 3; // Same as Disk, and one more: when extent is created by job, job is unfinished.
   Extent_Tombstone = 4;
+  Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
 }
 
 enum GroupState {
