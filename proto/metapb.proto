@@ -92,7 +92,7 @@ message CloneJob {
   CloneJobState state = 1;
   uint64 id = 2;
   uint64 parent_id = 3;
-  uint32 source_ext_id = 4;
-  uint64 size = 5;
-  double progress = 6;
+  uint64 size = 4;
+  uint64 obj_cnt = 5;
+  uint64 done_cnt = 6;
 }
