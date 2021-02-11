@@ -68,9 +68,10 @@ enum ExtentState {
   Extent_ReadWrite = 0;
   Extent_Full = 1;
   Extent_Broken = 2;
-  Extent_Offline = 3; // Same as Disk, and one more: when extent is created by job, job is unfinished.
-  Extent_Tombstone = 4;
-  Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
+  Extent_Offline = 3; // When extent is created by clone job as destination, job is unfinished.
+  Extent_Sealed = 4;  // When there is an offline extent, other healthy extents will become sealed.
+  Extent_Tombstone = 5;
+  Extent_Ghost = 6; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
 }
 
 enum GroupState {
