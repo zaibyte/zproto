@@ -20,7 +20,7 @@ enum ZBufState {
   // The heartbeats of this instance cannot be detected currently, which might be caused by a failure or network interruption.
   ZBuf_Disconnected = 1;
   // Keeper does not receive heartbeats from the instance for more than an hour (the time can be configured using max-down-time).
-  // At this time, Keeper adds a replica for the data on this instance.
+  // At this time, Keeper adds a replica for the data on this instance(Won't trigger replica by default).
   ZBuf_Down = 2;
   // This instance is shutting down, but is still in service.
   // It will happen when we set the instance offline, but the box still need it for migrating data.
@@ -68,11 +68,9 @@ enum ExtentState {
   Extent_ReadWrite = 0;
   Extent_Full = 1;
   Extent_Broken = 2;
-  Extent_Offline = 3;
-  Extent_Sealed = 4;  // When there is an offline extent, other healthy extents will become sealed.
-  Extent_Clone = 5; // Clone destination.
-  Extent_Tombstone = 6;
-  Extent_Ghost = 7; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
+  Extent_Sealed = 3;  // When there is an unhealthy extent, other healthy extents will become sealed.
+  Extent_Clone = 4; // Clone destination.
+  Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
 }
 
 enum GroupState {
