@@ -94,4 +94,5 @@ message CloneJob {
   uint64 size = 4;
   uint64 obj_cnt = 5;
   uint64 done_cnt = 6;
+  uint64 oids_oid = 7;
 }
