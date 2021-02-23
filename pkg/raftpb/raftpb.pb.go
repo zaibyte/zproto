@@ -39,7 +39,7 @@ func (m *Expression) Reset()         { *m = Expression{} }
 func (m *Expression) String() string { return proto.CompactTextString(m) }
 func (*Expression) ProtoMessage()    {}
 func (*Expression) Descriptor() ([]byte, []int) {
-	return fileDescriptor_raftpb_89de589b54679e7d, []int{0}
+	return fileDescriptor_raftpb_f9574ab810a9ee0c, []int{0}
 }
 func (m *Expression) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -443,9 +443,9 @@ var (
 	ErrIntOverflowRaftpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("raftpb.proto", fileDescriptor_raftpb_89de589b54679e7d) }
+func init() { proto.RegisterFile("raftpb.proto", fileDescriptor_raftpb_f9574ab810a9ee0c) }
 
-var fileDescriptor_raftpb_89de589b54679e7d = []byte{
+var fileDescriptor_raftpb_f9574ab810a9ee0c = []byte{
 	// 154 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0xe2, 0x29, 0x4a, 0x4c, 0x2b,
 	0x29, 0x48, 0xd2, 0x2b, 0x28, 0xca, 0x2f, 0xc9, 0x17, 0x62, 0x83, 0xf0, 0xa4, 0x44, 0xd2, 0xf3,
