@@ -12,7 +12,7 @@ service KEEPER {
 
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
 
-    rpc GetAllZBufs(GetAllZBufsRequest) returns (stream GetAllZBufsResponse) {}
+    rpc GetAllZBufs(RequestHeader) returns (stream GetAllZBufsResponse) {}
 
     rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
@@ -55,10 +55,6 @@ message GetZBufResponse {
     ResponseHeader header = 1;
 
     metapb.ZBuf zbuf = 2;
-}
-
-message GetAllZBufsRequest {
-    RequestHeader header = 1;
 }
 
 message GetAllZBufsResponse {
