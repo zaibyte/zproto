@@ -61,7 +61,7 @@ func (x ZBufState) String() string {
 	return proto.EnumName(ZBufState_name, int32(x))
 }
 func (ZBufState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{0}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{0}
 }
 
 type DiskType int32
@@ -90,7 +90,7 @@ func (x DiskType) String() string {
 	return proto.EnumName(DiskType_name, int32(x))
 }
 func (DiskType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{1}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{1}
 }
 
 type DiskState int32
@@ -122,7 +122,7 @@ func (x DiskState) String() string {
 	return proto.EnumName(DiskState_name, int32(x))
 }
 func (DiskState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{2}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{2}
 }
 
 type ExtentState int32
@@ -157,7 +157,7 @@ func (x ExtentState) String() string {
 	return proto.EnumName(ExtentState_name, int32(x))
 }
 func (ExtentState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{3}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{3}
 }
 
 type GroupState int32
@@ -180,7 +180,7 @@ func (x GroupState) String() string {
 	return proto.EnumName(GroupState_name, int32(x))
 }
 func (GroupState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{4}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{4}
 }
 
 type CloneJobState int32
@@ -212,7 +212,7 @@ func (x CloneJobState) String() string {
 	return proto.EnumName(CloneJobState_name, int32(x))
 }
 func (CloneJobState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{5}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{5}
 }
 
 type ZBuf struct {
@@ -230,7 +230,7 @@ func (m *ZBuf) Reset()         { *m = ZBuf{} }
 func (m *ZBuf) String() string { return proto.CompactTextString(m) }
 func (*ZBuf) ProtoMessage()    {}
 func (*ZBuf) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{0}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{0}
 }
 func (m *ZBuf) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -303,7 +303,7 @@ func (m *Disk) Reset()         { *m = Disk{} }
 func (m *Disk) String() string { return proto.CompactTextString(m) }
 func (*Disk) ProtoMessage()    {}
 func (*Disk) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{1}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{1}
 }
 func (m *Disk) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -391,7 +391,7 @@ func (m *Extent) Reset()         { *m = Extent{} }
 func (m *Extent) String() string { return proto.CompactTextString(m) }
 func (*Extent) ProtoMessage()    {}
 func (*Extent) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{2}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{2}
 }
 func (m *Extent) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -487,7 +487,7 @@ func (m *CloneJob) Reset()         { *m = CloneJob{} }
 func (m *CloneJob) String() string { return proto.CompactTextString(m) }
 func (*CloneJob) ProtoMessage()    {}
 func (*CloneJob) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_6e442cdbf8f2a633, []int{3}
+	return fileDescriptor_metapb_c3b6e9bf044e02d7, []int{3}
 }
 func (m *CloneJob) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1721,9 +1721,9 @@ var (
 	ErrIntOverflowMetapb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("metapb.proto", fileDescriptor_metapb_6e442cdbf8f2a633) }
+func init() { proto.RegisterFile("metapb.proto", fileDescriptor_metapb_c3b6e9bf044e02d7) }
 
-var fileDescriptor_metapb_6e442cdbf8f2a633 = []byte{
+var fileDescriptor_metapb_c3b6e9bf044e02d7 = []byte{
 	// 711 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x94, 0x54, 0xdf, 0x6e, 0xd3, 0x3e,
 	0x18, 0xad, 0xdb, 0xf4, 0xdf, 0xd7, 0xb5, 0xf3, 0xbc, 0xed, 0xf7, 0x0b, 0x4c, 0x2a, 0x55, 0x05,
