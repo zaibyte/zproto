@@ -9,7 +9,6 @@ option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
 service KEEPER {
-    rpc GetClusterID(RequestHeader) returns (ResponseHeader) {}
 
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
 
