@@ -62,6 +62,7 @@ message GetMemberResponse {
     ResponseHeader header = 1;
     map<uint64, string> members = 2;
     uint64 leader = 3;
+    bool has_leader = 4;
 }
 
 message GetZBufRequest {
