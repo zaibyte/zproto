@@ -14,6 +14,8 @@ service KEEPER {
     // RequestHeader's cluster_id could be empty.
     rpc GetInfo(RequestHeader) returns (ResponseHeader) {}
 
+    rpc GetLeader(ResponseHeader) returns (GetLeaderResponse) {}
+
     rpc GetMembers(RequestHeader) returns (GetMemberResponse) {}
 
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
@@ -49,6 +51,11 @@ message ResponseHeader {
 message Error {
     uint32 type = 1;
     string message = 2;
+}
+
+message GetLeaderResponse {
+    ResponseHeader header = 1;
+    uint64 id = 2;
 }
 
 message GetMemberResponse {
