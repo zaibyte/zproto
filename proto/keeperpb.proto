@@ -10,6 +10,10 @@ option (gogoproto.unmarshaler_all) = true;
 
 service KEEPER {
 
+    // GetInfo gets Keeper cluster basic info.
+    // RequestHeader's cluster_id could be empty.
+    rpc GetInfo(RequestHeader) returns (ResponseHeader) {}
+
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
 
     rpc GetAllZBufs(RequestHeader) returns (stream GetZBufResponse) {}
