@@ -49,12 +49,6 @@ message ResponseHeader {
     uint64 box_id = 1;
     // cluster_id is the ID of the cluster which sent the response.
     uint64 cluster_id = 2;
-    Error error = 3;
-}
-
-message Error {
-    uint32 type = 1;
-    string message = 2;
 }
 
 message GetLeaderResponse {
