@@ -31,6 +31,8 @@ service KEEPER {
     rpc GetAllGroups(ResponseHeader) returns (GetGroupsResponse) {}
 
     rpc GetWritableGroups(GetWritableGroupRequest) returns (GetGroupsResponse) {}
+
+    rpc DeleteObjs(DeleteObjsRequest) returns (ResponseHeader) {}
 }
 
 message RequestHeader {
@@ -134,4 +136,9 @@ message GetGroupsResponse {
 message GetWritableGroupRequest {
     RequestHeader header = 1;
     uint32 cnt = 2;
+}
+
+message DeleteObjsRequest {
+    RequestHeader header = 1;
+    repeated uint64 oids = 2;
 }
