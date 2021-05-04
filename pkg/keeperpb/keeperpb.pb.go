@@ -46,7 +46,7 @@ func (m *RequestHeader) Reset()         { *m = RequestHeader{} }
 func (m *RequestHeader) String() string { return proto.CompactTextString(m) }
 func (*RequestHeader) ProtoMessage()    {}
 func (*RequestHeader) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{0}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{0}
 }
 func (m *RequestHeader) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -111,7 +111,7 @@ func (m *ResponseHeader) Reset()         { *m = ResponseHeader{} }
 func (m *ResponseHeader) String() string { return proto.CompactTextString(m) }
 func (*ResponseHeader) ProtoMessage()    {}
 func (*ResponseHeader) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{1}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{1}
 }
 func (m *ResponseHeader) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -173,7 +173,7 @@ func (m *Error) Reset()         { *m = Error{} }
 func (m *Error) String() string { return proto.CompactTextString(m) }
 func (*Error) ProtoMessage()    {}
 func (*Error) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{2}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{2}
 }
 func (m *Error) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -228,7 +228,7 @@ func (m *GetLeaderResponse) Reset()         { *m = GetLeaderResponse{} }
 func (m *GetLeaderResponse) String() string { return proto.CompactTextString(m) }
 func (*GetLeaderResponse) ProtoMessage()    {}
 func (*GetLeaderResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{3}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{3}
 }
 func (m *GetLeaderResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -285,7 +285,7 @@ func (m *GetMemberResponse) Reset()         { *m = GetMemberResponse{} }
 func (m *GetMemberResponse) String() string { return proto.CompactTextString(m) }
 func (*GetMemberResponse) ProtoMessage()    {}
 func (*GetMemberResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{4}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{4}
 }
 func (m *GetMemberResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -354,7 +354,7 @@ func (m *GetZBufRequest) Reset()         { *m = GetZBufRequest{} }
 func (m *GetZBufRequest) String() string { return proto.CompactTextString(m) }
 func (*GetZBufRequest) ProtoMessage()    {}
 func (*GetZBufRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{5}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{5}
 }
 func (m *GetZBufRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -409,7 +409,7 @@ func (m *GetZBufResponse) Reset()         { *m = GetZBufResponse{} }
 func (m *GetZBufResponse) String() string { return proto.CompactTextString(m) }
 func (*GetZBufResponse) ProtoMessage()    {}
 func (*GetZBufResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{6}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{6}
 }
 func (m *GetZBufResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -452,6 +452,61 @@ func (m *GetZBufResponse) GetZbuf() *metapb.ZBuf {
 	return nil
 }
 
+type GetAllZbufResponse struct {
+	Header               *ResponseHeader `protobuf:"bytes,1,opt,name=header" json:"header,omitempty"`
+	Zbufs                []*metapb.ZBuf  `protobuf:"bytes,2,rep,name=zbufs" json:"zbufs,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}        `json:"-"`
+	XXX_unrecognized     []byte          `json:"-"`
+	XXX_sizecache        int32           `json:"-"`
+}
+
+func (m *GetAllZbufResponse) Reset()         { *m = GetAllZbufResponse{} }
+func (m *GetAllZbufResponse) String() string { return proto.CompactTextString(m) }
+func (*GetAllZbufResponse) ProtoMessage()    {}
+func (*GetAllZbufResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{7}
+}
+func (m *GetAllZbufResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *GetAllZbufResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_GetAllZbufResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalTo(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (dst *GetAllZbufResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_GetAllZbufResponse.Merge(dst, src)
+}
+func (m *GetAllZbufResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *GetAllZbufResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_GetAllZbufResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_GetAllZbufResponse proto.InternalMessageInfo
+
+func (m *GetAllZbufResponse) GetHeader() *ResponseHeader {
+	if m != nil {
+		return m.Header
+	}
+	return nil
+}
+
+func (m *GetAllZbufResponse) GetZbufs() []*metapb.ZBuf {
+	if m != nil {
+		return m.Zbufs
+	}
+	return nil
+}
+
 type ZBufHeartbeatRequest struct {
 	Header               *RequestHeader   `protobuf:"bytes,1,opt,name=header" json:"header,omitempty"`
 	Id                   uint32           `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
@@ -468,7 +523,7 @@ func (m *ZBufHeartbeatRequest) Reset()         { *m = ZBufHeartbeatRequest{} }
 func (m *ZBufHeartbeatRequest) String() string { return proto.CompactTextString(m) }
 func (*ZBufHeartbeatRequest) ProtoMessage()    {}
 func (*ZBufHeartbeatRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{7}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{8}
 }
 func (m *ZBufHeartbeatRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -550,7 +605,7 @@ func (m *ZBufHeartbeatResponse) Reset()         { *m = ZBufHeartbeatResponse{} }
 func (m *ZBufHeartbeatResponse) String() string { return proto.CompactTextString(m) }
 func (*ZBufHeartbeatResponse) ProtoMessage()    {}
 func (*ZBufHeartbeatResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{8}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{9}
 }
 func (m *ZBufHeartbeatResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -600,7 +655,7 @@ func (m *ExtentHeartbeatRequest) Reset()         { *m = ExtentHeartbeatRequest{}
 func (m *ExtentHeartbeatRequest) String() string { return proto.CompactTextString(m) }
 func (*ExtentHeartbeatRequest) ProtoMessage()    {}
 func (*ExtentHeartbeatRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{9}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{10}
 }
 func (m *ExtentHeartbeatRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -671,7 +726,7 @@ func (m *ExtentHeartbeatResponse) Reset()         { *m = ExtentHeartbeatResponse
 func (m *ExtentHeartbeatResponse) String() string { return proto.CompactTextString(m) }
 func (*ExtentHeartbeatResponse) ProtoMessage()    {}
 func (*ExtentHeartbeatResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{10}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{11}
 }
 func (m *ExtentHeartbeatResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -740,7 +795,7 @@ func (m *GetGroupRequest) Reset()         { *m = GetGroupRequest{} }
 func (m *GetGroupRequest) String() string { return proto.CompactTextString(m) }
 func (*GetGroupRequest) ProtoMessage()    {}
 func (*GetGroupRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{11}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{12}
 }
 func (m *GetGroupRequest) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -795,7 +850,7 @@ func (m *Group) Reset()         { *m = Group{} }
 func (m *Group) String() string { return proto.CompactTextString(m) }
 func (*Group) ProtoMessage()    {}
 func (*Group) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{12}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{13}
 }
 func (m *Group) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -850,7 +905,7 @@ func (m *GetGroupResponse) Reset()         { *m = GetGroupResponse{} }
 func (m *GetGroupResponse) String() string { return proto.CompactTextString(m) }
 func (*GetGroupResponse) ProtoMessage()    {}
 func (*GetGroupResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{13}
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{14}
 }
 func (m *GetGroupResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -893,25 +948,26 @@ func (m *GetGroupResponse) GetGroup() *Group {
 	return nil
 }
 
-type GetAllGroupsRequest struct {
-	Header               *RequestHeader `protobuf:"bytes,1,opt,name=header" json:"header,omitempty"`
-	XXX_NoUnkeyedLiteral struct{}       `json:"-"`
-	XXX_unrecognized     []byte         `json:"-"`
-	XXX_sizecache        int32          `json:"-"`
+type GetGroupsResponse struct {
+	Header               *ResponseHeader `protobuf:"bytes,1,opt,name=header" json:"header,omitempty"`
+	Groups               []*Group        `protobuf:"bytes,2,rep,name=groups" json:"groups,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}        `json:"-"`
+	XXX_unrecognized     []byte          `json:"-"`
+	XXX_sizecache        int32           `json:"-"`
 }
 
-func (m *GetAllGroupsRequest) Reset()         { *m = GetAllGroupsRequest{} }
-func (m *GetAllGroupsRequest) String() string { return proto.CompactTextString(m) }
-func (*GetAllGroupsRequest) ProtoMessage()    {}
-func (*GetAllGroupsRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_keeperpb_956f62cf8fd0c4c3, []int{14}
+func (m *GetGroupsResponse) Reset()         { *m = GetGroupsResponse{} }
+func (m *GetGroupsResponse) String() string { return proto.CompactTextString(m) }
+func (*GetGroupsResponse) ProtoMessage()    {}
+func (*GetGroupsResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{15}
 }
-func (m *GetAllGroupsRequest) XXX_Unmarshal(b []byte) error {
+func (m *GetGroupsResponse) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
 }
-func (m *GetAllGroupsRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+func (m *GetGroupsResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 	if deterministic {
-		return xxx_messageInfo_GetAllGroupsRequest.Marshal(b, m, deterministic)
+		return xxx_messageInfo_GetGroupsResponse.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
 		n, err := m.MarshalTo(b)
@@ -921,23 +977,85 @@ func (m *GetAllGroupsRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte,
 		return b[:n], nil
 	}
 }
-func (dst *GetAllGroupsRequest) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_GetAllGroupsRequest.Merge(dst, src)
+func (dst *GetGroupsResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_GetGroupsResponse.Merge(dst, src)
 }
-func (m *GetAllGroupsRequest) XXX_Size() int {
+func (m *GetGroupsResponse) XXX_Size() int {
 	return m.Size()
 }
-func (m *GetAllGroupsRequest) XXX_DiscardUnknown() {
-	xxx_messageInfo_GetAllGroupsRequest.DiscardUnknown(m)
+func (m *GetGroupsResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_GetGroupsResponse.DiscardUnknown(m)
 }
 
-var xxx_messageInfo_GetAllGroupsRequest proto.InternalMessageInfo
+var xxx_messageInfo_GetGroupsResponse proto.InternalMessageInfo
 
-func (m *GetAllGroupsRequest) GetHeader() *RequestHeader {
+func (m *GetGroupsResponse) GetHeader() *ResponseHeader {
 	if m != nil {
 		return m.Header
 	}
 	return nil
+}
+
+func (m *GetGroupsResponse) GetGroups() []*Group {
+	if m != nil {
+		return m.Groups
+	}
+	return nil
+}
+
+type GetWritableGroupRequest struct {
+	Header               *RequestHeader `protobuf:"bytes,1,opt,name=header" json:"header,omitempty"`
+	Cnt                  uint32         `protobuf:"varint,2,opt,name=cnt,proto3" json:"cnt,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}       `json:"-"`
+	XXX_unrecognized     []byte         `json:"-"`
+	XXX_sizecache        int32          `json:"-"`
+}
+
+func (m *GetWritableGroupRequest) Reset()         { *m = GetWritableGroupRequest{} }
+func (m *GetWritableGroupRequest) String() string { return proto.CompactTextString(m) }
+func (*GetWritableGroupRequest) ProtoMessage()    {}
+func (*GetWritableGroupRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_keeperpb_753331a702998d4d, []int{16}
+}
+func (m *GetWritableGroupRequest) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *GetWritableGroupRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_GetWritableGroupRequest.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalTo(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (dst *GetWritableGroupRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_GetWritableGroupRequest.Merge(dst, src)
+}
+func (m *GetWritableGroupRequest) XXX_Size() int {
+	return m.Size()
+}
+func (m *GetWritableGroupRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_GetWritableGroupRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_GetWritableGroupRequest proto.InternalMessageInfo
+
+func (m *GetWritableGroupRequest) GetHeader() *RequestHeader {
+	if m != nil {
+		return m.Header
+	}
+	return nil
+}
+
+func (m *GetWritableGroupRequest) GetCnt() uint32 {
+	if m != nil {
+		return m.Cnt
+	}
+	return 0
 }
 
 func init() {
@@ -949,6 +1067,7 @@ func init() {
 	proto.RegisterMapType((map[uint64]string)(nil), "keeperpb.GetMemberResponse.MembersEntry")
 	proto.RegisterType((*GetZBufRequest)(nil), "keeperpb.GetZBufRequest")
 	proto.RegisterType((*GetZBufResponse)(nil), "keeperpb.GetZBufResponse")
+	proto.RegisterType((*GetAllZbufResponse)(nil), "keeperpb.GetAllZbufResponse")
 	proto.RegisterType((*ZBufHeartbeatRequest)(nil), "keeperpb.ZBufHeartbeatRequest")
 	proto.RegisterType((*ZBufHeartbeatResponse)(nil), "keeperpb.ZBufHeartbeatResponse")
 	proto.RegisterType((*ExtentHeartbeatRequest)(nil), "keeperpb.ExtentHeartbeatRequest")
@@ -956,7 +1075,8 @@ func init() {
 	proto.RegisterType((*GetGroupRequest)(nil), "keeperpb.GetGroupRequest")
 	proto.RegisterType((*Group)(nil), "keeperpb.Group")
 	proto.RegisterType((*GetGroupResponse)(nil), "keeperpb.GetGroupResponse")
-	proto.RegisterType((*GetAllGroupsRequest)(nil), "keeperpb.GetAllGroupsRequest")
+	proto.RegisterType((*GetGroupsResponse)(nil), "keeperpb.GetGroupsResponse")
+	proto.RegisterType((*GetWritableGroupRequest)(nil), "keeperpb.GetWritableGroupRequest")
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -976,11 +1096,12 @@ type KEEPERClient interface {
 	GetLeader(ctx context.Context, in *ResponseHeader, opts ...grpc.CallOption) (*GetLeaderResponse, error)
 	GetMembers(ctx context.Context, in *RequestHeader, opts ...grpc.CallOption) (*GetMemberResponse, error)
 	GetZBuf(ctx context.Context, in *GetZBufRequest, opts ...grpc.CallOption) (*GetZBufResponse, error)
-	GetAllZBufs(ctx context.Context, in *RequestHeader, opts ...grpc.CallOption) (KEEPER_GetAllZBufsClient, error)
+	GetAllZBufs(ctx context.Context, in *RequestHeader, opts ...grpc.CallOption) (*GetAllZbufResponse, error)
 	ZBufHeartbeat(ctx context.Context, in *ZBufHeartbeatRequest, opts ...grpc.CallOption) (*ZBufHeartbeatResponse, error)
 	ExtentHeartbeat(ctx context.Context, opts ...grpc.CallOption) (KEEPER_ExtentHeartbeatClient, error)
 	GetGroup(ctx context.Context, in *GetGroupRequest, opts ...grpc.CallOption) (*GetGroupResponse, error)
-	GetAllGroups(ctx context.Context, in *GetAllGroupsRequest, opts ...grpc.CallOption) (KEEPER_GetAllGroupsClient, error)
+	GetAllGroups(ctx context.Context, in *ResponseHeader, opts ...grpc.CallOption) (*GetGroupsResponse, error)
+	GetWritableGroups(ctx context.Context, in *GetWritableGroupRequest, opts ...grpc.CallOption) (*GetGroupsResponse, error)
 }
 
 type kEEPERClient struct {
@@ -1027,36 +1148,13 @@ func (c *kEEPERClient) GetZBuf(ctx context.Context, in *GetZBufRequest, opts ...
 	return out, nil
 }
 
-func (c *kEEPERClient) GetAllZBufs(ctx context.Context, in *RequestHeader, opts ...grpc.CallOption) (KEEPER_GetAllZBufsClient, error) {
-	stream, err := c.cc.NewStream(ctx, &_KEEPER_serviceDesc.Streams[0], "/keeperpb.KEEPER/GetAllZBufs", opts...)
+func (c *kEEPERClient) GetAllZBufs(ctx context.Context, in *RequestHeader, opts ...grpc.CallOption) (*GetAllZbufResponse, error) {
+	out := new(GetAllZbufResponse)
+	err := c.cc.Invoke(ctx, "/keeperpb.KEEPER/GetAllZBufs", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &kEEPERGetAllZBufsClient{stream}
-	if err := x.ClientStream.SendMsg(in); err != nil {
-		return nil, err
-	}
-	if err := x.ClientStream.CloseSend(); err != nil {
-		return nil, err
-	}
-	return x, nil
-}
-
-type KEEPER_GetAllZBufsClient interface {
-	Recv() (*GetZBufResponse, error)
-	grpc.ClientStream
-}
-
-type kEEPERGetAllZBufsClient struct {
-	grpc.ClientStream
-}
-
-func (x *kEEPERGetAllZBufsClient) Recv() (*GetZBufResponse, error) {
-	m := new(GetZBufResponse)
-	if err := x.ClientStream.RecvMsg(m); err != nil {
-		return nil, err
-	}
-	return m, nil
+	return out, nil
 }
 
 func (c *kEEPERClient) ZBufHeartbeat(ctx context.Context, in *ZBufHeartbeatRequest, opts ...grpc.CallOption) (*ZBufHeartbeatResponse, error) {
@@ -1069,7 +1167,7 @@ func (c *kEEPERClient) ZBufHeartbeat(ctx context.Context, in *ZBufHeartbeatReque
 }
 
 func (c *kEEPERClient) ExtentHeartbeat(ctx context.Context, opts ...grpc.CallOption) (KEEPER_ExtentHeartbeatClient, error) {
-	stream, err := c.cc.NewStream(ctx, &_KEEPER_serviceDesc.Streams[1], "/keeperpb.KEEPER/ExtentHeartbeat", opts...)
+	stream, err := c.cc.NewStream(ctx, &_KEEPER_serviceDesc.Streams[0], "/keeperpb.KEEPER/ExtentHeartbeat", opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1108,36 +1206,22 @@ func (c *kEEPERClient) GetGroup(ctx context.Context, in *GetGroupRequest, opts .
 	return out, nil
 }
 
-func (c *kEEPERClient) GetAllGroups(ctx context.Context, in *GetAllGroupsRequest, opts ...grpc.CallOption) (KEEPER_GetAllGroupsClient, error) {
-	stream, err := c.cc.NewStream(ctx, &_KEEPER_serviceDesc.Streams[2], "/keeperpb.KEEPER/GetAllGroups", opts...)
+func (c *kEEPERClient) GetAllGroups(ctx context.Context, in *ResponseHeader, opts ...grpc.CallOption) (*GetGroupsResponse, error) {
+	out := new(GetGroupsResponse)
+	err := c.cc.Invoke(ctx, "/keeperpb.KEEPER/GetAllGroups", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
-	x := &kEEPERGetAllGroupsClient{stream}
-	if err := x.ClientStream.SendMsg(in); err != nil {
-		return nil, err
-	}
-	if err := x.ClientStream.CloseSend(); err != nil {
-		return nil, err
-	}
-	return x, nil
+	return out, nil
 }
 
-type KEEPER_GetAllGroupsClient interface {
-	Recv() (*GetGroupResponse, error)
-	grpc.ClientStream
-}
-
-type kEEPERGetAllGroupsClient struct {
-	grpc.ClientStream
-}
-
-func (x *kEEPERGetAllGroupsClient) Recv() (*GetGroupResponse, error) {
-	m := new(GetGroupResponse)
-	if err := x.ClientStream.RecvMsg(m); err != nil {
+func (c *kEEPERClient) GetWritableGroups(ctx context.Context, in *GetWritableGroupRequest, opts ...grpc.CallOption) (*GetGroupsResponse, error) {
+	out := new(GetGroupsResponse)
+	err := c.cc.Invoke(ctx, "/keeperpb.KEEPER/GetWritableGroups", in, out, opts...)
+	if err != nil {
 		return nil, err
 	}
-	return m, nil
+	return out, nil
 }
 
 // Server API for KEEPER service
@@ -1149,11 +1233,12 @@ type KEEPERServer interface {
 	GetLeader(context.Context, *ResponseHeader) (*GetLeaderResponse, error)
 	GetMembers(context.Context, *RequestHeader) (*GetMemberResponse, error)
 	GetZBuf(context.Context, *GetZBufRequest) (*GetZBufResponse, error)
-	GetAllZBufs(*RequestHeader, KEEPER_GetAllZBufsServer) error
+	GetAllZBufs(context.Context, *RequestHeader) (*GetAllZbufResponse, error)
 	ZBufHeartbeat(context.Context, *ZBufHeartbeatRequest) (*ZBufHeartbeatResponse, error)
 	ExtentHeartbeat(KEEPER_ExtentHeartbeatServer) error
 	GetGroup(context.Context, *GetGroupRequest) (*GetGroupResponse, error)
-	GetAllGroups(*GetAllGroupsRequest, KEEPER_GetAllGroupsServer) error
+	GetAllGroups(context.Context, *ResponseHeader) (*GetGroupsResponse, error)
+	GetWritableGroups(context.Context, *GetWritableGroupRequest) (*GetGroupsResponse, error)
 }
 
 func RegisterKEEPERServer(s *grpc.Server, srv KEEPERServer) {
@@ -1232,25 +1317,22 @@ func _KEEPER_GetZBuf_Handler(srv interface{}, ctx context.Context, dec func(inte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _KEEPER_GetAllZBufs_Handler(srv interface{}, stream grpc.ServerStream) error {
-	m := new(RequestHeader)
-	if err := stream.RecvMsg(m); err != nil {
-		return err
+func _KEEPER_GetAllZBufs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestHeader)
+	if err := dec(in); err != nil {
+		return nil, err
 	}
-	return srv.(KEEPERServer).GetAllZBufs(m, &kEEPERGetAllZBufsServer{stream})
-}
-
-type KEEPER_GetAllZBufsServer interface {
-	Send(*GetZBufResponse) error
-	grpc.ServerStream
-}
-
-type kEEPERGetAllZBufsServer struct {
-	grpc.ServerStream
-}
-
-func (x *kEEPERGetAllZBufsServer) Send(m *GetZBufResponse) error {
-	return x.ServerStream.SendMsg(m)
+	if interceptor == nil {
+		return srv.(KEEPERServer).GetAllZBufs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/keeperpb.KEEPER/GetAllZBufs",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KEEPERServer).GetAllZBufs(ctx, req.(*RequestHeader))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _KEEPER_ZBufHeartbeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1315,25 +1397,40 @@ func _KEEPER_GetGroup_Handler(srv interface{}, ctx context.Context, dec func(int
 	return interceptor(ctx, in, info, handler)
 }
 
-func _KEEPER_GetAllGroups_Handler(srv interface{}, stream grpc.ServerStream) error {
-	m := new(GetAllGroupsRequest)
-	if err := stream.RecvMsg(m); err != nil {
-		return err
+func _KEEPER_GetAllGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResponseHeader)
+	if err := dec(in); err != nil {
+		return nil, err
 	}
-	return srv.(KEEPERServer).GetAllGroups(m, &kEEPERGetAllGroupsServer{stream})
+	if interceptor == nil {
+		return srv.(KEEPERServer).GetAllGroups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/keeperpb.KEEPER/GetAllGroups",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KEEPERServer).GetAllGroups(ctx, req.(*ResponseHeader))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
-type KEEPER_GetAllGroupsServer interface {
-	Send(*GetGroupResponse) error
-	grpc.ServerStream
-}
-
-type kEEPERGetAllGroupsServer struct {
-	grpc.ServerStream
-}
-
-func (x *kEEPERGetAllGroupsServer) Send(m *GetGroupResponse) error {
-	return x.ServerStream.SendMsg(m)
+func _KEEPER_GetWritableGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetWritableGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KEEPERServer).GetWritableGroups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/keeperpb.KEEPER/GetWritableGroups",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KEEPERServer).GetWritableGroups(ctx, req.(*GetWritableGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 var _KEEPER_serviceDesc = grpc.ServiceDesc{
@@ -1357,6 +1454,10 @@ var _KEEPER_serviceDesc = grpc.ServiceDesc{
 			Handler:    _KEEPER_GetZBuf_Handler,
 		},
 		{
+			MethodName: "GetAllZBufs",
+			Handler:    _KEEPER_GetAllZBufs_Handler,
+		},
+		{
 			MethodName: "ZBufHeartbeat",
 			Handler:    _KEEPER_ZBufHeartbeat_Handler,
 		},
@@ -1364,23 +1465,21 @@ var _KEEPER_serviceDesc = grpc.ServiceDesc{
 			MethodName: "GetGroup",
 			Handler:    _KEEPER_GetGroup_Handler,
 		},
+		{
+			MethodName: "GetAllGroups",
+			Handler:    _KEEPER_GetAllGroups_Handler,
+		},
+		{
+			MethodName: "GetWritableGroups",
+			Handler:    _KEEPER_GetWritableGroups_Handler,
+		},
 	},
 	Streams: []grpc.StreamDesc{
-		{
-			StreamName:    "GetAllZBufs",
-			Handler:       _KEEPER_GetAllZBufs_Handler,
-			ServerStreams: true,
-		},
 		{
 			StreamName:    "ExtentHeartbeat",
 			Handler:       _KEEPER_ExtentHeartbeat_Handler,
 			ServerStreams: true,
 			ClientStreams: true,
-		},
-		{
-			StreamName:    "GetAllGroups",
-			Handler:       _KEEPER_GetAllGroups_Handler,
-			ServerStreams: true,
 		},
 	},
 	Metadata: "keeperpb.proto",
@@ -1670,6 +1769,49 @@ func (m *GetZBufResponse) MarshalTo(dAtA []byte) (int, error) {
 	return i, nil
 }
 
+func (m *GetAllZbufResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalTo(dAtA)
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *GetAllZbufResponse) MarshalTo(dAtA []byte) (int, error) {
+	var i int
+	_ = i
+	var l int
+	_ = l
+	if m.Header != nil {
+		dAtA[i] = 0xa
+		i++
+		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
+		n7, err := m.Header.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += n7
+	}
+	if len(m.Zbufs) > 0 {
+		for _, msg := range m.Zbufs {
+			dAtA[i] = 0x12
+			i++
+			i = encodeVarintKeeperpb(dAtA, i, uint64(msg.Size()))
+			n, err := msg.MarshalTo(dAtA[i:])
+			if err != nil {
+				return 0, err
+			}
+			i += n
+		}
+	}
+	if m.XXX_unrecognized != nil {
+		i += copy(dAtA[i:], m.XXX_unrecognized)
+	}
+	return i, nil
+}
+
 func (m *ZBufHeartbeatRequest) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
@@ -1689,11 +1831,11 @@ func (m *ZBufHeartbeatRequest) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n7, err := m.Header.MarshalTo(dAtA[i:])
+		n8, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n7
+		i += n8
 	}
 	if m.Id != 0 {
 		dAtA[i] = 0x10
@@ -1724,21 +1866,21 @@ func (m *ZBufHeartbeatRequest) MarshalTo(dAtA []byte) (int, error) {
 		}
 	}
 	if len(m.SupportedVersions) > 0 {
-		dAtA9 := make([]byte, len(m.SupportedVersions)*10)
-		var j8 int
+		dAtA10 := make([]byte, len(m.SupportedVersions)*10)
+		var j9 int
 		for _, num := range m.SupportedVersions {
 			for num >= 1<<7 {
-				dAtA9[j8] = uint8(uint64(num)&0x7f | 0x80)
+				dAtA10[j9] = uint8(uint64(num)&0x7f | 0x80)
 				num >>= 7
-				j8++
+				j9++
 			}
-			dAtA9[j8] = uint8(num)
-			j8++
+			dAtA10[j9] = uint8(num)
+			j9++
 		}
 		dAtA[i] = 0x32
 		i++
-		i = encodeVarintKeeperpb(dAtA, i, uint64(j8))
-		i += copy(dAtA[i:], dAtA9[:j8])
+		i = encodeVarintKeeperpb(dAtA, i, uint64(j9))
+		i += copy(dAtA[i:], dAtA10[:j9])
 	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
@@ -1765,11 +1907,11 @@ func (m *ZBufHeartbeatResponse) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n10, err := m.Header.MarshalTo(dAtA[i:])
+		n11, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n10
+		i += n11
 	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
@@ -1796,11 +1938,11 @@ func (m *ExtentHeartbeatRequest) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n11, err := m.Header.MarshalTo(dAtA[i:])
+		n12, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n11
+		i += n12
 	}
 	if m.InstanceId != 0 {
 		dAtA[i] = 0x10
@@ -1811,21 +1953,21 @@ func (m *ExtentHeartbeatRequest) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0x1a
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Extent.Size()))
-		n12, err := m.Extent.MarshalTo(dAtA[i:])
+		n13, err := m.Extent.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n12
+		i += n13
 	}
 	if m.CloneJob != nil {
 		dAtA[i] = 0x22
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.CloneJob.Size()))
-		n13, err := m.CloneJob.MarshalTo(dAtA[i:])
+		n14, err := m.CloneJob.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n13
+		i += n14
 	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
@@ -1852,11 +1994,11 @@ func (m *ExtentHeartbeatResponse) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n14, err := m.Header.MarshalTo(dAtA[i:])
+		n15, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n14
+		i += n15
 	}
 	if m.Id != 0 {
 		dAtA[i] = 0x10
@@ -1898,11 +2040,11 @@ func (m *GetGroupRequest) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n15, err := m.Header.MarshalTo(dAtA[i:])
+		n16, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n15
+		i += n16
 	}
 	if m.Id != 0 {
 		dAtA[i] = 0x10
@@ -1972,21 +2114,21 @@ func (m *GetGroupResponse) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n16, err := m.Header.MarshalTo(dAtA[i:])
+		n17, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n16
+		i += n17
 	}
 	if m.Group != nil {
 		dAtA[i] = 0x12
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Group.Size()))
-		n17, err := m.Group.MarshalTo(dAtA[i:])
+		n18, err := m.Group.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n17
+		i += n18
 	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
@@ -1994,7 +2136,7 @@ func (m *GetGroupResponse) MarshalTo(dAtA []byte) (int, error) {
 	return i, nil
 }
 
-func (m *GetAllGroupsRequest) Marshal() (dAtA []byte, err error) {
+func (m *GetGroupsResponse) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
 	n, err := m.MarshalTo(dAtA)
@@ -2004,7 +2146,7 @@ func (m *GetAllGroupsRequest) Marshal() (dAtA []byte, err error) {
 	return dAtA[:n], nil
 }
 
-func (m *GetAllGroupsRequest) MarshalTo(dAtA []byte) (int, error) {
+func (m *GetGroupsResponse) MarshalTo(dAtA []byte) (int, error) {
 	var i int
 	_ = i
 	var l int
@@ -2013,11 +2155,59 @@ func (m *GetAllGroupsRequest) MarshalTo(dAtA []byte) (int, error) {
 		dAtA[i] = 0xa
 		i++
 		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
-		n18, err := m.Header.MarshalTo(dAtA[i:])
+		n19, err := m.Header.MarshalTo(dAtA[i:])
 		if err != nil {
 			return 0, err
 		}
-		i += n18
+		i += n19
+	}
+	if len(m.Groups) > 0 {
+		for _, msg := range m.Groups {
+			dAtA[i] = 0x12
+			i++
+			i = encodeVarintKeeperpb(dAtA, i, uint64(msg.Size()))
+			n, err := msg.MarshalTo(dAtA[i:])
+			if err != nil {
+				return 0, err
+			}
+			i += n
+		}
+	}
+	if m.XXX_unrecognized != nil {
+		i += copy(dAtA[i:], m.XXX_unrecognized)
+	}
+	return i, nil
+}
+
+func (m *GetWritableGroupRequest) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalTo(dAtA)
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *GetWritableGroupRequest) MarshalTo(dAtA []byte) (int, error) {
+	var i int
+	_ = i
+	var l int
+	_ = l
+	if m.Header != nil {
+		dAtA[i] = 0xa
+		i++
+		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Header.Size()))
+		n20, err := m.Header.MarshalTo(dAtA[i:])
+		if err != nil {
+			return 0, err
+		}
+		i += n20
+	}
+	if m.Cnt != 0 {
+		dAtA[i] = 0x10
+		i++
+		i = encodeVarintKeeperpb(dAtA, i, uint64(m.Cnt))
 	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
@@ -2156,6 +2346,25 @@ func (m *GetZBufResponse) Size() (n int) {
 	if m.Zbuf != nil {
 		l = m.Zbuf.Size()
 		n += 1 + l + sovKeeperpb(uint64(l))
+	}
+	if m.XXX_unrecognized != nil {
+		n += len(m.XXX_unrecognized)
+	}
+	return n
+}
+
+func (m *GetAllZbufResponse) Size() (n int) {
+	var l int
+	_ = l
+	if m.Header != nil {
+		l = m.Header.Size()
+		n += 1 + l + sovKeeperpb(uint64(l))
+	}
+	if len(m.Zbufs) > 0 {
+		for _, e := range m.Zbufs {
+			l = e.Size()
+			n += 1 + l + sovKeeperpb(uint64(l))
+		}
 	}
 	if m.XXX_unrecognized != nil {
 		n += len(m.XXX_unrecognized)
@@ -2309,12 +2518,34 @@ func (m *GetGroupResponse) Size() (n int) {
 	return n
 }
 
-func (m *GetAllGroupsRequest) Size() (n int) {
+func (m *GetGroupsResponse) Size() (n int) {
 	var l int
 	_ = l
 	if m.Header != nil {
 		l = m.Header.Size()
 		n += 1 + l + sovKeeperpb(uint64(l))
+	}
+	if len(m.Groups) > 0 {
+		for _, e := range m.Groups {
+			l = e.Size()
+			n += 1 + l + sovKeeperpb(uint64(l))
+		}
+	}
+	if m.XXX_unrecognized != nil {
+		n += len(m.XXX_unrecognized)
+	}
+	return n
+}
+
+func (m *GetWritableGroupRequest) Size() (n int) {
+	var l int
+	_ = l
+	if m.Header != nil {
+		l = m.Header.Size()
+		n += 1 + l + sovKeeperpb(uint64(l))
+	}
+	if m.Cnt != 0 {
+		n += 1 + sovKeeperpb(uint64(m.Cnt))
 	}
 	if m.XXX_unrecognized != nil {
 		n += len(m.XXX_unrecognized)
@@ -3192,6 +3423,121 @@ func (m *GetZBufResponse) Unmarshal(dAtA []byte) error {
 				m.Zbuf = &metapb.ZBuf{}
 			}
 			if err := m.Zbuf.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipKeeperpb(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if skippy < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.XXX_unrecognized = append(m.XXX_unrecognized, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *GetAllZbufResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowKeeperpb
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= (uint64(b) & 0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: GetAllZbufResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: GetAllZbufResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Header", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowKeeperpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Header == nil {
+				m.Header = &ResponseHeader{}
+			}
+			if err := m.Header.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Zbufs", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowKeeperpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Zbufs = append(m.Zbufs, &metapb.ZBuf{})
+			if err := m.Zbufs[len(m.Zbufs)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
@@ -4176,7 +4522,7 @@ func (m *GetGroupResponse) Unmarshal(dAtA []byte) error {
 	}
 	return nil
 }
-func (m *GetAllGroupsRequest) Unmarshal(dAtA []byte) error {
+func (m *GetGroupsResponse) Unmarshal(dAtA []byte) error {
 	l := len(dAtA)
 	iNdEx := 0
 	for iNdEx < l {
@@ -4199,10 +4545,125 @@ func (m *GetAllGroupsRequest) Unmarshal(dAtA []byte) error {
 		fieldNum := int32(wire >> 3)
 		wireType := int(wire & 0x7)
 		if wireType == 4 {
-			return fmt.Errorf("proto: GetAllGroupsRequest: wiretype end group for non-group")
+			return fmt.Errorf("proto: GetGroupsResponse: wiretype end group for non-group")
 		}
 		if fieldNum <= 0 {
-			return fmt.Errorf("proto: GetAllGroupsRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+			return fmt.Errorf("proto: GetGroupsResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Header", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowKeeperpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Header == nil {
+				m.Header = &ResponseHeader{}
+			}
+			if err := m.Header.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Groups", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowKeeperpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Groups = append(m.Groups, &Group{})
+			if err := m.Groups[len(m.Groups)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipKeeperpb(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if skippy < 0 {
+				return ErrInvalidLengthKeeperpb
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.XXX_unrecognized = append(m.XXX_unrecognized, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *GetWritableGroupRequest) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowKeeperpb
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= (uint64(b) & 0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: GetWritableGroupRequest: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: GetWritableGroupRequest: illegal tag %d (wire type %d)", fieldNum, wire)
 		}
 		switch fieldNum {
 		case 1:
@@ -4238,6 +4699,25 @@ func (m *GetAllGroupsRequest) Unmarshal(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Cnt", wireType)
+			}
+			m.Cnt = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowKeeperpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Cnt |= (uint32(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := skipKeeperpb(dAtA[iNdEx:])
@@ -4365,64 +4845,68 @@ var (
 	ErrIntOverflowKeeperpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("keeperpb.proto", fileDescriptor_keeperpb_956f62cf8fd0c4c3) }
+func init() { proto.RegisterFile("keeperpb.proto", fileDescriptor_keeperpb_753331a702998d4d) }
 
-var fileDescriptor_keeperpb_956f62cf8fd0c4c3 = []byte{
-	// 893 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x56, 0x41, 0x6f, 0x1b, 0x45,
-	0x14, 0xce, 0x3a, 0x5e, 0xd7, 0x7e, 0x8e, 0x9d, 0xe4, 0x35, 0x69, 0xcd, 0x46, 0x75, 0xcd, 0x48,
-	0x05, 0x73, 0x68, 0x1a, 0x19, 0x21, 0xa1, 0x4a, 0x20, 0x48, 0x6b, 0x5c, 0x03, 0x95, 0xd0, 0xa0,
-	0x72, 0x40, 0x48, 0xd6, 0xae, 0xf7, 0x25, 0x31, 0x76, 0x76, 0xcd, 0xce, 0xb8, 0x4a, 0xf8, 0x25,
-	0xdc, 0xf9, 0x25, 0x1c, 0x90, 0x38, 0xf2, 0x13, 0x50, 0x38, 0xf3, 0x0f, 0x38, 0xa0, 0x9d, 0xd9,
-	0x59, 0xef, 0xba, 0xb6, 0x91, 0x9c, 0xde, 0xf6, 0xcd, 0x37, 0xf3, 0xbd, 0xef, 0xbd, 0xf9, 0x66,
-	0x66, 0xa1, 0x3e, 0x26, 0x9a, 0x52, 0x34, 0xf5, 0x8e, 0xa7, 0x51, 0x28, 0x43, 0x2c, 0x9b, 0xd8,
-	0x39, 0x38, 0x0f, 0xcf, 0x43, 0x35, 0xf8, 0x24, 0xfe, 0xd2, 0xb8, 0xb3, 0x73, 0x49, 0xd2, 0x35,
-	0xb3, 0x99, 0x07, 0x35, 0x4e, 0x3f, 0xcd, 0x48, 0xc8, 0x17, 0xe4, 0xfa, 0x14, 0xe1, 0x21, 0x94,
-	0xbc, 0xf0, 0x6a, 0x30, 0xf2, 0x1b, 0x56, 0xcb, 0x6a, 0x17, 0xb9, 0xed, 0x85, 0x57, 0x7d, 0x1f,
-	0x1f, 0x00, 0x0c, 0x27, 0x33, 0x21, 0x29, 0x8a, 0xa1, 0x82, 0x82, 0x2a, 0xc9, 0x48, 0xdf, 0xc7,
-	0x23, 0xa8, 0x08, 0x0a, 0x7c, 0x8d, 0x6e, 0x2b, 0xb4, 0xac, 0x07, 0xfa, 0x3e, 0xbb, 0x84, 0x3a,
-	0x27, 0x31, 0x0d, 0x03, 0x41, 0xb7, 0x4a, 0xf2, 0x08, 0x6c, 0x8a, 0xa2, 0x30, 0x52, 0x09, 0xaa,
-	0x9d, 0xdd, 0xe3, 0xb4, 0xf2, 0x6e, 0x3c, 0xcc, 0x35, 0xca, 0x3e, 0x02, 0x5b, 0xc5, 0x88, 0x50,
-	0x94, 0xd7, 0x53, 0x52, 0x39, 0x6a, 0x5c, 0x7d, 0x63, 0x03, 0xee, 0x5c, 0x92, 0x10, 0xee, 0x39,
-	0x29, 0xfe, 0x0a, 0x37, 0x21, 0x7b, 0x05, 0xfb, 0x3d, 0x92, 0x5f, 0x2b, 0x81, 0x46, 0x2e, 0x9e,
-	0x40, 0xe9, 0x42, 0x8d, 0x28, 0x92, 0x6a, 0xa7, 0x31, 0xcf, 0x99, 0x2f, 0x89, 0x27, 0xf3, 0xb0,
-	0x0e, 0x85, 0x54, 0x7b, 0x61, 0xe4, 0xb3, 0x7f, 0x2d, 0xc5, 0xfb, 0x92, 0x2e, 0xbd, 0x5b, 0xf1,
-	0x9e, 0xc6, 0xc2, 0x63, 0x0e, 0xd1, 0x28, 0xb4, 0xb6, 0xdb, 0xd5, 0x4e, 0x7b, 0xbe, 0xe4, 0x0d,
-	0xfe, 0x63, 0x1d, 0x8a, 0x6e, 0x20, 0xa3, 0x6b, 0x6e, 0x16, 0xe2, 0x3d, 0x28, 0x4d, 0x74, 0x56,
-	0xbd, 0x45, 0x49, 0x14, 0xf7, 0xfd, 0xc2, 0x15, 0x83, 0x04, 0x2b, 0xb6, 0xac, 0x76, 0x99, 0x57,
-	0x2e, 0x5c, 0xa1, 0x9b, 0xe1, 0x3c, 0x85, 0x9d, 0x2c, 0x1f, 0xee, 0xc1, 0xf6, 0x98, 0xae, 0x93,
-	0xad, 0x8b, 0x3f, 0xf1, 0x00, 0xec, 0xd7, 0xee, 0x64, 0x66, 0x7a, 0xaa, 0x83, 0xa7, 0x85, 0x8f,
-	0x2d, 0xe6, 0x41, 0xbd, 0x47, 0xf2, 0xfb, 0xd3, 0xd9, 0x59, 0x62, 0x33, 0x7c, 0xb2, 0x50, 0xfa,
-	0xfd, 0x6c, 0xe9, 0x19, 0x27, 0xa6, 0x95, 0x3f, 0x84, 0xea, 0x28, 0x10, 0xd2, 0x0d, 0x86, 0x64,
-	0x6c, 0x51, 0xe3, 0x60, 0x86, 0xfa, 0x3e, 0x23, 0xd8, 0x4d, 0x73, 0x6c, 0xdc, 0xdf, 0x16, 0x14,
-	0x7f, 0xf6, 0x66, 0x67, 0x8a, 0xbe, 0xda, 0xd9, 0x39, 0x4e, 0x4e, 0x89, 0x62, 0x55, 0x08, 0xfb,
-	0xc7, 0x82, 0x83, 0x38, 0x7c, 0x41, 0x6e, 0x24, 0x3d, 0x72, 0xe5, 0xc6, 0x15, 0xcd, 0x3d, 0x52,
-	0x8b, 0x3d, 0x82, 0xef, 0x83, 0x2d, 0xa4, 0x2b, 0x49, 0x6d, 0x4b, 0xbd, 0xb3, 0x9f, 0x4d, 0xfe,
-	0x6d, 0x0c, 0x70, 0x8d, 0xc7, 0xee, 0x75, 0x7d, 0x3f, 0x22, 0x21, 0xd4, 0x2e, 0x55, 0xb8, 0x09,
-	0x91, 0x81, 0xed, 0x8f, 0xc4, 0x58, 0x34, 0x6c, 0x65, 0x8e, 0x54, 0xff, 0xf3, 0x91, 0x18, 0x73,
-	0x0d, 0xe1, 0x63, 0x40, 0x31, 0x9b, 0x4e, 0xc3, 0x48, 0x92, 0x3f, 0x78, 0x4d, 0x91, 0x18, 0x85,
-	0x81, 0x68, 0x94, 0x5a, 0xdb, 0xed, 0x1a, 0xdf, 0x4f, 0x91, 0xef, 0x12, 0x80, 0xf5, 0xe1, 0x70,
-	0xa1, 0xdc, 0x4d, 0x9b, 0xcb, 0x7e, 0xb3, 0xe0, 0x5e, 0xf7, 0x4a, 0x52, 0x20, 0x6f, 0xdf, 0xbc,
-	0xff, 0xb3, 0x03, 0xbe, 0x07, 0x25, 0x52, 0xb9, 0x92, 0x7b, 0xa2, 0x6e, 0x7a, 0xa1, 0x15, 0xf0,
-	0x04, 0xc5, 0xc7, 0x50, 0x19, 0x4e, 0xc2, 0x80, 0x06, 0x3f, 0x86, 0x9e, 0x6a, 0x67, 0xb5, 0xb3,
-	0x67, 0xa6, 0x3e, 0x8b, 0x81, 0x2f, 0x43, 0x8f, 0x97, 0x87, 0xc9, 0x17, 0xfb, 0xdd, 0x82, 0xfb,
-	0x6f, 0xd4, 0xf0, 0x16, 0xae, 0x09, 0x6d, 0x81, 0x0f, 0x8c, 0x05, 0x8a, 0xca, 0x02, 0x77, 0xf3,
-	0x9a, 0x73, 0x26, 0xf8, 0x04, 0x76, 0x53, 0xdd, 0x03, 0xbd, 0xc8, 0x56, 0x8b, 0x0e, 0x17, 0xd5,
-	0xeb, 0x65, 0xb5, 0x61, 0x36, 0x64, 0x5c, 0x9d, 0x96, 0x5e, 0x14, 0xce, 0xa6, 0x6f, 0xcb, 0xc0,
-	0xec, 0x15, 0xd8, 0x8a, 0x10, 0x19, 0x14, 0xe9, 0x4a, 0x8a, 0x86, 0xa5, 0x5c, 0xb8, 0xd8, 0x79,
-	0x85, 0x61, 0xdb, 0x94, 0x5a, 0x50, 0xaa, 0xd1, 0x4c, 0x52, 0x0c, 0xd9, 0x4a, 0xd9, 0x18, 0xf6,
-	0xe6, 0x52, 0x37, 0x6e, 0xf5, 0x23, 0xb0, 0xcf, 0x63, 0x8a, 0xe4, 0x68, 0x67, 0x9e, 0x0d, 0xcd,
-	0xac, 0x51, 0xf6, 0x05, 0xdc, 0xed, 0x91, 0xfc, 0x7c, 0x32, 0x51, 0xa3, 0x62, 0xd3, 0xde, 0x74,
-	0x7e, 0xb5, 0xa1, 0xf4, 0x55, 0xb7, 0xfb, 0x4d, 0x97, 0xe3, 0xa7, 0x70, 0xa7, 0x47, 0xb2, 0x1f,
-	0x9c, 0x85, 0xb8, 0x6a, 0x99, 0xb3, 0x52, 0x3f, 0xdb, 0xc2, 0xe7, 0x50, 0x49, 0x9f, 0x24, 0x5c,
-	0x39, 0xd1, 0x39, 0xca, 0xbd, 0x04, 0xf9, 0x17, 0x4c, 0xb1, 0x40, 0xfa, 0x40, 0x88, 0xd5, 0x42,
-	0x8e, 0xd6, 0xbc, 0x27, 0x6c, 0x0b, 0x3f, 0x53, 0xb5, 0xc4, 0x17, 0x42, 0x56, 0x49, 0xfe, 0x6e,
-	0x77, 0xde, 0x59, 0x82, 0xa4, 0x0c, 0x5d, 0xa8, 0xea, 0x06, 0xc7, 0xe3, 0x6b, 0x84, 0xac, 0x23,
-	0x39, 0xb1, 0x90, 0x43, 0x2d, 0x77, 0x2d, 0x61, 0x73, 0x3e, 0x7f, 0xd9, 0xf5, 0xec, 0x3c, 0x5c,
-	0x89, 0xa7, 0xd2, 0x7e, 0x80, 0xdd, 0x85, 0xa3, 0x8d, 0xad, 0xcc, 0xdf, 0xc5, 0xd2, 0x9b, 0xcb,
-	0x79, 0x77, 0xcd, 0x0c, 0xc3, 0xdc, 0xb6, 0x4e, 0x2c, 0x7c, 0x06, 0x65, 0x63, 0x63, 0xcc, 0x17,
-	0x97, 0x3d, 0x85, 0x8e, 0xb3, 0x0c, 0x4a, 0x25, 0xbe, 0x84, 0x9d, 0xac, 0x3d, 0xf1, 0x41, 0x6e,
-	0xf6, 0xa2, 0x6d, 0xd7, 0x93, 0x9d, 0x58, 0xa7, 0x7b, 0x7f, 0xdc, 0x34, 0xad, 0x3f, 0x6f, 0x9a,
-	0xd6, 0x5f, 0x37, 0x4d, 0xeb, 0x97, 0xbf, 0x9b, 0x5b, 0x5e, 0x49, 0xfd, 0x10, 0x7e, 0xf8, 0x5f,
-	0x00, 0x00, 0x00, 0xff, 0xff, 0xac, 0xb2, 0x01, 0x71, 0x50, 0x0a, 0x00, 0x00,
+var fileDescriptor_keeperpb_753331a702998d4d = []byte{
+	// 958 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x56, 0x4f, 0x6f, 0x1b, 0x45,
+	0x14, 0xf7, 0xda, 0x5e, 0xd7, 0x7e, 0x8e, 0x1d, 0x67, 0x48, 0x1a, 0xb3, 0x01, 0xd7, 0x1d, 0xa9,
+	0xd4, 0x1c, 0x9a, 0x56, 0x46, 0x48, 0xa8, 0x12, 0x08, 0xd2, 0x1a, 0xd7, 0xfc, 0x91, 0xd0, 0xa0,
+	0x82, 0x54, 0x55, 0xb2, 0x76, 0xbd, 0x2f, 0x89, 0x6b, 0x67, 0xd7, 0xec, 0x8c, 0xab, 0x84, 0x4f,
+	0xc2, 0xd7, 0xe1, 0x80, 0xc4, 0x91, 0x8f, 0x80, 0xc2, 0x99, 0x23, 0x37, 0x0e, 0x68, 0x66, 0x76,
+	0xd6, 0xbb, 0x8e, 0x9d, 0xa2, 0xb8, 0xb7, 0x7d, 0xf3, 0x9b, 0xf9, 0xbd, 0x3f, 0xf3, 0x9b, 0xf7,
+	0x16, 0xea, 0x13, 0xc4, 0x19, 0x46, 0x33, 0xef, 0x70, 0x16, 0x85, 0x22, 0x24, 0x65, 0x63, 0x3b,
+	0xbb, 0x27, 0xe1, 0x49, 0xa8, 0x16, 0x1f, 0xca, 0x2f, 0x8d, 0x3b, 0x5b, 0x67, 0x28, 0x5c, 0xb3,
+	0x9b, 0x7a, 0x50, 0x63, 0xf8, 0xd3, 0x1c, 0xb9, 0x78, 0x86, 0xae, 0x8f, 0x11, 0xd9, 0x83, 0x92,
+	0x17, 0x9e, 0x0f, 0xc7, 0x7e, 0xd3, 0x6a, 0x5b, 0x9d, 0x22, 0xb3, 0xbd, 0xf0, 0x7c, 0xe0, 0x93,
+	0xf7, 0x01, 0x46, 0xd3, 0x39, 0x17, 0x18, 0x49, 0x28, 0xaf, 0xa0, 0x4a, 0xbc, 0x32, 0xf0, 0xc9,
+	0x01, 0x54, 0x38, 0x06, 0xbe, 0x46, 0x0b, 0x0a, 0x2d, 0xeb, 0x85, 0x81, 0x4f, 0xcf, 0xa0, 0xce,
+	0x90, 0xcf, 0xc2, 0x80, 0xe3, 0x46, 0x4e, 0xee, 0x81, 0x8d, 0x51, 0x14, 0x46, 0xca, 0x41, 0xb5,
+	0xbb, 0x7d, 0x98, 0x64, 0xde, 0x93, 0xcb, 0x4c, 0xa3, 0xf4, 0x63, 0xb0, 0x95, 0x4d, 0x08, 0x14,
+	0xc5, 0xc5, 0x0c, 0x95, 0x8f, 0x1a, 0x53, 0xdf, 0xa4, 0x09, 0xb7, 0xce, 0x90, 0x73, 0xf7, 0x04,
+	0x15, 0x7f, 0x85, 0x19, 0x93, 0x3e, 0x87, 0x9d, 0x3e, 0x8a, 0x6f, 0x54, 0x80, 0x26, 0x5c, 0xf2,
+	0x08, 0x4a, 0xa7, 0x6a, 0x45, 0x91, 0x54, 0xbb, 0xcd, 0x85, 0xcf, 0x6c, 0x4a, 0x2c, 0xde, 0x47,
+	0xea, 0x90, 0x4f, 0x62, 0xcf, 0x8f, 0x7d, 0xfa, 0xaf, 0xa5, 0x78, 0xbf, 0xc5, 0x33, 0x6f, 0x23,
+	0xde, 0x23, 0x19, 0xb8, 0xe4, 0xe0, 0xcd, 0x7c, 0xbb, 0xd0, 0xa9, 0x76, 0x3b, 0x8b, 0x23, 0x57,
+	0xf8, 0x0f, 0xb5, 0xc9, 0x7b, 0x81, 0x88, 0x2e, 0x98, 0x39, 0x48, 0x6e, 0x43, 0x69, 0xaa, 0xbd,
+	0xea, 0x2b, 0x8a, 0x2d, 0x59, 0xf7, 0x53, 0x97, 0x0f, 0x63, 0xac, 0xd8, 0xb6, 0x3a, 0x65, 0x56,
+	0x39, 0x75, 0xb9, 0x2e, 0x86, 0xf3, 0x18, 0xb6, 0xd2, 0x7c, 0xa4, 0x01, 0x85, 0x09, 0x5e, 0xc4,
+	0x57, 0x27, 0x3f, 0xc9, 0x2e, 0xd8, 0xaf, 0xdd, 0xe9, 0xdc, 0xd4, 0x54, 0x1b, 0x8f, 0xf3, 0x9f,
+	0x58, 0xd4, 0x83, 0x7a, 0x1f, 0xc5, 0x8b, 0xa3, 0xf9, 0x71, 0x2c, 0x33, 0xf2, 0x70, 0x29, 0xf5,
+	0xfd, 0x74, 0xea, 0x29, 0x25, 0x26, 0x99, 0xdf, 0x81, 0xea, 0x38, 0xe0, 0xc2, 0x0d, 0x46, 0x68,
+	0x64, 0x51, 0x63, 0x60, 0x96, 0x06, 0x3e, 0x45, 0xd8, 0x4e, 0x7c, 0xdc, 0xb8, 0xbe, 0x6d, 0x28,
+	0xfe, 0xec, 0xcd, 0x8f, 0x15, 0x7d, 0xb5, 0xbb, 0x75, 0x18, 0xbf, 0x12, 0xc5, 0xaa, 0x10, 0xfa,
+	0x0a, 0x48, 0x1f, 0xc5, 0x17, 0xd3, 0xe9, 0x0b, 0x6f, 0x23, 0x4f, 0x14, 0x6c, 0xc9, 0x67, 0xee,
+	0x31, 0xeb, 0x4a, 0x43, 0xf4, 0x6f, 0x0b, 0x76, 0xa5, 0xfd, 0x0c, 0xdd, 0x48, 0x78, 0xe8, 0x8a,
+	0x1b, 0x57, 0x6f, 0xa1, 0xc7, 0x9a, 0xd4, 0x23, 0xb9, 0x0f, 0x36, 0x17, 0xae, 0x40, 0x25, 0x81,
+	0x7a, 0x77, 0x27, 0xed, 0xfd, 0x7b, 0x09, 0x30, 0x8d, 0xcb, 0x97, 0xe2, 0xfa, 0x7e, 0x84, 0x9c,
+	0x2b, 0x45, 0x54, 0x98, 0x31, 0x65, 0x02, 0xfe, 0x98, 0x4f, 0x78, 0xd3, 0xce, 0x26, 0xf0, 0x74,
+	0xcc, 0x27, 0x4c, 0x43, 0xe4, 0x01, 0x10, 0x3e, 0x9f, 0xcd, 0xc2, 0x48, 0xa0, 0x3f, 0x7c, 0x8d,
+	0x11, 0x1f, 0x87, 0x01, 0x6f, 0x96, 0xda, 0x85, 0x4e, 0x8d, 0xed, 0x24, 0xc8, 0x0f, 0x31, 0x40,
+	0x07, 0xb0, 0xb7, 0x94, 0xee, 0x4d, 0xcb, 0x4b, 0x7f, 0xb5, 0xe0, 0x76, 0xef, 0x5c, 0x60, 0x20,
+	0x36, 0x2f, 0xde, 0x9b, 0xa4, 0x47, 0x3e, 0x80, 0x12, 0x2a, 0x5f, 0x71, 0x4f, 0xaa, 0x9b, 0x5a,
+	0xe8, 0x08, 0x58, 0x8c, 0x92, 0x07, 0x50, 0x19, 0x4d, 0xc3, 0x00, 0x87, 0xaf, 0x42, 0x4f, 0x95,
+	0xb3, 0xda, 0x6d, 0x98, 0xad, 0x4f, 0x24, 0xf0, 0x55, 0xe8, 0xb1, 0xf2, 0x28, 0xfe, 0xa2, 0xbf,
+	0x59, 0xb0, 0x7f, 0x25, 0x87, 0xb7, 0xd0, 0x92, 0xb4, 0x04, 0x3e, 0x34, 0x12, 0x28, 0x2a, 0x09,
+	0xbc, 0x93, 0x8d, 0x39, 0x23, 0x82, 0x4f, 0x61, 0x3b, 0x89, 0x7b, 0xa8, 0x0f, 0xd9, 0xea, 0xd0,
+	0xde, 0x72, 0xf4, 0xfa, 0x58, 0x6d, 0x94, 0x36, 0x29, 0x53, 0x2f, 0xb3, 0x1f, 0x85, 0xf3, 0xd9,
+	0xdb, 0x12, 0x30, 0x7d, 0x0e, 0xb6, 0x22, 0x24, 0x14, 0x8a, 0x78, 0x2e, 0x78, 0xd3, 0x52, 0x2a,
+	0x5c, 0xae, 0xbc, 0xc2, 0x48, 0xc7, 0xa4, 0x9a, 0x57, 0x51, 0x13, 0xb3, 0x49, 0x31, 0xa4, 0x33,
+	0xa5, 0x13, 0x68, 0x2c, 0x42, 0xbd, 0x71, 0xa9, 0xef, 0x81, 0x7d, 0x22, 0x29, 0xe2, 0x36, 0x92,
+	0x1a, 0x51, 0x9a, 0x59, 0xa3, 0x34, 0x50, 0x33, 0x41, 0x2d, 0xf1, 0x0d, 0xbc, 0xdd, 0x87, 0x92,
+	0xe2, 0x33, 0xad, 0xe4, 0x8a, 0xbb, 0x18, 0xa6, 0x2f, 0x61, 0xbf, 0x8f, 0xe2, 0xc7, 0x68, 0x2c,
+	0x5c, 0x6f, 0x8a, 0x9b, 0xdd, 0x47, 0x03, 0x0a, 0xa3, 0x40, 0xc4, 0x17, 0x22, 0x3f, 0xbb, 0xff,
+	0xd8, 0x50, 0xfa, 0xba, 0xd7, 0xfb, 0xae, 0xc7, 0xc8, 0x67, 0x70, 0xab, 0x8f, 0x62, 0x10, 0x1c,
+	0x87, 0x64, 0x1d, 0x91, 0xb3, 0x36, 0x2f, 0x9a, 0x23, 0x4f, 0xa1, 0x92, 0x0c, 0x61, 0xb2, 0x76,
+	0xa3, 0x73, 0x90, 0x99, 0x7d, 0xd9, 0x99, 0xad, 0x58, 0x20, 0x19, 0x89, 0x7c, 0x7d, 0x20, 0x07,
+	0xd7, 0x4c, 0x50, 0x9a, 0x23, 0x9f, 0xab, 0x5c, 0x64, 0x5b, 0x4a, 0x47, 0x92, 0x9d, 0x66, 0xce,
+	0xbb, 0x2b, 0x90, 0x84, 0xe1, 0x4b, 0xa8, 0xc6, 0x13, 0xe3, 0x68, 0x7e, 0x7c, 0x4d, 0x20, 0xef,
+	0x65, 0x48, 0x96, 0x26, 0x0c, 0xcd, 0x11, 0x06, 0xb5, 0x4c, 0x77, 0x24, 0xad, 0xc5, 0x81, 0x55,
+	0x53, 0xc2, 0xb9, 0xb3, 0x16, 0x4f, 0x38, 0x5f, 0xc2, 0xf6, 0x52, 0x87, 0x21, 0xed, 0xd4, 0x0f,
+	0xd5, 0xca, 0x06, 0xea, 0xdc, 0xbd, 0x66, 0x87, 0x61, 0xee, 0x58, 0x8f, 0x2c, 0xf2, 0x04, 0xca,
+	0x46, 0xe0, 0x24, 0x5b, 0xa2, 0xb4, 0xf8, 0x1c, 0x67, 0x15, 0x94, 0x84, 0xd8, 0x87, 0x2d, 0x5d,
+	0x0e, 0xfd, 0x50, 0xfe, 0xb7, 0x1e, 0xb2, 0xef, 0x8a, 0xe6, 0x88, 0xfe, 0xb5, 0xcb, 0xc8, 0x9f,
+	0x93, 0xbb, 0x99, 0x33, 0xab, 0xde, 0xc6, 0x1b, 0x68, 0x8f, 0x1a, 0xbf, 0x5f, 0xb6, 0xac, 0x3f,
+	0x2e, 0x5b, 0xd6, 0x9f, 0x97, 0x2d, 0xeb, 0x97, 0xbf, 0x5a, 0x39, 0xaf, 0xa4, 0x7e, 0xaa, 0x3f,
+	0xfa, 0x2f, 0x00, 0x00, 0xff, 0xff, 0x8c, 0xb8, 0xbe, 0xac, 0x94, 0x0b, 0x00, 0x00,
 }

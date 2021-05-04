@@ -20,7 +20,7 @@ service KEEPER {
 
     rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
 
-    rpc GetAllZBufs(RequestHeader) returns (stream GetZBufResponse) {}
+    rpc GetAllZBufs(RequestHeader) returns (GetAllZbufResponse) {}
 
     rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
@@ -28,7 +28,9 @@ service KEEPER {
 
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
 
-    rpc GetAllGroups(GetAllGroupsRequest) returns (stream GetGroupResponse) {}
+    rpc GetAllGroups(ResponseHeader) returns (GetGroupsResponse) {}
+
+    rpc GetWritableGroups(GetWritableGroupRequest) returns (GetGroupsResponse) {}
 }
 
 message RequestHeader {
@@ -77,6 +79,11 @@ message GetZBufResponse {
     metapb.ZBuf zbuf = 2;
 }
 
+message GetAllZbufResponse {
+    ResponseHeader header = 1;
+    repeated metapb.ZBuf zbufs = 2;
+}
+
 message ZBufHeartbeatRequest {
     RequestHeader header = 1;
     uint32 id = 2;
@@ -119,6 +126,12 @@ message GetGroupResponse {
     Group group = 2;
 }
 
-message GetAllGroupsRequest {
+message GetGroupsResponse {
+    ResponseHeader header = 1;
+    repeated Group groups = 2;
+}
+
+message GetWritableGroupRequest {
     RequestHeader header = 1;
+    uint32 cnt = 2;
 }
