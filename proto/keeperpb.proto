@@ -116,8 +116,9 @@ message GetGroupRequest {
 
 message Group {
     uint32 version = 1;
-    repeated metapb.Extent exts = 2;
-    metapb.GroupState state = 3;
+    uint32 id = 2;
+    repeated metapb.Extent exts = 3;
+    metapb.GroupState state = 4;
 }
 
 message GetGroupResponse {
