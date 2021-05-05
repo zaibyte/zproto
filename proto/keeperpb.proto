@@ -28,7 +28,7 @@ service KEEPER {
 
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
 
-    rpc GetAllGroups(ResponseHeader) returns (GetGroupsResponse) {}
+    rpc GetAllGroups(RequestHeader) returns (GetGroupsResponse) {}
 
     rpc GetWritableGroups(GetWritableGroupRequest) returns (GetWritableGroupResponse) {}
 
