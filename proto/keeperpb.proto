@@ -130,7 +130,16 @@ message GetGroupsResponse {
 
 message GetWritableGroupRequest {
     RequestHeader header = 1;
-    uint32 cnt = 2;
+    map<uint32, uint32> cnt = 2;    // version:cnt
+}
+
+message StringSlice {
+    repeated string slice = 1;
+}
+
+message GetWritableGroupResponse {
+    RequestHeader header = 1;
+    map<uint32, StringSlice> groups = 2;
 }
 
 message DeleteObjsRequest {
