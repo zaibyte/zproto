@@ -30,7 +30,7 @@ service KEEPER {
 
     rpc GetAllGroups(ResponseHeader) returns (GetGroupsResponse) {}
 
-    rpc GetWritableGroups(GetWritableGroupRequest) returns (GetGroupsResponse) {}
+    rpc GetWritableGroups(GetWritableGroupRequest) returns (GetWritableGroupResponse) {}
 
     rpc DeleteObjs(DeleteObjsRequest) returns (ResponseHeader) {}
 }
@@ -133,13 +133,13 @@ message GetWritableGroupRequest {
     map<uint32, uint32> cnt = 2;    // version:cnt
 }
 
-message StringSlice {
-    repeated string slice = 1;
+message Groups {
+    repeated Group groups = 1;
 }
 
 message GetWritableGroupResponse {
     RequestHeader header = 1;
-    map<uint32, StringSlice> groups = 2;
+    map<uint32, Groups> groups = 2;
 }
 
 message DeleteObjsRequest {
