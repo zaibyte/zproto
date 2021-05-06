@@ -72,6 +72,21 @@ enum ExtentState {
   Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
 }
 
+message Group {
+  uint32 version = 1;
+  uint32 id = 2;
+  repeated metapb.Extent exts = 3;
+  metapb.GroupState state = 4;
+  // prefer_disk is the disk_type which Group should be.
+  // Sometimes we don't have enough space for Group in this type,
+  // we'll choose others.
+  DiskType prefer_disk = 5;
+}
+
+message Groups {
+  repeated Group groups = 1;
+}
+
 enum GroupState {
   Group_ReadWrite = 0;
   Group_Sealed = 1; // Can't write.

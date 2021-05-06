@@ -115,21 +115,14 @@ message GetGroupRequest {
     uint32 id = 2;
 }
 
-message Group {
-    uint32 version = 1;
-    uint32 id = 2;
-    repeated metapb.Extent exts = 3;
-    metapb.GroupState state = 4;
-}
-
 message GetGroupResponse {
     ResponseHeader header = 1;
-    Group group = 2;
+    metapb.Group group = 2;
 }
 
 message GetGroupsResponse {
     ResponseHeader header = 1;
-    repeated Group groups = 2;
+    repeated metapb.Group groups = 2;
 }
 
 message GetWritableGroupRequest {
@@ -137,13 +130,9 @@ message GetWritableGroupRequest {
     map<uint32, uint32> cnt = 2;    // version:cnt
 }
 
-message Groups {
-    repeated Group groups = 1;
-}
-
 message GetWritableGroupResponse {
     RequestHeader header = 1;
-    map<uint32, Groups> groups = 2;
+    map<uint32, metapb.Groups> groups = 2;
 }
 
 message DeleteObjsRequest {
