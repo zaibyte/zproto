@@ -132,7 +132,7 @@ message GetWritableGroupRequest {
 }
 
 message GetWritableGroupResponse {
-    RequestHeader header = 1;
+    ResponseHeader header = 1;
     map<uint64, metapb.Groups> groups = 2;  // key is version_disk-type
 }
 
