@@ -143,7 +143,8 @@ message DeleteObjsRequest {
 message PutPolicy  {
     uint32 min = 1;
     uint32 max = 2;
-    uint32 version =3;
+    uint32 version = 3;
+    metapb.DiskType prefer_disk = 4;
 }
 
 message GetPutPolicyResponse {
