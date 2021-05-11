@@ -14,7 +14,7 @@ service KEEPER {
     // RequestHeader's cluster_id could be empty.
     rpc GetInfo(RequestHeader) returns (ResponseHeader) {}
 
-    rpc GetLeader(ResponseHeader) returns (GetLeaderResponse) {}
+    rpc GetLeader(RequestHeader) returns (GetLeaderResponse) {}
 
     rpc GetMembers(RequestHeader) returns (GetMemberResponse) {}
 
