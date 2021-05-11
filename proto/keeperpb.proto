@@ -19,8 +19,10 @@ service KEEPER {
     rpc GetMembers(RequestHeader) returns (GetMemberResponse) {}
 
     rpc GetZBuf(ZbufRequest) returns (GetZBufResponse) {}
-    
+
     rpc RemoveZBuf(ZbufRequest) returns (ResponseHeader) {}
+
+    rpc RemoveDisk(DiskRequest) returns (ResponseHeader) {}
 
     rpc GetAllZBufs(RequestHeader) returns (GetAllZbufResponse) {}
 
@@ -73,6 +75,12 @@ message ZbufRequest {
     RequestHeader header = 1;
 
     uint32 instance_id = 2;
+}
+
+message DiskRequest {
+    RequestHeader header = 1;
+    uint32 instance_id = 2;
+    uint32 disk_id = 3;
 }
 
 message GetZBufResponse {
