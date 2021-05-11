@@ -22,9 +22,11 @@ service KEEPER {
 
     rpc RemoveZBuf(ZbufRequest) returns (ResponseHeader) {}
 
-    rpc RemoveDisk(DiskRequest) returns (ResponseHeader) {}
-
     rpc GetAllZBufs(RequestHeader) returns (GetAllZbufResponse) {}
+
+    rpc AllocateDiskID(RequestHeader) returns (AllocateDiskIDResponse) {}
+
+    rpc RemoveDisk(DiskRequest) returns (ResponseHeader) {}
 
     rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
@@ -81,6 +83,11 @@ message DiskRequest {
     RequestHeader header = 1;
     uint32 instance_id = 2;
     uint32 disk_id = 3;
+}
+
+message AllocateDiskIDResponse {
+    ResponseHeader header = 1;
+    uint32 disk_id = 2;
 }
 
 message GetZBufResponse {
