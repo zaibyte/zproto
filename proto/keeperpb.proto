@@ -18,7 +18,9 @@ service KEEPER {
 
     rpc GetMembers(RequestHeader) returns (GetMemberResponse) {}
 
-    rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
+    rpc GetZBuf(ZbufRequest) returns (GetZBufResponse) {}
+    
+    rpc RemoveZBuf(ZbufRequest) returns (ResponseHeader) {}
 
     rpc GetAllZBufs(RequestHeader) returns (GetAllZbufResponse) {}
 
@@ -67,7 +69,7 @@ message GetMemberResponse {
     bool leader_avail = 4;
 }
 
-message GetZBufRequest {
+message ZbufRequest {
     RequestHeader header = 1;
 
     uint32 instance_id = 2;
