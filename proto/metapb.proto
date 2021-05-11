@@ -7,6 +7,10 @@ option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
+message InsZBuf {
+  map<uint32, ZBuf> zbufs = 1;
+}
+
 message ZBuf {
   ZBufState state = 1;
   uint32 id = 2;
