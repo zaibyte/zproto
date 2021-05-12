@@ -13,13 +13,14 @@ message STM {
   // version is STM version, for rejecting updating STM when proposal version is old.
   uint64 version = 1;
 
-  map<uint32, metapb.ZBuf> zbufs = 2;
-  map<uint32, metapb.Group> groups = 3;
-  map<uint64, metapb.CloneJob> clones = 4;
+  map<uint64, string> members = 2;
+  map<uint32, metapb.ZBuf> zbufs = 3;
+  map<uint32, metapb.Group> groups = 4;
+  map<uint64, metapb.CloneJob> clones = 5;
 
-  uint32 next_disk_id = 5;
-  uint32 next_group_id = 6;
-  uint64 next_clone_job_id = 7;
+  uint32 next_disk_id = 6;
+  uint32 next_group_id = 7;
+  uint64 next_clone_job_id = 8;
 }
 
 // Expression is the expression of Consensus Algorithm STM.
