@@ -2,10 +2,16 @@ syntax = "proto3";
 package stmpb;
 
 import "gogoproto/gogo.proto";
+import "metapb.proto";
 
 option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
+
+message STM {
+  uint64 version = 1;
+  map<uint32, metapb.ZBuf> members = 2;
+}
 
 // Expression is the expression of Consensus Algorithm STM.
 message Expression {
