@@ -64,6 +64,9 @@ message Extent {
   ExtentState state = 1;
   uint32 id = 2;
   uint64 size = 3;
+  // avail is a roughly avail size(bytes) for this Extent.
+  // I don't want it update too frequently. If the checksum of last heartbeat is as same as the new one,
+  // the new one will not be sent to Keeper, saving I/O.
   uint64 avail = 4;
   uint32 version = 5;
   uint32 disk_id = 6;
@@ -77,17 +80,19 @@ enum ExtentState {
   Extent_Sealed = 3;  // When there is an unhealthy extent, other healthy extents will become sealed.
   Extent_Clone = 4; // Clone destination.
   Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
+  Extent_Orphan = 6;
 }
 
 message Group {
   uint32 version = 1;
   uint32 id = 2;
-  repeated metapb.Extent exts = 3;
-  metapb.GroupState state = 4;
+  repeated Extent exts = 3;
+  GroupState state = 4;
   // prefer_disk is the disk_type which Group should be.
   // Sometimes we don't have enough space for Group in this type,
   // we'll choose others.
   DiskType prefer_disk = 5;
+  uint64 avail = 6; // Start with 256GB - 1GB(reserved segment), will be updated after extent heartbeat.
 }
 
 message Groups {
