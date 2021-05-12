@@ -26,19 +26,26 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 
+// STM is keeper's memory state machine structure.
 type STM struct {
-	Version              uint64                  `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
-	Members              map[uint32]*metapb.ZBuf `protobuf:"bytes,2,rep,name=members" json:"members,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	XXX_NoUnkeyedLiteral struct{}                `json:"-"`
-	XXX_unrecognized     []byte                  `json:"-"`
-	XXX_sizecache        int32                   `json:"-"`
+	// version is STM version, for rejecting updating STM when proposal version is old.
+	Version              uint64                      `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	Zbufs                map[uint32]*metapb.ZBuf     `protobuf:"bytes,2,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Groups               map[uint32]*metapb.Group    `protobuf:"bytes,3,rep,name=groups" json:"groups,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Clones               map[uint64]*metapb.CloneJob `protobuf:"bytes,4,rep,name=clones" json:"clones,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	NextDiskId           uint32                      `protobuf:"varint,5,opt,name=next_disk_id,json=nextDiskId,proto3" json:"next_disk_id,omitempty"`
+	NextGroupId          uint32                      `protobuf:"varint,6,opt,name=next_group_id,json=nextGroupId,proto3" json:"next_group_id,omitempty"`
+	NextCloneJobId       uint64                      `protobuf:"varint,7,opt,name=next_clone_job_id,json=nextCloneJobId,proto3" json:"next_clone_job_id,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}                    `json:"-"`
+	XXX_unrecognized     []byte                      `json:"-"`
+	XXX_sizecache        int32                       `json:"-"`
 }
 
 func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5dde1013be384b66, []int{0}
+	return fileDescriptor_stmpb_8c46084dcb09ab6d, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -74,19 +81,55 @@ func (m *STM) GetVersion() uint64 {
 	return 0
 }
 
-func (m *STM) GetMembers() map[uint32]*metapb.ZBuf {
+func (m *STM) GetZbufs() map[uint32]*metapb.ZBuf {
 	if m != nil {
-		return m.Members
+		return m.Zbufs
 	}
 	return nil
 }
 
+func (m *STM) GetGroups() map[uint32]*metapb.Group {
+	if m != nil {
+		return m.Groups
+	}
+	return nil
+}
+
+func (m *STM) GetClones() map[uint64]*metapb.CloneJob {
+	if m != nil {
+		return m.Clones
+	}
+	return nil
+}
+
+func (m *STM) GetNextDiskId() uint32 {
+	if m != nil {
+		return m.NextDiskId
+	}
+	return 0
+}
+
+func (m *STM) GetNextGroupId() uint32 {
+	if m != nil {
+		return m.NextGroupId
+	}
+	return 0
+}
+
+func (m *STM) GetNextCloneJobId() uint64 {
+	if m != nil {
+		return m.NextCloneJobId
+	}
+	return 0
+}
+
 // Expression is the expression of Consensus Algorithm STM.
 type Expression struct {
-	Method               uint32   `protobuf:"varint,1,opt,name=method,proto3" json:"method,omitempty"`
-	Action               uint32   `protobuf:"varint,2,opt,name=action,proto3" json:"action,omitempty"`
-	Key                  []byte   `protobuf:"bytes,3,opt,name=key,proto3" json:"key,omitempty"`
-	Value                []byte   `protobuf:"bytes,4,opt,name=value,proto3" json:"value,omitempty"`
+	Scope                uint32   `protobuf:"varint,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	Method               uint32   `protobuf:"varint,2,opt,name=method,proto3" json:"method,omitempty"`
+	Action               uint32   `protobuf:"varint,3,opt,name=action,proto3" json:"action,omitempty"`
+	Key                  []byte   `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
+	Value                []byte   `protobuf:"bytes,5,opt,name=value,proto3" json:"value,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -96,7 +139,7 @@ func (m *Expression) Reset()         { *m = Expression{} }
 func (m *Expression) String() string { return proto.CompactTextString(m) }
 func (*Expression) ProtoMessage()    {}
 func (*Expression) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5dde1013be384b66, []int{1}
+	return fileDescriptor_stmpb_8c46084dcb09ab6d, []int{1}
 }
 func (m *Expression) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -124,6 +167,13 @@ func (m *Expression) XXX_DiscardUnknown() {
 }
 
 var xxx_messageInfo_Expression proto.InternalMessageInfo
+
+func (m *Expression) GetScope() uint32 {
+	if m != nil {
+		return m.Scope
+	}
+	return 0
+}
 
 func (m *Expression) GetMethod() uint32 {
 	if m != nil {
@@ -165,7 +215,7 @@ func (m *TXN) Reset()         { *m = TXN{} }
 func (m *TXN) String() string { return proto.CompactTextString(m) }
 func (*TXN) ProtoMessage()    {}
 func (*TXN) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5dde1013be384b66, []int{2}
+	return fileDescriptor_stmpb_8c46084dcb09ab6d, []int{2}
 }
 func (m *TXN) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -203,7 +253,9 @@ func (m *TXN) GetExpressions() []*Expression {
 
 func init() {
 	proto.RegisterType((*STM)(nil), "stmpb.STM")
-	proto.RegisterMapType((map[uint32]*metapb.ZBuf)(nil), "stmpb.STM.MembersEntry")
+	proto.RegisterMapType((map[uint64]*metapb.CloneJob)(nil), "stmpb.STM.ClonesEntry")
+	proto.RegisterMapType((map[uint32]*metapb.Group)(nil), "stmpb.STM.GroupsEntry")
+	proto.RegisterMapType((map[uint32]*metapb.ZBuf)(nil), "stmpb.STM.ZbufsEntry")
 	proto.RegisterType((*Expression)(nil), "stmpb.Expression")
 	proto.RegisterType((*TXN)(nil), "stmpb.TXN")
 }
@@ -227,11 +279,11 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
 	}
-	if len(m.Members) > 0 {
-		for k, _ := range m.Members {
+	if len(m.Zbufs) > 0 {
+		for k, _ := range m.Zbufs {
 			dAtA[i] = 0x12
 			i++
-			v := m.Members[k]
+			v := m.Zbufs[k]
 			msgSize := 0
 			if v != nil {
 				msgSize = v.Size()
@@ -254,6 +306,75 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 			}
 		}
 	}
+	if len(m.Groups) > 0 {
+		for k, _ := range m.Groups {
+			dAtA[i] = 0x1a
+			i++
+			v := m.Groups[k]
+			msgSize := 0
+			if v != nil {
+				msgSize = v.Size()
+				msgSize += 1 + sovStmpb(uint64(msgSize))
+			}
+			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
+			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
+			dAtA[i] = 0x8
+			i++
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			if v != nil {
+				dAtA[i] = 0x12
+				i++
+				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
+				n2, err := v.MarshalTo(dAtA[i:])
+				if err != nil {
+					return 0, err
+				}
+				i += n2
+			}
+		}
+	}
+	if len(m.Clones) > 0 {
+		for k, _ := range m.Clones {
+			dAtA[i] = 0x22
+			i++
+			v := m.Clones[k]
+			msgSize := 0
+			if v != nil {
+				msgSize = v.Size()
+				msgSize += 1 + sovStmpb(uint64(msgSize))
+			}
+			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
+			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
+			dAtA[i] = 0x8
+			i++
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			if v != nil {
+				dAtA[i] = 0x12
+				i++
+				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
+				n3, err := v.MarshalTo(dAtA[i:])
+				if err != nil {
+					return 0, err
+				}
+				i += n3
+			}
+		}
+	}
+	if m.NextDiskId != 0 {
+		dAtA[i] = 0x28
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NextDiskId))
+	}
+	if m.NextGroupId != 0 {
+		dAtA[i] = 0x30
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NextGroupId))
+	}
+	if m.NextCloneJobId != 0 {
+		dAtA[i] = 0x38
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NextCloneJobId))
+	}
 	if m.XXX_unrecognized != nil {
 		i += copy(dAtA[i:], m.XXX_unrecognized)
 	}
@@ -275,24 +396,29 @@ func (m *Expression) MarshalTo(dAtA []byte) (int, error) {
 	_ = i
 	var l int
 	_ = l
-	if m.Method != 0 {
+	if m.Scope != 0 {
 		dAtA[i] = 0x8
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Scope))
+	}
+	if m.Method != 0 {
+		dAtA[i] = 0x10
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Method))
 	}
 	if m.Action != 0 {
-		dAtA[i] = 0x10
+		dAtA[i] = 0x18
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Action))
 	}
 	if len(m.Key) > 0 {
-		dAtA[i] = 0x1a
+		dAtA[i] = 0x22
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Key)))
 		i += copy(dAtA[i:], m.Key)
 	}
 	if len(m.Value) > 0 {
-		dAtA[i] = 0x22
+		dAtA[i] = 0x2a
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Value)))
 		i += copy(dAtA[i:], m.Value)
@@ -351,8 +477,8 @@ func (m *STM) Size() (n int) {
 	if m.Version != 0 {
 		n += 1 + sovStmpb(uint64(m.Version))
 	}
-	if len(m.Members) > 0 {
-		for k, v := range m.Members {
+	if len(m.Zbufs) > 0 {
+		for k, v := range m.Zbufs {
 			_ = k
 			_ = v
 			l = 0
@@ -364,6 +490,41 @@ func (m *STM) Size() (n int) {
 			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
 		}
 	}
+	if len(m.Groups) > 0 {
+		for k, v := range m.Groups {
+			_ = k
+			_ = v
+			l = 0
+			if v != nil {
+				l = v.Size()
+				l += 1 + sovStmpb(uint64(l))
+			}
+			mapEntrySize := 1 + sovStmpb(uint64(k)) + l
+			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
+		}
+	}
+	if len(m.Clones) > 0 {
+		for k, v := range m.Clones {
+			_ = k
+			_ = v
+			l = 0
+			if v != nil {
+				l = v.Size()
+				l += 1 + sovStmpb(uint64(l))
+			}
+			mapEntrySize := 1 + sovStmpb(uint64(k)) + l
+			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
+		}
+	}
+	if m.NextDiskId != 0 {
+		n += 1 + sovStmpb(uint64(m.NextDiskId))
+	}
+	if m.NextGroupId != 0 {
+		n += 1 + sovStmpb(uint64(m.NextGroupId))
+	}
+	if m.NextCloneJobId != 0 {
+		n += 1 + sovStmpb(uint64(m.NextCloneJobId))
+	}
 	if m.XXX_unrecognized != nil {
 		n += len(m.XXX_unrecognized)
 	}
@@ -373,6 +534,9 @@ func (m *STM) Size() (n int) {
 func (m *Expression) Size() (n int) {
 	var l int
 	_ = l
+	if m.Scope != 0 {
+		n += 1 + sovStmpb(uint64(m.Scope))
+	}
 	if m.Method != 0 {
 		n += 1 + sovStmpb(uint64(m.Method))
 	}
@@ -471,7 +635,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 		case 2:
 			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Members", wireType)
+				return fmt.Errorf("proto: wrong wireType = %d for field Zbufs", wireType)
 			}
 			var msglen int
 			for shift := uint(0); ; shift += 7 {
@@ -495,8 +659,8 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			if m.Members == nil {
-				m.Members = make(map[uint32]*metapb.ZBuf)
+			if m.Zbufs == nil {
+				m.Zbufs = make(map[uint32]*metapb.ZBuf)
 			}
 			var mapkey uint32
 			var mapvalue *metapb.ZBuf
@@ -579,8 +743,289 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					iNdEx += skippy
 				}
 			}
-			m.Members[mapkey] = mapvalue
+			m.Zbufs[mapkey] = mapvalue
 			iNdEx = postIndex
+		case 3:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Groups", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthStmpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Groups == nil {
+				m.Groups = make(map[uint32]*metapb.Group)
+			}
+			var mapkey uint32
+			var mapvalue *metapb.Group
+			for iNdEx < postIndex {
+				entryPreIndex := iNdEx
+				var wire uint64
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflowStmpb
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					wire |= (uint64(b) & 0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				fieldNum := int32(wire >> 3)
+				if fieldNum == 1 {
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapkey |= (uint32(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+				} else if fieldNum == 2 {
+					var mapmsglen int
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapmsglen |= (int(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+					if mapmsglen < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					postmsgIndex := iNdEx + mapmsglen
+					if mapmsglen < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					if postmsgIndex > l {
+						return io.ErrUnexpectedEOF
+					}
+					mapvalue = &metapb.Group{}
+					if err := mapvalue.Unmarshal(dAtA[iNdEx:postmsgIndex]); err != nil {
+						return err
+					}
+					iNdEx = postmsgIndex
+				} else {
+					iNdEx = entryPreIndex
+					skippy, err := skipStmpb(dAtA[iNdEx:])
+					if err != nil {
+						return err
+					}
+					if skippy < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					if (iNdEx + skippy) > postIndex {
+						return io.ErrUnexpectedEOF
+					}
+					iNdEx += skippy
+				}
+			}
+			m.Groups[mapkey] = mapvalue
+			iNdEx = postIndex
+		case 4:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Clones", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthStmpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Clones == nil {
+				m.Clones = make(map[uint64]*metapb.CloneJob)
+			}
+			var mapkey uint64
+			var mapvalue *metapb.CloneJob
+			for iNdEx < postIndex {
+				entryPreIndex := iNdEx
+				var wire uint64
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflowStmpb
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					wire |= (uint64(b) & 0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				fieldNum := int32(wire >> 3)
+				if fieldNum == 1 {
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapkey |= (uint64(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+				} else if fieldNum == 2 {
+					var mapmsglen int
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapmsglen |= (int(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+					if mapmsglen < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					postmsgIndex := iNdEx + mapmsglen
+					if mapmsglen < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					if postmsgIndex > l {
+						return io.ErrUnexpectedEOF
+					}
+					mapvalue = &metapb.CloneJob{}
+					if err := mapvalue.Unmarshal(dAtA[iNdEx:postmsgIndex]); err != nil {
+						return err
+					}
+					iNdEx = postmsgIndex
+				} else {
+					iNdEx = entryPreIndex
+					skippy, err := skipStmpb(dAtA[iNdEx:])
+					if err != nil {
+						return err
+					}
+					if skippy < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					if (iNdEx + skippy) > postIndex {
+						return io.ErrUnexpectedEOF
+					}
+					iNdEx += skippy
+				}
+			}
+			m.Clones[mapkey] = mapvalue
+			iNdEx = postIndex
+		case 5:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NextDiskId", wireType)
+			}
+			m.NextDiskId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NextDiskId |= (uint32(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 6:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NextGroupId", wireType)
+			}
+			m.NextGroupId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NextGroupId |= (uint32(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 7:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NextCloneJobId", wireType)
+			}
+			m.NextCloneJobId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NextCloneJobId |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := skipStmpb(dAtA[iNdEx:])
@@ -634,6 +1079,25 @@ func (m *Expression) Unmarshal(dAtA []byte) error {
 		switch fieldNum {
 		case 1:
 			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Scope", wireType)
+			}
+			m.Scope = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Scope |= (uint32(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 2:
+			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Method", wireType)
 			}
 			m.Method = 0
@@ -651,7 +1115,7 @@ func (m *Expression) Unmarshal(dAtA []byte) error {
 					break
 				}
 			}
-		case 2:
+		case 3:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Action", wireType)
 			}
@@ -670,7 +1134,7 @@ func (m *Expression) Unmarshal(dAtA []byte) error {
 					break
 				}
 			}
-		case 3:
+		case 4:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Key", wireType)
 			}
@@ -701,7 +1165,7 @@ func (m *Expression) Unmarshal(dAtA []byte) error {
 				m.Key = []byte{}
 			}
 			iNdEx = postIndex
-		case 4:
+		case 5:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Value", wireType)
 			}
@@ -941,26 +1405,36 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_5dde1013be384b66) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_8c46084dcb09ab6d) }
 
-var fileDescriptor_stmpb_5dde1013be384b66 = []byte{
-	// 282 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xe2, 0xe2, 0x2e, 0x2e, 0xc9, 0x2d,
-	0x48, 0xd2, 0x2b, 0x28, 0xca, 0x2f, 0xc9, 0x17, 0x62, 0x05, 0x73, 0xa4, 0x44, 0xd2, 0xf3, 0xd3,
-	0xf3, 0xc1, 0x22, 0xfa, 0x20, 0x16, 0x44, 0x52, 0x8a, 0x27, 0x37, 0xb5, 0x24, 0x11, 0xa6, 0x54,
-	0x69, 0x0e, 0x23, 0x17, 0x73, 0x70, 0x88, 0xaf, 0x90, 0x04, 0x17, 0x7b, 0x59, 0x6a, 0x51, 0x71,
-	0x66, 0x7e, 0x9e, 0x04, 0xa3, 0x02, 0xa3, 0x06, 0x4b, 0x10, 0x8c, 0x2b, 0x64, 0xc8, 0xc5, 0x9e,
-	0x9b, 0x9a, 0x9b, 0x94, 0x5a, 0x54, 0x2c, 0xc1, 0xa4, 0xc0, 0xac, 0xc1, 0x6d, 0x24, 0xae, 0x07,
-	0xb1, 0x2b, 0x38, 0xc4, 0x57, 0xcf, 0x17, 0x22, 0xe3, 0x9a, 0x57, 0x52, 0x54, 0x19, 0x04, 0x53,
-	0x27, 0xe5, 0xc1, 0xc5, 0x83, 0x2c, 0x21, 0x24, 0xc0, 0xc5, 0x9c, 0x9d, 0x5a, 0x09, 0x36, 0x98,
-	0x37, 0x08, 0xc4, 0x14, 0x52, 0xe2, 0x62, 0x2d, 0x4b, 0xcc, 0x29, 0x4d, 0x95, 0x60, 0x52, 0x60,
-	0xd4, 0xe0, 0x36, 0xe2, 0xd1, 0x83, 0x3a, 0x2a, 0xca, 0xa9, 0x34, 0x2d, 0x08, 0x22, 0x65, 0xc5,
-	0x64, 0xc1, 0xa8, 0x94, 0xc2, 0xc5, 0xe5, 0x5a, 0x51, 0x50, 0x94, 0x5a, 0x0c, 0x76, 0x8a, 0x18,
-	0x17, 0x5b, 0x6e, 0x6a, 0x49, 0x46, 0x7e, 0x0a, 0xd4, 0x28, 0x28, 0x0f, 0x24, 0x9e, 0x98, 0x5c,
-	0x02, 0x72, 0x3b, 0x13, 0x44, 0x1c, 0xc2, 0x83, 0xd9, 0xcb, 0xac, 0xc0, 0xa8, 0xc1, 0x03, 0xb1,
-	0x57, 0x04, 0x66, 0x2f, 0x0b, 0x58, 0x0c, 0xc2, 0x51, 0xb2, 0xe2, 0x62, 0x0e, 0x89, 0xf0, 0x13,
-	0x32, 0xe6, 0xe2, 0x4e, 0x85, 0x5b, 0x56, 0x2c, 0xc1, 0x08, 0xf6, 0xad, 0x20, 0xd4, 0xb7, 0x08,
-	0x67, 0x04, 0x21, 0xab, 0x72, 0x12, 0x38, 0xf1, 0x48, 0x8e, 0xf1, 0xc2, 0x23, 0x39, 0xc6, 0x07,
-	0x8f, 0xe4, 0x18, 0x67, 0x3c, 0x96, 0x63, 0x48, 0x62, 0x03, 0x87, 0xac, 0x31, 0x20, 0x00, 0x00,
-	0xff, 0xff, 0x70, 0x6c, 0xb4, 0xd2, 0x93, 0x01, 0x00, 0x00,
+var fileDescriptor_stmpb_8c46084dcb09ab6d = []byte{
+	// 440 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x6c, 0x92, 0xcf, 0x6e, 0xd3, 0x40,
+	0x10, 0xc6, 0xd9, 0xf8, 0x4f, 0xa5, 0xb1, 0x8d, 0xd2, 0x55, 0xa8, 0x56, 0x3e, 0x58, 0x96, 0x91,
+	0x90, 0x11, 0x92, 0x91, 0xda, 0x0b, 0xea, 0xb1, 0x50, 0x20, 0xa0, 0x72, 0x70, 0x73, 0x40, 0xbd,
+	0x44, 0x71, 0xbc, 0x0d, 0x26, 0x8d, 0xd7, 0xf2, 0xda, 0x55, 0xdb, 0x27, 0xe1, 0x91, 0x38, 0xf2,
+	0x08, 0x28, 0xbc, 0x06, 0x07, 0xb4, 0xb3, 0x36, 0x71, 0x04, 0xb7, 0x9d, 0x6f, 0x7e, 0xfe, 0xf6,
+	0x9b, 0xf5, 0x80, 0x23, 0x9b, 0x4d, 0x95, 0x25, 0x55, 0x2d, 0x1a, 0x41, 0x2d, 0x2c, 0xfc, 0xc9,
+	0x4a, 0xac, 0x04, 0x2a, 0x2f, 0xd5, 0x49, 0x37, 0x7d, 0x77, 0xc3, 0x9b, 0x45, 0x8f, 0x46, 0xbf,
+	0x0d, 0x30, 0x2e, 0x67, 0x17, 0x94, 0xc1, 0xc1, 0x2d, 0xaf, 0x65, 0x21, 0x4a, 0x46, 0x42, 0x12,
+	0x9b, 0x69, 0x5f, 0xd2, 0x17, 0x60, 0x3d, 0x64, 0xed, 0xb5, 0x64, 0xa3, 0xd0, 0x88, 0x9d, 0xe3,
+	0x27, 0x89, 0xbe, 0xe9, 0x72, 0x76, 0x91, 0x5c, 0x29, 0xfd, 0xbc, 0x6c, 0xea, 0xfb, 0x54, 0x33,
+	0x34, 0x01, 0x7b, 0x55, 0x8b, 0xb6, 0x92, 0xcc, 0x40, 0xfa, 0x68, 0x40, 0xbf, 0xc3, 0x86, 0xc6,
+	0x3b, 0x4a, 0xf1, 0xcb, 0x1b, 0x51, 0x72, 0xc9, 0xcc, 0x7f, 0xf8, 0xd7, 0xd8, 0xe8, 0x78, 0x4d,
+	0xd1, 0x10, 0xdc, 0x92, 0xdf, 0x35, 0xf3, 0xbc, 0x90, 0xeb, 0x79, 0x91, 0x33, 0x2b, 0x24, 0xb1,
+	0x97, 0x82, 0xd2, 0xde, 0x14, 0x72, 0x3d, 0xcd, 0x69, 0x04, 0x1e, 0x12, 0x78, 0x81, 0x42, 0x6c,
+	0x44, 0x1c, 0x25, 0x62, 0x82, 0x69, 0x4e, 0x9f, 0xc3, 0x21, 0x32, 0x68, 0x3a, 0xff, 0x2a, 0x32,
+	0xc5, 0x1d, 0xe0, 0xd8, 0x8f, 0x55, 0x03, 0x6f, 0xfe, 0x20, 0xb2, 0x69, 0xee, 0xbf, 0x05, 0xd8,
+	0x4d, 0x49, 0xc7, 0x60, 0xac, 0xf9, 0x3d, 0xbe, 0x90, 0x97, 0xaa, 0x23, 0x8d, 0xc0, 0xba, 0x5d,
+	0xdc, 0xb4, 0x9c, 0x8d, 0x42, 0x12, 0x3b, 0xc7, 0x6e, 0xd2, 0xbd, 0xee, 0xd5, 0x59, 0x7b, 0x9d,
+	0xea, 0xd6, 0xe9, 0xe8, 0x15, 0xf1, 0xdf, 0x83, 0x33, 0x98, 0xff, 0x3f, 0x46, 0x4f, 0xf7, 0x8d,
+	0xbc, 0xde, 0x08, 0xbf, 0x1a, 0x3a, 0x7d, 0x04, 0x67, 0xf0, 0x32, 0x43, 0x27, 0x53, 0x3b, 0x3d,
+	0xdb, 0x77, 0x1a, 0xf7, 0x4e, 0xfd, 0x54, 0x03, 0xb3, 0xe8, 0x01, 0xe0, 0xfc, 0xae, 0xaa, 0xb9,
+	0xc4, 0x5f, 0x3d, 0x01, 0x4b, 0x2e, 0x45, 0xc5, 0xbb, 0x5c, 0xba, 0xa0, 0x47, 0x60, 0x6f, 0x78,
+	0xf3, 0x45, 0xe4, 0x68, 0xe8, 0xa5, 0x5d, 0xa5, 0xf4, 0xc5, 0xb2, 0x51, 0x1b, 0x63, 0x68, 0x5d,
+	0x57, 0x7d, 0x22, 0x33, 0x24, 0xb1, 0xab, 0x13, 0x4d, 0xfa, 0x44, 0x16, 0x6a, 0xba, 0x88, 0x4e,
+	0xc1, 0x98, 0x7d, 0xfe, 0x44, 0x4f, 0xc0, 0xe1, 0x7f, 0x23, 0x48, 0x46, 0x70, 0x0f, 0x0e, 0xbb,
+	0x3d, 0xd8, 0x85, 0x4b, 0x87, 0xd4, 0xd9, 0xf8, 0xfb, 0x36, 0x20, 0x3f, 0xb6, 0x01, 0xf9, 0xb9,
+	0x0d, 0xc8, 0xb7, 0x5f, 0xc1, 0xa3, 0xcc, 0xc6, 0x7d, 0x3e, 0xf9, 0x13, 0x00, 0x00, 0xff, 0xff,
+	0x7f, 0xdc, 0x98, 0xb7, 0x09, 0x03, 0x00, 0x00,
 }

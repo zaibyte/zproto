@@ -8,17 +8,27 @@ option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
+// STM is keeper's memory state machine structure.
 message STM {
+  // version is STM version, for rejecting updating STM when proposal version is old.
   uint64 version = 1;
-  map<uint32, metapb.ZBuf> members = 2;
+
+  map<uint32, metapb.ZBuf> zbufs = 2;
+  map<uint32, metapb.Group> groups = 3;
+  map<uint64, metapb.CloneJob> clones = 4;
+
+  uint32 next_disk_id = 5;
+  uint32 next_group_id = 6;
+  uint64 next_clone_job_id = 7;
 }
 
 // Expression is the expression of Consensus Algorithm STM.
 message Expression {
-  uint32 method = 1;
-  uint32 action = 2;
-  bytes key = 3;
-  bytes value = 4;
+  uint32 scope = 1; // zbuf, group, clone...
+  uint32 method = 2;  // create, delete, get...
+  uint32 action = 3;  // reserved.
+  bytes key = 4;  // target. e.g. instance_id
+  bytes value = 5;  // new value of key.
 }
 
 // TXN is a set of Expression
