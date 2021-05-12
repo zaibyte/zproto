@@ -11,6 +11,7 @@ option (gogoproto.unmarshaler_all) = true;
 // STM is keeper's memory state machine structure.
 message STM {
   // version is STM version, for rejecting updating STM when proposal version is old.
+  // Only use version when the there may be a race in updating process.
   uint64 version = 1;
 
   map<uint64, string> members = 2;

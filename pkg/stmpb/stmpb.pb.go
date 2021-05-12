@@ -29,6 +29,7 @@ const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 // STM is keeper's memory state machine structure.
 type STM struct {
 	// version is STM version, for rejecting updating STM when proposal version is old.
+	// Only use version when the there may be a race in updating process.
 	Version              uint64                      `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
 	Members              map[uint64]string           `protobuf:"bytes,2,rep,name=members" json:"members,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	Zbufs                map[uint32]*metapb.ZBuf     `protobuf:"bytes,3,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
@@ -48,7 +49,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_cb99e11dfc44b134, []int{0}
+	return fileDescriptor_stmpb_bebb77dae01cd1ef, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -164,7 +165,7 @@ func (m *Expression) Reset()         { *m = Expression{} }
 func (m *Expression) String() string { return proto.CompactTextString(m) }
 func (*Expression) ProtoMessage()    {}
 func (*Expression) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_cb99e11dfc44b134, []int{1}
+	return fileDescriptor_stmpb_bebb77dae01cd1ef, []int{1}
 }
 func (m *Expression) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -247,7 +248,7 @@ func (m *TXN) Reset()         { *m = TXN{} }
 func (m *TXN) String() string { return proto.CompactTextString(m) }
 func (*TXN) ProtoMessage()    {}
 func (*TXN) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_cb99e11dfc44b134, []int{2}
+	return fileDescriptor_stmpb_bebb77dae01cd1ef, []int{2}
 }
 func (m *TXN) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1650,9 +1651,9 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_cb99e11dfc44b134) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_bebb77dae01cd1ef) }
 
-var fileDescriptor_stmpb_cb99e11dfc44b134 = []byte{
+var fileDescriptor_stmpb_bebb77dae01cd1ef = []byte{
 	// 509 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x6c, 0x93, 0xc1, 0x6e, 0xd3, 0x4c,
 	0x10, 0xc7, 0xbf, 0x8d, 0x63, 0xe7, 0xcb, 0x38, 0x41, 0xe9, 0x2a, 0xb4, 0x56, 0x24, 0x22, 0xcb,
