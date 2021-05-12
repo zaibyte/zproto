@@ -21,6 +21,9 @@ message STM {
   uint32 next_disk_id = 6;
   uint32 next_group_id = 7;
   uint64 next_clone_job_id = 8;
+
+  uint64 cluster_id = 9;
+  uint64 node_id = 10;
 }
 
 // Expression is the expression of Consensus Algorithm STM.
