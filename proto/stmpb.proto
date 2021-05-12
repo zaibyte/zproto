@@ -29,10 +29,11 @@ message STM {
 // Expression is the expression of Consensus Algorithm STM.
 message Expression {
   uint32 scope = 1; // zbuf, group, clone...
-  uint32 method = 2;  // create, delete, get...
+  uint32 method = 2;  // create, delete, get... (defined in user side)
   uint32 action = 3;  // reserved.
   bytes key = 4;  // target. e.g. instance_id
   bytes value = 5;  // new value of key.
+  uint64 version = 6; // Expected version in STM. If not, apply will be rejected.
 }
 
 // TXN is a set of Expression
