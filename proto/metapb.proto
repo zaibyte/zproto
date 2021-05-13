@@ -60,6 +60,10 @@ enum DiskState {
   Disk_Tombstone = 4; // See ZBuf_Tombstone.
 }
 
+message Extents {
+  repeated Extent exts = 1;
+}
+
 message Extent {
   ExtentState state = 1;
   uint32 id = 2;
