@@ -119,8 +119,27 @@ message CloneJob {
   bool is_source = 2; // If it's source, the extent should create oids_oid after receive this.
   CloneJobState state = 3;
   uint64 id = 4;
-  uint64 parent_id = 5;
+  uint64 parent_id = 5; // It's OfflineJob.Id.
   uint64 obj_cnt = 6;
   uint64 done_cnt = 7;
   uint64 oids_oid = 8;
 }
+
+message OfflineJob {
+  OfflineState state = 1;
+  uint64 id = 2;
+  uint64 son_cnt = 3;
+  uint64 done_cnt = 4;
+  uint32 zbuf_id = 5;
+  uint32 disk_id = 6;
+}
+
+enum OfflineState {
+  Offline_Init = 0; // Just being created.
+  Offline_Doing = 1; // Related clone jobs have been created.
+  // Add related clone jobs have been done/failed/collapse.
+  // Offline process has no ability to deal with clone job failed/collapse,
+  // we regard failed/collapse as done.
+  Offline_Done = 2;
+}
+
