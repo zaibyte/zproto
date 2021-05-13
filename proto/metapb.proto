@@ -77,7 +77,9 @@ enum ExtentState {
   Extent_ReadWrite = 0;
   Extent_Full = 1;
   Extent_Broken = 2;
-  Extent_Sealed = 3;  // When there is an unhealthy extent, other healthy extents will become sealed.
+  // When there is an unhealthy extent, other healthy extents will become sealed.
+  // And when we want to offline zbuf/disk, we set extent sealed on it.
+  Extent_Sealed = 3;
   Extent_Clone = 4; // Clone destination.
   Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
   Extent_Orphan = 6;
