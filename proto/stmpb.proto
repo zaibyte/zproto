@@ -19,13 +19,14 @@ message STM {
   map<uint32, metapb.Group> groups = 4;
   map<uint32, metapb.Extent> extents = 5;
   map<uint64, metapb.CloneJob> clones = 6;
+  map<uint64, metapb.OfflineJob> offlines = 7;
 
-  uint32 next_disk_id = 7;
-  uint32 next_group_id = 8;
-  uint64 next_clone_job_id = 9;
+  uint32 next_disk_id = 8;
+  uint32 next_group_id = 9;
+  uint64 next_job_id = 10;
 
-  uint64 cluster_id = 10;
-  uint64 node_id = 11;
+  uint64 cluster_id = 11;
+  uint64 node_id = 12;
 }
 
 // Expression is the expression of Consensus Algorithm STM.
