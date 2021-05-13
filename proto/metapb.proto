@@ -15,7 +15,7 @@ message ZBuf {
   ZBufState state = 1;
   uint32 id = 2;
   repeated string address = 3;
-  repeated metapb.Disk disks = 4;
+  map<uint32, metapb.Disk> disks = 4;
   // Supported extent versions.
   repeated uint32 supported_versions = 5;
   // The last heartbeat timestamp of the store.
