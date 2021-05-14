@@ -75,6 +75,7 @@ message Extent {
   uint32 version = 5;
   uint32 disk_id = 6;
   uint32 instance_id = 7;
+  DiskType prefer_disk = 8;
 }
 
 enum ExtentState {
