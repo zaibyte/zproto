@@ -86,7 +86,6 @@ enum ExtentState {
   Extent_Sealed = 3;
   Extent_Clone = 4; // Clone destination.
   Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
-  Extent_Orphan = 6;
 }
 
 message Group {
