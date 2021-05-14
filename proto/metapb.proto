@@ -76,6 +76,7 @@ message Extent {
   uint32 disk_id = 6;
   uint32 instance_id = 7;
   DiskType prefer_disk = 8;
+  CloneJob clone = 9;
 }
 
 enum ExtentState {
