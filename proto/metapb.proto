@@ -88,6 +88,9 @@ enum ExtentState {
   Extent_Sealed = 3;
   Extent_Clone = 4; // Clone destination.
   Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
+  // When there is no such extent in keeper, but zbuf report it in heartbeat. Keeper response Tombstone for telling
+  // zbuf to remove this extent.
+  Extent_Tombstone = 6;
 }
 
 message Group {
@@ -137,6 +140,7 @@ message OfflineJob {
   uint64 done_cnt = 4;
   uint32 zbuf_id = 5;
   uint32 disk_id = 6;
+  uint64 parent_id = 7;
 }
 
 enum OfflineState {
