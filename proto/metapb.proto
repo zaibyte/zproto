@@ -83,15 +83,16 @@ message Extent {
 enum ExtentState {
   Extent_ReadWrite = 0;
   Extent_Full = 1;
+  // When disk is broken, all extents on it will be broken.
+  // After creating clone job of extent, the extent should be removed in keeper.
   Extent_Broken = 2;
   // When there is an unhealthy extent, other healthy extents will become sealed.
-  // And when we want to offline zbuf/disk, we set extent sealed on it.
+  // And when we want to offline zbuf/disk, we set extents sealed (if healthy) on it.
   Extent_Sealed = 3;
   Extent_Clone = 4; // Clone destination.
-  Extent_Ghost = 5; // Cannot be read/write/removed, details see: https://g.tesamc.com/IT/zbuf/issues/117
   // When there is no such extent in keeper, but zbuf report it in heartbeat. Keeper response Tombstone for telling
   // zbuf to remove this extent.
-  Extent_Tombstone = 6;
+  Extent_Tombstone = 5;
 }
 
 message Group {
