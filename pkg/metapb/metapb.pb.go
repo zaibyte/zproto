@@ -61,7 +61,7 @@ func (x ZBufState) String() string {
 	return proto.EnumName(ZBufState_name, int32(x))
 }
 func (ZBufState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{0}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{0}
 }
 
 type DiskType int32
@@ -90,7 +90,7 @@ func (x DiskType) String() string {
 	return proto.EnumName(DiskType_name, int32(x))
 }
 func (DiskType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{1}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{1}
 }
 
 type DiskState int32
@@ -122,7 +122,7 @@ func (x DiskState) String() string {
 	return proto.EnumName(DiskState_name, int32(x))
 }
 func (DiskState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{2}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{2}
 }
 
 type ExtentState int32
@@ -164,7 +164,7 @@ func (x ExtentState) String() string {
 	return proto.EnumName(ExtentState_name, int32(x))
 }
 func (ExtentState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{3}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{3}
 }
 
 type GroupState int32
@@ -190,7 +190,7 @@ func (x GroupState) String() string {
 	return proto.EnumName(GroupState_name, int32(x))
 }
 func (GroupState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{4}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{4}
 }
 
 type CloneJobState int32
@@ -222,7 +222,7 @@ func (x CloneJobState) String() string {
 	return proto.EnumName(CloneJobState_name, int32(x))
 }
 func (CloneJobState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{5}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{5}
 }
 
 type OfflineState int32
@@ -251,7 +251,7 @@ func (x OfflineState) String() string {
 	return proto.EnumName(OfflineState_name, int32(x))
 }
 func (OfflineState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{6}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{6}
 }
 
 type InsZBuf struct {
@@ -265,7 +265,7 @@ func (m *InsZBuf) Reset()         { *m = InsZBuf{} }
 func (m *InsZBuf) String() string { return proto.CompactTextString(m) }
 func (*InsZBuf) ProtoMessage()    {}
 func (*InsZBuf) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{0}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{0}
 }
 func (m *InsZBuf) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -319,7 +319,7 @@ func (m *ZBuf) Reset()         { *m = ZBuf{} }
 func (m *ZBuf) String() string { return proto.CompactTextString(m) }
 func (*ZBuf) ProtoMessage()    {}
 func (*ZBuf) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{1}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{1}
 }
 func (m *ZBuf) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -406,7 +406,7 @@ func (m *Disk) Reset()         { *m = Disk{} }
 func (m *Disk) String() string { return proto.CompactTextString(m) }
 func (*Disk) ProtoMessage()    {}
 func (*Disk) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{2}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{2}
 }
 func (m *Disk) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -488,7 +488,7 @@ func (m *Extents) Reset()         { *m = Extents{} }
 func (m *Extents) String() string { return proto.CompactTextString(m) }
 func (*Extents) ProtoMessage()    {}
 func (*Extents) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{3}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{3}
 }
 func (m *Extents) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -546,7 +546,7 @@ func (m *Extent) Reset()         { *m = Extent{} }
 func (m *Extent) String() string { return proto.CompactTextString(m) }
 func (*Extent) ProtoMessage()    {}
 func (*Extent) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{4}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{4}
 }
 func (m *Extent) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -657,7 +657,7 @@ func (m *Group) Reset()         { *m = Group{} }
 func (m *Group) String() string { return proto.CompactTextString(m) }
 func (*Group) ProtoMessage()    {}
 func (*Group) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{5}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{5}
 }
 func (m *Group) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -739,7 +739,7 @@ func (m *Groups) Reset()         { *m = Groups{} }
 func (m *Groups) String() string { return proto.CompactTextString(m) }
 func (*Groups) ProtoMessage()    {}
 func (*Groups) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{6}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{6}
 }
 func (m *Groups) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -793,7 +793,7 @@ func (m *CloneJob) Reset()         { *m = CloneJob{} }
 func (m *CloneJob) String() string { return proto.CompactTextString(m) }
 func (*CloneJob) ProtoMessage()    {}
 func (*CloneJob) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{7}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{7}
 }
 func (m *CloneJob) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -895,7 +895,7 @@ func (m *OfflineJob) Reset()         { *m = OfflineJob{} }
 func (m *OfflineJob) String() string { return proto.CompactTextString(m) }
 func (*OfflineJob) ProtoMessage()    {}
 func (*OfflineJob) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_8cc5cffdbac96e88, []int{8}
+	return fileDescriptor_metapb_f6dc201d9c5158a5, []int{8}
 }
 func (m *OfflineJob) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -3559,9 +3559,9 @@ var (
 	ErrIntOverflowMetapb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("metapb.proto", fileDescriptor_metapb_8cc5cffdbac96e88) }
+func init() { proto.RegisterFile("metapb.proto", fileDescriptor_metapb_f6dc201d9c5158a5) }
 
-var fileDescriptor_metapb_8cc5cffdbac96e88 = []byte{
+var fileDescriptor_metapb_f6dc201d9c5158a5 = []byte{
 	// 1069 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x94, 0x56, 0x4d, 0x6f, 0x1c, 0x45,
 	0x13, 0x76, 0xcf, 0xe7, 0x6e, 0xad, 0x67, 0x33, 0xee, 0x38, 0xaf, 0xe7, 0x75, 0x24, 0xb3, 0x5a,

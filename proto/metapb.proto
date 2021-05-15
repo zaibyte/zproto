@@ -118,8 +118,8 @@ enum GroupState {
 enum CloneJobState {
   CloneJob_Init = 0;
   CloneJob_Doing = 1;
-  CloneJob_Failed = 2;  // Caused by unexpected error, but could be repaired by creating new clone job.
-  CloneJob_Collapse= 3; // Caused by unrecoverable error.
+  CloneJob_Failed = 2;  // Caused by unexpected error(clone dst broken), but could be repaired by creating new clone job.
+  CloneJob_Collapse = 3; // Caused by unrecoverable error.
   CloneJob_Done = 4;
 }
 
