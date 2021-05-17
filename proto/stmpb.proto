@@ -22,11 +22,10 @@ message STM {
   map<uint64, metapb.OfflineJob> offlines = 7;
 
   uint32 next_disk_id = 8;
-  uint32 next_group_id = 9;
-  uint64 next_job_id = 10;
+  uint64 next_job_id = 9;
 
-  uint64 cluster_id = 11;
-  uint64 node_id = 12;
+  uint64 cluster_id = 10;
+  uint64 node_id = 11;
 }
 
 // Expression is the expression of Consensus Algorithm STM.
