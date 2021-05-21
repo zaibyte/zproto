@@ -150,7 +150,8 @@ message GetWritableGroupRequest {
 
 message GetWritableGroupResponse {
     ResponseHeader header = 1;
-    map<uint64, metapb.Groups> groups = 2;  // key is version_disk-type
+    uint64 default_attr = 2;
+    map<uint64, metapb.Groups> groups = 3;  // key is version_disk-type
 }
 
 message DeleteObjsRequest {
