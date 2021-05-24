@@ -48,9 +48,8 @@ message Disk {
   uint32 id = 2;
   uint64 size = 3;
   uint64 used = 4;
-  double weight = 5;
-  DiskType type = 6;
-  uint32 instance_id = 7;
+  DiskType type = 5;
+  uint32 instance_id = 6;
 }
 
 enum DiskState {
