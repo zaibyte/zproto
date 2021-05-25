@@ -103,11 +103,13 @@ message GetAllZbufResponse {
 
 message ZBufHeartbeatRequest {
     RequestHeader header = 1;
-    uint32 id = 2;
-    metapb.ZBufState state = 3;
-    repeated string address = 4;
-    repeated metapb.Disk disks = 5;
-    repeated uint32 supported_versions = 6;
+    metapb.ZBuf zbuf = 2;
+}
+
+message ZBufHeartbeatResponse {
+    ResponseHeader header = 1;
+    metapb.ZBufState state = 2;
+    map<uint32, metapb.DiskState> disk_states = 3;
 }
 
 message ExtentHeartbeatRequest {
