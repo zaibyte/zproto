@@ -108,8 +108,12 @@ message ZBufHeartbeatRequest {
 
 message ZBufHeartbeatResponse {
     ResponseHeader header = 1;
-    metapb.ZBufState state = 2;
-    map<uint32, metapb.DiskState> disk_states = 3;
+    ZBufStateResponse states = 2;
+}
+
+message ZBufStateResponse {
+    metapb.ZBufState state = 1;
+    map<uint32, metapb.DiskState> disk_states = 2;
 }
 
 message ExtentHeartbeatRequest {
