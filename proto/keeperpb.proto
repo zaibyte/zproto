@@ -118,16 +118,12 @@ message ZBufStateResponse {
 
 message ExtentHeartbeatRequest {
     RequestHeader header = 1;
-    uint32 instance_id = 2;
-    metapb.Extent extent = 3;
-    metapb.CloneJob clone_job = 4;
+    metapb.Extent extent = 2;
 }
 
 message ExtentHeartbeatResponse {
     ResponseHeader header = 1;
-    uint32 id = 2;
-    metapb.ExtentState state = 4;   // After set instance/disk state, should set extent state too.
-    metapb.CloneJobState clone_job_state = 5; // We could modify job state if it's needed.
+    metapb.Extent extent = 2;
 }
 
 message GetGroupRequest {
