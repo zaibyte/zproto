@@ -125,6 +125,12 @@ enum CloneJobState {
   CloneJob_Done = 4;
 }
 
+enum CloneJobScope {
+  CloneJob_Instance = 0;
+  CloneJob_Disk = 1;
+  CloneJob_Extent =2;
+}
+
 message CloneJob {
   uint32 version = 1;
   bool is_source = 2; // If it's source, the extent should create oids_oid after receive this.
@@ -134,6 +140,7 @@ message CloneJob {
   uint64 obj_cnt = 6;
   uint64 done_cnt = 7;
   uint64 oids_oid = 8;
+  CloneJobScope scope = 9;
 }
 
 message OfflineJob {
