@@ -39,9 +39,3 @@ message Expression {
   bytes value = 5;  // new value of key.
   uint64 version = 6; // Expected version in STM. If not, apply will be rejected.
 }
-
-// TXN is a set of Expression
-message TXN {
-  repeated Expression expressions = 1;
-}
-
