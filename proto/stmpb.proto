@@ -18,7 +18,7 @@ message STM {
   map<uint32, metapb.ZBuf> zbufs = 3;
   map<uint32, metapb.Group> groups = 4;
   map<uint32, metapb.Extent> extents = 5;
-  map<uint64, metapb.CloneJob> clones = 6;  // For searching faster.
+  map<uint64, uint32> clones = 6;  // clone_job_id:group_id, for monitor.
   map<uint64, metapb.OfflineJob> offlines = 7;
 
   uint32 next_disk_id = 8;
@@ -26,6 +26,8 @@ message STM {
 
   uint64 cluster_id = 10;
   uint64 node_id = 11;
+
+  repeated uint32 collapse = 12;  // Collection of collapse group.  After manual fixing, should remove it from this list.
 }
 
 // Expression is the expression of Consensus Algorithm STM.
