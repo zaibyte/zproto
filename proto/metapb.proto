@@ -125,12 +125,6 @@ enum CloneJobState {
   CloneJob_Done = 4;
 }
 
-enum CloneJobScope {
-  CloneJob_Instance = 0;
-  CloneJob_Disk = 1;
-  CloneJob_Extent =2;
-}
-
 message CloneJob {
   bool is_source = 1; // If it's source, the extent should create oids_oid after receive this.
   CloneJobState state = 2;
@@ -139,17 +133,16 @@ message CloneJob {
   uint64 total = 5; // Total tasks(object/extent/disk).
   uint64 done = 6;  // Done tasks(when done == total, the whole job should be set to Done)
   uint64 oids_oid = 7;  // See is_source.
-  CloneJobScope scope = 8;
 }
 
 message OfflineJob {
   OfflineState state = 1;
   uint64 id = 2;
-  uint64 son_cnt = 3;
-  uint64 done_cnt = 4;
+  uint64 total = 3;
+  uint64 done = 4;
   uint32 zbuf_id = 5;
   uint32 disk_id = 6;
-  uint64 parent_id = 7;
+  uint64 parent_id = 7; // If disk_id != 0, it'll has its parent_id.
 }
 
 enum OfflineState {

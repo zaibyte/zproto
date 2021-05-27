@@ -50,7 +50,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5450cd4a8eb4b74d, []int{0}
+	return fileDescriptor_stmpb_350d976657359a99, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -173,7 +173,7 @@ func (m *Expression) Reset()         { *m = Expression{} }
 func (m *Expression) String() string { return proto.CompactTextString(m) }
 func (*Expression) ProtoMessage()    {}
 func (*Expression) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5450cd4a8eb4b74d, []int{1}
+	return fileDescriptor_stmpb_350d976657359a99, []int{1}
 }
 func (m *Expression) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -256,7 +256,7 @@ func (m *TXN) Reset()         { *m = TXN{} }
 func (m *TXN) String() string { return proto.CompactTextString(m) }
 func (*TXN) ProtoMessage()    {}
 func (*TXN) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_5450cd4a8eb4b74d, []int{2}
+	return fileDescriptor_stmpb_350d976657359a99, []int{2}
 }
 func (m *TXN) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1938,9 +1938,9 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_5450cd4a8eb4b74d) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_350d976657359a99) }
 
-var fileDescriptor_stmpb_5450cd4a8eb4b74d = []byte{
+var fileDescriptor_stmpb_350d976657359a99 = []byte{
 	// 556 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x6c, 0x54, 0x5f, 0x6f, 0xd2, 0x50,
 	0x14, 0xf7, 0x52, 0x5a, 0xc6, 0x69, 0x31, 0x78, 0x83, 0xdb, 0x0d, 0x89, 0xa4, 0x41, 0x63, 0x9a,

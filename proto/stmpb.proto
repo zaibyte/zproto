@@ -18,7 +18,7 @@ message STM {
   map<uint32, metapb.ZBuf> zbufs = 3;
   map<uint32, metapb.Group> groups = 4;
   map<uint32, metapb.Extent> extents = 5;
-  map<uint64, metapb.CloneJob> clones = 6;
+  map<uint64, metapb.CloneJob> clones = 6;  // For searching faster.
   map<uint64, metapb.OfflineJob> offlines = 7;
 
   uint32 next_disk_id = 8;
