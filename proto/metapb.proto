@@ -135,6 +135,11 @@ message CloneJob {
   uint64 oids_oid = 7;  // See is_source.
 }
 
+enum OfflineReason {
+  Offline_Broken = 0;  // Instance/Disk is offline because it's broken.
+  Offline_OP = 1; // Instance/Disk is offline because normal operation.
+}
+
 message OfflineJob {
   OfflineState state = 1;
   uint64 id = 2;
@@ -143,6 +148,7 @@ message OfflineJob {
   uint32 zbuf_id = 5;
   uint32 disk_id = 6;
   uint64 parent_id = 7; // If disk_id != 0, it'll has its parent_id.
+  OfflineReason reason = 8;
 }
 
 enum OfflineState {
