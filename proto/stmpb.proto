@@ -14,7 +14,7 @@ message STM {
   // Only use version when the there may be a race in updating process.
   uint64 version = 1;
 
-  map<uint64, string> members = 2;
+  map<uint64, string> keepers = 2;  // node_id:keeper_address
   map<uint32, metapb.ZBuf> zbufs = 3;
   map<uint32, metapb.Group> groups = 4;
   map<uint32, metapb.Extent> extents = 5;
