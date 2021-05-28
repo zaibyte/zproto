@@ -17,7 +17,10 @@ message STM {
   map<uint64, string> keepers = 2;  // node_id:keeper_address
   map<uint32, metapb.ZBuf> zbufs = 3;
   map<uint32, metapb.Group> groups = 4;
-  map<uint32, metapb.Extent> extents = 5;
+
+  // Deprecated.
+  map<uint32, metapb.Extent> extents = 5; // For fast searching.
+
   map<uint64, uint32> clones = 6;  // clone_job_id:group_id, for monitor.
   map<uint64, metapb.OfflineJob> offlines = 7;
 
