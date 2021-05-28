@@ -98,7 +98,7 @@ enum ExtentState {
 message Group {
   uint32 version = 1; // Group supports only one extent version.
   uint32 id = 2;
-  map<uint32, bool> exts = 3; // Using map to store ext_ids which belong to this Group.
+  map<uint32, metapb.Extent> exts = 3;
   GroupState state = 4;
   // prefer_disk is the disk_type which Group should be.
   // Sometimes we don't have enough space for Group in this type,
