@@ -33,8 +33,8 @@ message STM {
   repeated uint32 collapse = 12;  // Collection of collapse group.  After manual fixing, should remove it from this list.
 }
 
-// Expression is the expression of Consensus Algorithm STM.
-message Expression {
+// Statement is the statement in state machine.
+message Statement {
   uint32 scope = 1; // zbuf, group, clone...
   uint32 method = 2;  // create, delete, get... (defined in user side)
   uint32 action = 3;  // reserved.
