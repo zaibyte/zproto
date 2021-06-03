@@ -20,6 +20,7 @@ message ZBuf {
   repeated uint32 supported_versions = 5;
   // The last heartbeat timestamp of the store.
   int64 last_heartbeat = 6;
+  string rack_id = 7;
 }
 
 enum ZBufState {
