@@ -49,7 +49,7 @@ message Disk {
   uint64 size = 3;
   uint64 used = 4;
   DiskType type = 5;
-  uint32 instance_id = 6;
+  string instance_id = 6;
   string s_n = 7;
 }
 
@@ -75,7 +75,7 @@ message Extent {
   uint64 avail = 4;
   uint32 version = 5;
   uint32 disk_id = 6;
-  uint32 instance_id = 7;
+  string instance_id = 7;
   DiskType prefer_disk = 8;
   CloneJob clone_job = 9;
 }
@@ -146,7 +146,7 @@ message OfflineJob {
   uint64 id = 2;
   uint64 total = 3;
   uint64 done = 4;
-  uint32 instance_id = 5; // If offline instance, will be non-zero.
+  string instance_id = 5; // If offline instance, will be non-zero.
   uint32 disk_id = 6; // If offline disk, will be non-zero.
   uint64 parent_id = 7; // If disk_id != 0, it'll has its parent_id.
   OfflineReason reason = 8;

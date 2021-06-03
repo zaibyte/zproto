@@ -74,12 +74,12 @@ message GetMemberResponse {
 message ZbufRequest {
     RequestHeader header = 1;
 
-    uint32 instance_id = 2;
+    string instance_id = 2;
 }
 
 message DiskRequest {
     RequestHeader header = 1;
-    uint32 instance_id = 2;
+    string instance_id = 2;
     string disk_id = 3;
 }
 
