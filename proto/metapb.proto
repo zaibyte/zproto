@@ -51,6 +51,7 @@ message Disk {
   DiskType type = 5;
   string instance_id = 6;
   string s_n = 7;
+  string rack_id = 8;
 }
 
 enum DiskState {
