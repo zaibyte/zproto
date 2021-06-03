@@ -24,7 +24,6 @@ message STM {
   map<uint64, uint32> clones = 6;  // clone_job_id:group_id, for monitor.
   map<uint64, metapb.OfflineJob> offlines = 7;
 
-  uint32 next_disk_id = 8;
   uint64 next_job_id = 9;
 
   uint64 cluster_id = 10;
@@ -41,4 +40,11 @@ message Statement {
   bytes key = 4;  // target. e.g. instance_id
   bytes value = 5;  // new value of key.
   uint64 version = 6; // Expected version in STM. If not, apply will be rejected.
+}
+
+// OfflineParams is used for creating offline job.
+message OfflineParams {
+  metapb.OfflineReason reason = 1;
+  uint64 min_disk_space = 2;  // Bytes.
+  repeated string isolation_levels = 3;
 }
