@@ -14,22 +14,20 @@ message STM {
   // Only use version when the there may be a race in updating process.
   uint64 version = 1;
 
-  map<uint64, string> keepers = 2;  // node_id:keeper_address
-  map<uint32, metapb.ZBuf> zbufs = 3;
-  map<uint32, metapb.Group> groups = 4;
-
-  // Deprecated.
-  map<uint32, metapb.Extent> extents = 5; // For fast searching.
+  map<string, uint64> keeper_node = 2;  // keeper_instance_id:raft_node_id
+  map<uint64, string> keepers = 3;  // raft_node_id:keeper_address
+  map<string, metapb.ZBuf> zbufs = 4;
+  map<uint32, metapb.Group> groups = 5;
 
   map<uint64, uint32> clones = 6;  // clone_job_id:group_id, for monitor.
   map<uint64, metapb.OfflineJob> offlines = 7;
 
-  uint64 next_job_id = 9;
+  uint64 next_job_id = 8;
 
-  uint64 cluster_id = 10;
-  uint64 node_id = 11;
+  uint64 cluster_id = 9;
+  uint64 node_id = 10;
 
-  repeated uint32 collapse = 12;  // Collection of collapse group.  After manual fixing, should remove it from this list.
+  repeated uint32 collapse = 11;  // Collection of collapse group.  After manual fixing, should remove it from this list.
 }
 
 // Statement is the statement in state machine.
