@@ -29,6 +29,8 @@ message STM {
   uint64 next_job_id = 10;
 
   repeated uint32 collapse = 11;  // Collection of collapse group.  After manual fixing, should remove it from this list.
+
+  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
 }
 
 // Statement is the statement in state machine.
@@ -46,4 +48,13 @@ message OfflineParams {
   metapb.OfflineReason reason = 1;
   uint64 min_disk_space = 2;  // Bytes.
   repeated string isolation_levels = 3;
+}
+
+message ExtParams {
+  uint64 size = 1;  // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
+  bytes params = 2; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
+}
+
+message ExtV1Params {
+  uint64 segment_size = 1;
 }
