@@ -31,15 +31,16 @@ type STM struct {
 	// version is STM version, for rejecting updating STM when proposal version is old.
 	// Only use version when the there may be a race in updating process.
 	Version              uint64                        `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
-	Keepers              map[uint64]string             `protobuf:"bytes,2,rep,name=keepers" json:"keepers,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
-	Zbufs                map[string]*metapb.ZBuf       `protobuf:"bytes,3,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	Groups               map[uint32]*metapb.Group      `protobuf:"bytes,4,rep,name=groups" json:"groups,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	Clones               map[uint64]uint32             `protobuf:"bytes,5,rep,name=clones" json:"clones,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
-	Offlines             map[uint64]*metapb.OfflineJob `protobuf:"bytes,6,rep,name=offlines" json:"offlines,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	NextJobId            uint64                        `protobuf:"varint,7,opt,name=next_job_id,json=nextJobId,proto3" json:"next_job_id,omitempty"`
-	ClusterId            uint64                        `protobuf:"varint,8,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
-	NodeId               uint64                        `protobuf:"varint,9,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	Collapse             []uint32                      `protobuf:"varint,10,rep,packed,name=collapse" json:"collapse,omitempty"`
+	BoxId                uint64                        `protobuf:"varint,2,opt,name=box_id,json=boxId,proto3" json:"box_id,omitempty"`
+	ClusterId            uint64                        `protobuf:"varint,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
+	NodeId               uint64                        `protobuf:"varint,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Keepers              map[uint64]string             `protobuf:"bytes,5,rep,name=keepers" json:"keepers,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+	Zbufs                map[string]*metapb.ZBuf       `protobuf:"bytes,6,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Groups               map[uint32]*metapb.Group      `protobuf:"bytes,7,rep,name=groups" json:"groups,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Offlines             map[uint64]*metapb.OfflineJob `protobuf:"bytes,8,rep,name=offlines" json:"offlines,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Clones               map[uint64]uint32             `protobuf:"bytes,9,rep,name=clones" json:"clones,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
+	NextJobId            uint64                        `protobuf:"varint,10,opt,name=next_job_id,json=nextJobId,proto3" json:"next_job_id,omitempty"`
+	Collapse             []uint32                      `protobuf:"varint,11,rep,packed,name=collapse" json:"collapse,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}                      `json:"-"`
 	XXX_unrecognized     []byte                        `json:"-"`
 	XXX_sizecache        int32                         `json:"-"`
@@ -49,7 +50,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_76ebdc015f053025, []int{0}
+	return fileDescriptor_stmpb_dd5e5858d725939f, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -85,6 +86,27 @@ func (m *STM) GetVersion() uint64 {
 	return 0
 }
 
+func (m *STM) GetBoxId() uint64 {
+	if m != nil {
+		return m.BoxId
+	}
+	return 0
+}
+
+func (m *STM) GetClusterId() uint64 {
+	if m != nil {
+		return m.ClusterId
+	}
+	return 0
+}
+
+func (m *STM) GetNodeId() uint64 {
+	if m != nil {
+		return m.NodeId
+	}
+	return 0
+}
+
 func (m *STM) GetKeepers() map[uint64]string {
 	if m != nil {
 		return m.Keepers
@@ -106,13 +128,6 @@ func (m *STM) GetGroups() map[uint32]*metapb.Group {
 	return nil
 }
 
-func (m *STM) GetClones() map[uint64]uint32 {
-	if m != nil {
-		return m.Clones
-	}
-	return nil
-}
-
 func (m *STM) GetOfflines() map[uint64]*metapb.OfflineJob {
 	if m != nil {
 		return m.Offlines
@@ -120,23 +135,16 @@ func (m *STM) GetOfflines() map[uint64]*metapb.OfflineJob {
 	return nil
 }
 
+func (m *STM) GetClones() map[uint64]uint32 {
+	if m != nil {
+		return m.Clones
+	}
+	return nil
+}
+
 func (m *STM) GetNextJobId() uint64 {
 	if m != nil {
 		return m.NextJobId
-	}
-	return 0
-}
-
-func (m *STM) GetClusterId() uint64 {
-	if m != nil {
-		return m.ClusterId
-	}
-	return 0
-}
-
-func (m *STM) GetNodeId() uint64 {
-	if m != nil {
-		return m.NodeId
 	}
 	return 0
 }
@@ -165,7 +173,7 @@ func (m *Statement) Reset()         { *m = Statement{} }
 func (m *Statement) String() string { return proto.CompactTextString(m) }
 func (*Statement) ProtoMessage()    {}
 func (*Statement) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_76ebdc015f053025, []int{1}
+	return fileDescriptor_stmpb_dd5e5858d725939f, []int{1}
 }
 func (m *Statement) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -250,7 +258,7 @@ func (m *OfflineParams) Reset()         { *m = OfflineParams{} }
 func (m *OfflineParams) String() string { return proto.CompactTextString(m) }
 func (*OfflineParams) ProtoMessage()    {}
 func (*OfflineParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_76ebdc015f053025, []int{2}
+	return fileDescriptor_stmpb_dd5e5858d725939f, []int{2}
 }
 func (m *OfflineParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -330,9 +338,24 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
 	}
+	if m.BoxId != 0 {
+		dAtA[i] = 0x10
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.BoxId))
+	}
+	if m.ClusterId != 0 {
+		dAtA[i] = 0x18
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.ClusterId))
+	}
+	if m.NodeId != 0 {
+		dAtA[i] = 0x20
+		i++
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NodeId))
+	}
 	if len(m.Keepers) > 0 {
 		for k, _ := range m.Keepers {
-			dAtA[i] = 0x12
+			dAtA[i] = 0x2a
 			i++
 			v := m.Keepers[k]
 			mapSize := 1 + sovStmpb(uint64(k)) + 1 + len(v) + sovStmpb(uint64(len(v)))
@@ -348,7 +371,7 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 	}
 	if len(m.Zbufs) > 0 {
 		for k, _ := range m.Zbufs {
-			dAtA[i] = 0x1a
+			dAtA[i] = 0x32
 			i++
 			v := m.Zbufs[k]
 			msgSize := 0
@@ -376,7 +399,7 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 	}
 	if len(m.Groups) > 0 {
 		for k, _ := range m.Groups {
-			dAtA[i] = 0x22
+			dAtA[i] = 0x3a
 			i++
 			v := m.Groups[k]
 			msgSize := 0
@@ -401,24 +424,9 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 			}
 		}
 	}
-	if len(m.Clones) > 0 {
-		for k, _ := range m.Clones {
-			dAtA[i] = 0x2a
-			i++
-			v := m.Clones[k]
-			mapSize := 1 + sovStmpb(uint64(k)) + 1 + sovStmpb(uint64(v))
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			dAtA[i] = 0x10
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(v))
-		}
-	}
 	if len(m.Offlines) > 0 {
 		for k, _ := range m.Offlines {
-			dAtA[i] = 0x32
+			dAtA[i] = 0x42
 			i++
 			v := m.Offlines[k]
 			msgSize := 0
@@ -443,20 +451,25 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 			}
 		}
 	}
+	if len(m.Clones) > 0 {
+		for k, _ := range m.Clones {
+			dAtA[i] = 0x4a
+			i++
+			v := m.Clones[k]
+			mapSize := 1 + sovStmpb(uint64(k)) + 1 + sovStmpb(uint64(v))
+			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
+			dAtA[i] = 0x8
+			i++
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			dAtA[i] = 0x10
+			i++
+			i = encodeVarintStmpb(dAtA, i, uint64(v))
+		}
+	}
 	if m.NextJobId != 0 {
-		dAtA[i] = 0x38
+		dAtA[i] = 0x50
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.NextJobId))
-	}
-	if m.ClusterId != 0 {
-		dAtA[i] = 0x40
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.ClusterId))
-	}
-	if m.NodeId != 0 {
-		dAtA[i] = 0x48
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.NodeId))
 	}
 	if len(m.Collapse) > 0 {
 		dAtA5 := make([]byte, len(m.Collapse)*10)
@@ -470,7 +483,7 @@ func (m *STM) MarshalTo(dAtA []byte) (int, error) {
 			dAtA5[j4] = uint8(num)
 			j4++
 		}
-		dAtA[i] = 0x52
+		dAtA[i] = 0x5a
 		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(j4))
 		i += copy(dAtA[i:], dAtA5[:j4])
@@ -595,6 +608,15 @@ func (m *STM) Size() (n int) {
 	if m.Version != 0 {
 		n += 1 + sovStmpb(uint64(m.Version))
 	}
+	if m.BoxId != 0 {
+		n += 1 + sovStmpb(uint64(m.BoxId))
+	}
+	if m.ClusterId != 0 {
+		n += 1 + sovStmpb(uint64(m.ClusterId))
+	}
+	if m.NodeId != 0 {
+		n += 1 + sovStmpb(uint64(m.NodeId))
+	}
 	if len(m.Keepers) > 0 {
 		for k, v := range m.Keepers {
 			_ = k
@@ -629,14 +651,6 @@ func (m *STM) Size() (n int) {
 			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
 		}
 	}
-	if len(m.Clones) > 0 {
-		for k, v := range m.Clones {
-			_ = k
-			_ = v
-			mapEntrySize := 1 + sovStmpb(uint64(k)) + 1 + sovStmpb(uint64(v))
-			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
-		}
-	}
 	if len(m.Offlines) > 0 {
 		for k, v := range m.Offlines {
 			_ = k
@@ -650,14 +664,16 @@ func (m *STM) Size() (n int) {
 			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
 		}
 	}
+	if len(m.Clones) > 0 {
+		for k, v := range m.Clones {
+			_ = k
+			_ = v
+			mapEntrySize := 1 + sovStmpb(uint64(k)) + 1 + sovStmpb(uint64(v))
+			n += mapEntrySize + 1 + sovStmpb(uint64(mapEntrySize))
+		}
+	}
 	if m.NextJobId != 0 {
 		n += 1 + sovStmpb(uint64(m.NextJobId))
-	}
-	if m.ClusterId != 0 {
-		n += 1 + sovStmpb(uint64(m.ClusterId))
-	}
-	if m.NodeId != 0 {
-		n += 1 + sovStmpb(uint64(m.NodeId))
 	}
 	if len(m.Collapse) > 0 {
 		l = 0
@@ -784,6 +800,63 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 			}
 		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field BoxId", wireType)
+			}
+			m.BoxId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.BoxId |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ClusterId", wireType)
+			}
+			m.ClusterId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.ClusterId |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field NodeId", wireType)
+			}
+			m.NodeId = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.NodeId |= (uint64(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 5:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Keepers", wireType)
 			}
@@ -890,7 +963,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 			m.Keepers[mapkey] = mapvalue
 			iNdEx = postIndex
-		case 3:
+		case 6:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Zbufs", wireType)
 			}
@@ -1013,7 +1086,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 			m.Zbufs[mapkey] = mapvalue
 			iNdEx = postIndex
-		case 4:
+		case 7:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Groups", wireType)
 			}
@@ -1125,103 +1198,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 			m.Groups[mapkey] = mapvalue
 			iNdEx = postIndex
-		case 5:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Clones", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return ErrIntOverflowStmpb
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return ErrInvalidLengthStmpb
-			}
-			postIndex := iNdEx + msglen
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.Clones == nil {
-				m.Clones = make(map[uint64]uint32)
-			}
-			var mapkey uint64
-			var mapvalue uint32
-			for iNdEx < postIndex {
-				entryPreIndex := iNdEx
-				var wire uint64
-				for shift := uint(0); ; shift += 7 {
-					if shift >= 64 {
-						return ErrIntOverflowStmpb
-					}
-					if iNdEx >= l {
-						return io.ErrUnexpectedEOF
-					}
-					b := dAtA[iNdEx]
-					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
-					if b < 0x80 {
-						break
-					}
-				}
-				fieldNum := int32(wire >> 3)
-				if fieldNum == 1 {
-					for shift := uint(0); ; shift += 7 {
-						if shift >= 64 {
-							return ErrIntOverflowStmpb
-						}
-						if iNdEx >= l {
-							return io.ErrUnexpectedEOF
-						}
-						b := dAtA[iNdEx]
-						iNdEx++
-						mapkey |= (uint64(b) & 0x7F) << shift
-						if b < 0x80 {
-							break
-						}
-					}
-				} else if fieldNum == 2 {
-					for shift := uint(0); ; shift += 7 {
-						if shift >= 64 {
-							return ErrIntOverflowStmpb
-						}
-						if iNdEx >= l {
-							return io.ErrUnexpectedEOF
-						}
-						b := dAtA[iNdEx]
-						iNdEx++
-						mapvalue |= (uint32(b) & 0x7F) << shift
-						if b < 0x80 {
-							break
-						}
-					}
-				} else {
-					iNdEx = entryPreIndex
-					skippy, err := skipStmpb(dAtA[iNdEx:])
-					if err != nil {
-						return err
-					}
-					if skippy < 0 {
-						return ErrInvalidLengthStmpb
-					}
-					if (iNdEx + skippy) > postIndex {
-						return io.ErrUnexpectedEOF
-					}
-					iNdEx += skippy
-				}
-			}
-			m.Clones[mapkey] = mapvalue
-			iNdEx = postIndex
-		case 6:
+		case 8:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Offlines", wireType)
 			}
@@ -1333,7 +1310,103 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 			m.Offlines[mapkey] = mapvalue
 			iNdEx = postIndex
-		case 7:
+		case 9:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Clones", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowStmpb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= (int(b) & 0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthStmpb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Clones == nil {
+				m.Clones = make(map[uint64]uint32)
+			}
+			var mapkey uint64
+			var mapvalue uint32
+			for iNdEx < postIndex {
+				entryPreIndex := iNdEx
+				var wire uint64
+				for shift := uint(0); ; shift += 7 {
+					if shift >= 64 {
+						return ErrIntOverflowStmpb
+					}
+					if iNdEx >= l {
+						return io.ErrUnexpectedEOF
+					}
+					b := dAtA[iNdEx]
+					iNdEx++
+					wire |= (uint64(b) & 0x7F) << shift
+					if b < 0x80 {
+						break
+					}
+				}
+				fieldNum := int32(wire >> 3)
+				if fieldNum == 1 {
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapkey |= (uint64(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+				} else if fieldNum == 2 {
+					for shift := uint(0); ; shift += 7 {
+						if shift >= 64 {
+							return ErrIntOverflowStmpb
+						}
+						if iNdEx >= l {
+							return io.ErrUnexpectedEOF
+						}
+						b := dAtA[iNdEx]
+						iNdEx++
+						mapvalue |= (uint32(b) & 0x7F) << shift
+						if b < 0x80 {
+							break
+						}
+					}
+				} else {
+					iNdEx = entryPreIndex
+					skippy, err := skipStmpb(dAtA[iNdEx:])
+					if err != nil {
+						return err
+					}
+					if skippy < 0 {
+						return ErrInvalidLengthStmpb
+					}
+					if (iNdEx + skippy) > postIndex {
+						return io.ErrUnexpectedEOF
+					}
+					iNdEx += skippy
+				}
+			}
+			m.Clones[mapkey] = mapvalue
+			iNdEx = postIndex
+		case 10:
 			if wireType != 0 {
 				return fmt.Errorf("proto: wrong wireType = %d for field NextJobId", wireType)
 			}
@@ -1352,45 +1425,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					break
 				}
 			}
-		case 8:
-			if wireType != 0 {
-				return fmt.Errorf("proto: wrong wireType = %d for field ClusterId", wireType)
-			}
-			m.ClusterId = 0
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return ErrIntOverflowStmpb
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				m.ClusterId |= (uint64(b) & 0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-		case 9:
-			if wireType != 0 {
-				return fmt.Errorf("proto: wrong wireType = %d for field NodeId", wireType)
-			}
-			m.NodeId = 0
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return ErrIntOverflowStmpb
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				m.NodeId |= (uint64(b) & 0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-		case 10:
+		case 11:
 			if wireType == 0 {
 				var v uint32
 				for shift := uint(0); ; shift += 7 {
@@ -1886,44 +1921,45 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_76ebdc015f053025) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_dd5e5858d725939f) }
 
-var fileDescriptor_stmpb_76ebdc015f053025 = []byte{
-	// 563 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x54, 0x4b, 0x6f, 0xd3, 0x40,
-	0x10, 0xc6, 0x75, 0xec, 0xd4, 0xe3, 0xa4, 0x44, 0xab, 0x3e, 0xac, 0x48, 0x44, 0x51, 0xe0, 0x60,
-	0x84, 0x08, 0x22, 0x70, 0x80, 0x1e, 0xcb, 0x33, 0x85, 0xaa, 0xc8, 0xe9, 0xa9, 0x97, 0xc8, 0x8f,
-	0x4d, 0x30, 0xb1, 0xbd, 0x96, 0x77, 0x13, 0x51, 0xfe, 0x04, 0x07, 0x2e, 0xfc, 0x24, 0x8e, 0xfc,
-	0x04, 0x94, 0xfe, 0x11, 0xb4, 0x0f, 0x87, 0x4d, 0x41, 0xe2, 0xe6, 0xef, 0x35, 0x9e, 0x19, 0x67,
-	0x02, 0x2e, 0x65, 0x79, 0x19, 0x0d, 0xcb, 0x8a, 0x30, 0x82, 0x2c, 0x01, 0xba, 0xfb, 0x73, 0x32,
-	0x27, 0x82, 0x79, 0xc4, 0x9f, 0xa4, 0xd8, 0x6d, 0xe5, 0x98, 0x85, 0xb5, 0x75, 0x70, 0x6d, 0x81,
-	0x39, 0xb9, 0x38, 0x43, 0x1e, 0x34, 0x57, 0xb8, 0xa2, 0x29, 0x29, 0x3c, 0xa3, 0x6f, 0xf8, 0x8d,
-	0xa0, 0x86, 0xe8, 0x31, 0x34, 0x17, 0x18, 0x97, 0xb8, 0xa2, 0xde, 0x4e, 0xdf, 0xf4, 0xdd, 0xd1,
-	0xd1, 0x50, 0xbe, 0x6b, 0x72, 0x71, 0x36, 0x7c, 0x27, 0x95, 0x57, 0x05, 0xab, 0xae, 0x82, 0xda,
-	0x87, 0x1e, 0x80, 0xf5, 0x25, 0x5a, 0xce, 0xa8, 0x67, 0x8a, 0xc0, 0x81, 0x16, 0xb8, 0xe4, 0xbc,
-	0xb4, 0x4b, 0x0f, 0x1a, 0x82, 0x3d, 0xaf, 0xc8, 0xb2, 0xa4, 0x5e, 0x43, 0xb8, 0x0f, 0x35, 0xf7,
-	0x1b, 0x21, 0x48, 0xbb, 0x72, 0x71, 0x7f, 0x9c, 0x91, 0x02, 0x53, 0xcf, 0xfa, 0xcb, 0xff, 0x42,
-	0x08, 0xca, 0x2f, 0x5d, 0xe8, 0x29, 0xec, 0x92, 0xd9, 0x2c, 0x4b, 0x79, 0xc2, 0x16, 0x09, 0x4f,
-	0x4b, 0x9c, 0x2b, 0x49, 0x66, 0x36, 0x4e, 0xd4, 0x03, 0xb7, 0xc0, 0x9f, 0xd9, 0xf4, 0x13, 0x89,
-	0xa6, 0x69, 0xe2, 0x35, 0xc5, 0x4e, 0x1c, 0x4e, 0x9d, 0x92, 0x68, 0x9c, 0xa0, 0x3b, 0x00, 0x71,
-	0xb6, 0xa4, 0x0c, 0x57, 0x5c, 0xde, 0x95, 0xb2, 0x62, 0xc6, 0x09, 0x3a, 0x82, 0x66, 0x41, 0x12,
-	0xcc, 0x35, 0x47, 0x68, 0x36, 0x87, 0xe3, 0x04, 0x75, 0x61, 0x37, 0x26, 0x59, 0x16, 0x96, 0x14,
-	0x7b, 0xd0, 0x37, 0xfd, 0x76, 0xb0, 0xc1, 0xdd, 0x63, 0x68, 0xe9, 0xfb, 0x44, 0x1d, 0x30, 0x17,
-	0xf8, 0x4a, 0x7d, 0x0f, 0xfe, 0x88, 0xf6, 0xc1, 0x5a, 0x85, 0xd9, 0x12, 0x7b, 0x3b, 0x7d, 0xc3,
-	0x77, 0x02, 0x09, 0x8e, 0x77, 0x9e, 0x19, 0xdd, 0xd7, 0x00, 0x7f, 0x56, 0xab, 0x27, 0x1d, 0x99,
-	0x1c, 0xe8, 0x49, 0x77, 0xd4, 0x1a, 0xaa, 0x5f, 0xc1, 0xe5, 0xc9, 0x72, 0xa6, 0xd7, 0x79, 0x0b,
-	0xae, 0xb6, 0x74, 0xbd, 0x50, 0x5b, 0x16, 0xba, 0xbb, 0x5d, 0xa8, 0x5d, 0x17, 0x12, 0x29, 0xbd,
-	0xd2, 0x73, 0x70, 0xb5, 0xcf, 0xf1, 0xbf, 0x61, 0xda, 0x7a, 0xf4, 0x1c, 0xda, 0x5b, 0xdf, 0xe5,
-	0x1f, 0x61, 0x7f, 0xbb, 0x0d, 0x54, 0xb7, 0xa1, 0x72, 0xa7, 0x24, 0xd2, 0x0a, 0x0e, 0xbe, 0x19,
-	0xe0, 0x4c, 0x58, 0xc8, 0x70, 0x8e, 0x0b, 0xc6, 0x5f, 0x4c, 0x63, 0x52, 0x62, 0x35, 0x96, 0x04,
-	0xe8, 0x10, 0xec, 0x1c, 0xb3, 0x8f, 0x24, 0x51, 0xfd, 0x28, 0xc4, 0xf9, 0x30, 0x66, 0xfc, 0x30,
-	0x4c, 0xc9, 0x4b, 0x54, 0xf7, 0xd4, 0xe8, 0x1b, 0x7e, 0xeb, 0xc6, 0x40, 0x96, 0xe0, 0x24, 0xd0,
-	0x2f, 0xcb, 0xde, 0xba, 0xac, 0xc1, 0x57, 0x63, 0x33, 0xe7, 0x87, 0xb0, 0x0a, 0x73, 0x8a, 0x1e,
-	0x82, 0x5d, 0xe1, 0x90, 0xaa, 0x23, 0xdc, 0x1b, 0x1d, 0xdc, 0x18, 0x2b, 0x10, 0x62, 0xa0, 0x4c,
-	0xe8, 0x1e, 0xec, 0xe5, 0x69, 0x31, 0x4d, 0x52, 0xba, 0x98, 0xd2, 0x32, 0x8c, 0xe5, 0x36, 0x1a,
-	0x41, 0x2b, 0x4f, 0x8b, 0x97, 0x29, 0x5d, 0x4c, 0x38, 0x87, 0xee, 0x43, 0x27, 0xa5, 0x24, 0x0b,
-	0x79, 0xd7, 0xd3, 0x0c, 0xaf, 0x70, 0x26, 0x0f, 0xd3, 0x09, 0x6e, 0x6f, 0xf8, 0xf7, 0x82, 0x3e,
-	0xe9, 0xfc, 0x58, 0xf7, 0x8c, 0x9f, 0xeb, 0x9e, 0xf1, 0x6b, 0xdd, 0x33, 0xbe, 0x5f, 0xf7, 0x6e,
-	0x45, 0xb6, 0xf8, 0x9b, 0x78, 0xf2, 0x3b, 0x00, 0x00, 0xff, 0xff, 0x0d, 0xfb, 0x39, 0x4a, 0x60,
-	0x04, 0x00, 0x00,
+var fileDescriptor_stmpb_dd5e5858d725939f = []byte{
+	// 578 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x54, 0xcb, 0x6e, 0xd3, 0x4c,
+	0x14, 0xfe, 0x5d, 0xd7, 0x4e, 0x7c, 0x9c, 0xf4, 0x8f, 0x46, 0x4d, 0x6b, 0x45, 0x22, 0x8a, 0x02,
+	0x8b, 0x20, 0x44, 0x10, 0x81, 0x05, 0x74, 0x59, 0xae, 0x29, 0x54, 0x45, 0x4e, 0x57, 0xdd, 0x44,
+	0xbe, 0x4c, 0x82, 0x89, 0xed, 0xb1, 0x3c, 0x93, 0x28, 0xe5, 0x25, 0x58, 0xb0, 0xe1, 0x91, 0x58,
+	0xf2, 0x08, 0x28, 0xbc, 0x05, 0x2b, 0x34, 0x17, 0x87, 0x49, 0x41, 0x62, 0xe7, 0xf3, 0xdd, 0xc6,
+	0xfe, 0xec, 0x63, 0x70, 0x29, 0xcb, 0x8a, 0x70, 0x58, 0x94, 0x84, 0x11, 0x64, 0x89, 0xa1, 0x73,
+	0x38, 0x27, 0x73, 0x22, 0x90, 0x07, 0xfc, 0x4a, 0x92, 0x9d, 0x46, 0x86, 0x59, 0x50, 0x49, 0xfb,
+	0x3f, 0x2d, 0x30, 0x27, 0x97, 0xe7, 0xc8, 0x83, 0xda, 0x0a, 0x97, 0x34, 0x21, 0xb9, 0x67, 0xf4,
+	0x8c, 0xc1, 0xbe, 0x5f, 0x8d, 0xa8, 0x0d, 0x76, 0x48, 0xd6, 0xd3, 0x24, 0xf6, 0xf6, 0x04, 0x61,
+	0x85, 0x64, 0x3d, 0x8e, 0xd1, 0x2d, 0x80, 0x28, 0x5d, 0x52, 0x86, 0x4b, 0x4e, 0x99, 0x82, 0x72,
+	0x14, 0x32, 0x8e, 0xd1, 0x31, 0xd4, 0x72, 0x12, 0x63, 0xce, 0xed, 0x0b, 0xce, 0xe6, 0xe3, 0x38,
+	0x46, 0x0f, 0xa1, 0xb6, 0xc0, 0xb8, 0xc0, 0x25, 0xf5, 0xac, 0x9e, 0x39, 0x70, 0x47, 0xc7, 0x43,
+	0x79, 0xeb, 0x93, 0xcb, 0xf3, 0xe1, 0x1b, 0xc9, 0xbc, 0xc8, 0x59, 0x79, 0xed, 0x57, 0x3a, 0x74,
+	0x0f, 0xac, 0x8f, 0xe1, 0x72, 0x46, 0x3d, 0x5b, 0x18, 0xda, 0x9a, 0xe1, 0x8a, 0xe3, 0x52, 0x2e,
+	0x35, 0x68, 0x08, 0xf6, 0xbc, 0x24, 0xcb, 0x82, 0x7a, 0x35, 0xa1, 0x3e, 0xd2, 0xd4, 0xaf, 0x04,
+	0x21, 0xe5, 0x4a, 0x85, 0x1e, 0x43, 0x9d, 0xcc, 0x66, 0x69, 0x92, 0x63, 0xea, 0xd5, 0x85, 0xc3,
+	0xd3, 0x1c, 0x17, 0x8a, 0x92, 0x9e, 0xad, 0x92, 0x9f, 0x12, 0xa5, 0x84, 0x7b, 0x9c, 0x3f, 0x4e,
+	0x79, 0x26, 0x08, 0x75, 0x8a, 0x54, 0xa1, 0x2e, 0xb8, 0x39, 0x5e, 0xb3, 0xe9, 0x07, 0x12, 0xf2,
+	0x4a, 0x40, 0xd6, 0xc5, 0xa1, 0x33, 0x12, 0x8e, 0x63, 0xd4, 0x81, 0x7a, 0x44, 0xd2, 0x34, 0x28,
+	0x28, 0xf6, 0xdc, 0x9e, 0x39, 0x68, 0xfa, 0xdb, 0xb9, 0x73, 0x02, 0x0d, 0xbd, 0x17, 0xd4, 0x02,
+	0x73, 0x81, 0xaf, 0xd5, 0x6b, 0xe2, 0x97, 0xe8, 0x10, 0xac, 0x55, 0x90, 0x2e, 0xb1, 0x78, 0x43,
+	0x8e, 0x2f, 0x87, 0x93, 0xbd, 0x27, 0x46, 0xe7, 0x25, 0xc0, 0xef, 0x8a, 0x74, 0xa7, 0x23, 0x9d,
+	0x7d, 0xdd, 0xe9, 0x8e, 0x1a, 0x43, 0xf5, 0x71, 0x5c, 0x9d, 0x2e, 0x67, 0x7a, 0xce, 0x6b, 0x70,
+	0xb5, 0xf2, 0xf4, 0xa0, 0xa6, 0x0c, 0xba, 0xbd, 0x1b, 0xd4, 0xac, 0x82, 0x84, 0x4b, 0x4f, 0xba,
+	0x80, 0xe6, 0x4e, 0xa9, 0x7f, 0x79, 0x9c, 0xc1, 0x6e, 0x16, 0xaa, 0xb2, 0x94, 0xef, 0x8c, 0x84,
+	0x7a, 0xe0, 0x53, 0x70, 0xb5, 0xc6, 0xff, 0xd5, 0x4e, 0x53, 0xb3, 0xf6, 0x3f, 0x1b, 0xe0, 0x4c,
+	0x58, 0xc0, 0x70, 0x86, 0x73, 0xc6, 0x75, 0x34, 0x22, 0x05, 0x56, 0x8f, 0x25, 0x07, 0x74, 0x04,
+	0x76, 0x86, 0xd9, 0x7b, 0x12, 0x2b, 0xbb, 0x9a, 0x38, 0x1e, 0x44, 0x8c, 0xef, 0x8b, 0x29, 0x71,
+	0x39, 0x55, 0xe7, 0xf3, 0x8f, 0xbe, 0x71, 0xe3, 0x7c, 0x4b, 0x60, 0x72, 0xd0, 0x17, 0xce, 0xde,
+	0x59, 0xb8, 0xfe, 0x27, 0x63, 0x5b, 0xd1, 0xbb, 0xa0, 0x0c, 0x32, 0x8a, 0xee, 0x83, 0x5d, 0xe2,
+	0x80, 0xaa, 0xdd, 0x3c, 0x18, 0xb5, 0x6f, 0x34, 0xe2, 0x0b, 0xd2, 0x57, 0x22, 0x74, 0x07, 0x0e,
+	0xb2, 0x24, 0x9f, 0xc6, 0x09, 0x5d, 0x4c, 0x69, 0x11, 0x44, 0x58, 0x6d, 0x6e, 0x23, 0x4b, 0xf2,
+	0xe7, 0x09, 0x5d, 0x4c, 0x38, 0x86, 0xee, 0x42, 0x2b, 0xa1, 0x24, 0x0d, 0xf8, 0x5d, 0x4f, 0x53,
+	0xbc, 0xc2, 0x29, 0xf5, 0xcc, 0x9e, 0x39, 0x70, 0xfc, 0xff, 0xb7, 0xf8, 0x5b, 0x01, 0x9f, 0xb6,
+	0xbe, 0x6e, 0xba, 0xc6, 0xb7, 0x4d, 0xd7, 0xf8, 0xbe, 0xe9, 0x1a, 0x5f, 0x7e, 0x74, 0xff, 0x0b,
+	0x6d, 0xf1, 0xf7, 0x78, 0xf4, 0x2b, 0x00, 0x00, 0xff, 0xff, 0x7c, 0xf9, 0x2b, 0xd5, 0x77, 0x04,
+	0x00, 0x00,
 }

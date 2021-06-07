@@ -21,6 +21,7 @@ export PATH=$ZPROTO_ROOT/_tools/bin:$GOPATH/bin:$PATH
 echo "install tools..."
 go get golang.org/x/tools/cmd/goimports@v0.0.0-20190524140312-2c0ae7006135
 go get github.com/gogo/protobuf/protoc-gen-gofast@636bf0302bc95575d69441b25a2603156ffdddf1
+echo "install tools done"
 
 function collect() {
     file=$(basename $1)
