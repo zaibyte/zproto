@@ -51,7 +51,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_9558174347ddb4da, []int{0}
+	return fileDescriptor_stmpb_648e29a106bb65a5, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -181,7 +181,7 @@ func (m *Statement) Reset()         { *m = Statement{} }
 func (m *Statement) String() string { return proto.CompactTextString(m) }
 func (*Statement) ProtoMessage()    {}
 func (*Statement) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_9558174347ddb4da, []int{1}
+	return fileDescriptor_stmpb_648e29a106bb65a5, []int{1}
 }
 func (m *Statement) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -266,7 +266,7 @@ func (m *OfflineParams) Reset()         { *m = OfflineParams{} }
 func (m *OfflineParams) String() string { return proto.CompactTextString(m) }
 func (*OfflineParams) ProtoMessage()    {}
 func (*OfflineParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_9558174347ddb4da, []int{2}
+	return fileDescriptor_stmpb_648e29a106bb65a5, []int{2}
 }
 func (m *OfflineParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -317,6 +317,8 @@ func (m *OfflineParams) GetIsolationLevels() []string {
 }
 
 type ExtParams struct {
+	// It's the estimated size of this extent for keeper ensuring a disk having enough free space.
+	// If zero, STM will invoke function in zaipkg/extutil to calculate the size.
 	Size_                uint64   `protobuf:"varint,1,opt,name=size,proto3" json:"size,omitempty"`
 	Params               []byte   `protobuf:"bytes,2,opt,name=params,proto3" json:"params,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
@@ -328,7 +330,7 @@ func (m *ExtParams) Reset()         { *m = ExtParams{} }
 func (m *ExtParams) String() string { return proto.CompactTextString(m) }
 func (*ExtParams) ProtoMessage()    {}
 func (*ExtParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_9558174347ddb4da, []int{3}
+	return fileDescriptor_stmpb_648e29a106bb65a5, []int{3}
 }
 func (m *ExtParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -382,7 +384,7 @@ func (m *ExtV1Params) Reset()         { *m = ExtV1Params{} }
 func (m *ExtV1Params) String() string { return proto.CompactTextString(m) }
 func (*ExtV1Params) ProtoMessage()    {}
 func (*ExtV1Params) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_9558174347ddb4da, []int{4}
+	return fileDescriptor_stmpb_648e29a106bb65a5, []int{4}
 }
 func (m *ExtV1Params) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -2443,9 +2445,9 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_9558174347ddb4da) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_648e29a106bb65a5) }
 
-var fileDescriptor_stmpb_9558174347ddb4da = []byte{
+var fileDescriptor_stmpb_648e29a106bb65a5 = []byte{
 	// 672 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x54, 0x4f, 0x6f, 0xd3, 0x4e,
 	0x10, 0xfd, 0xb9, 0x6e, 0x9c, 0x7a, 0xec, 0xf4, 0x17, 0xad, 0xfa, 0xc7, 0x44, 0x22, 0x0a, 0x01,

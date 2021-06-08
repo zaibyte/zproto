@@ -51,7 +51,9 @@ message OfflineParams {
 }
 
 message ExtParams {
-  uint64 size = 1;  // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
+  // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
+  // If zero, STM will invoke function in zaipkg/extutil to calculate the size.
+  uint64 size = 1;
   bytes params = 2; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
 }
 
