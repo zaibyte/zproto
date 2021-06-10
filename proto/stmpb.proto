@@ -9,6 +9,7 @@ option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
 // STM is keeper's memory state machine structure.
+// It's the version 1 State Machine.
 message STM {
   // version is STM version, for rejecting updating STM when proposal version is old.
   // Only use version when the there may be a race in updating process.
@@ -59,4 +60,11 @@ message ExtParams {
 
 message ExtV1Params {
   uint64 segment_size = 1;
+}
+
+message Dump {
+  uint64 stm_version = 1;
+  uint64 stm_checksum = 2;
+  uint64 created_ts = 3;
+  bytes stm = 4;
 }
