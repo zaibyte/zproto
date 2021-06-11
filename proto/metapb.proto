@@ -8,7 +8,7 @@ option (gogoproto.marshaler_all) = true;
 option (gogoproto.unmarshaler_all) = true;
 
 message InsZBuf {
-  map<uint32, ZBuf> zbufs = 1;
+  map<string, ZBuf> zbufs = 1;
 }
 
 message ZBuf {
