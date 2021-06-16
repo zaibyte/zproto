@@ -20,7 +20,6 @@ message ZBuf {
   repeated uint32 supported_versions = 5;
   // The last heartbeat timestamp of the store.
   int64 last_heartbeat = 6;
-  string rack_id = 7;
 }
 
 enum ZBufState {
@@ -52,7 +51,6 @@ message Disk {
   DiskType type = 5;
   string instance_id = 6;
   string s_n = 7;
-  string rack_id = 8;
 }
 
 enum DiskState {
