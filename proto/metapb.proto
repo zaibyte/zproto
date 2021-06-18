@@ -34,6 +34,9 @@ enum ZBufState {
   ZBuf_Offline = 3;
   // This instance is shut down and has no data on it, so the instance can be removed.
   ZBuf_Tombstone = 4;
+  // Indicates all states of zBuf.
+  // It could be used for getting all state zBufs when request Keeper state_machine.
+  ZBuf_All = 5;
 }
 
 enum DiskType {

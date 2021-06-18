@@ -92,7 +92,7 @@ message GetZBufResponse {
 
 message GetAllZbufResponse {
     ResponseHeader header = 1;
-    metapb.InsZBuf zbufs = 2;
+    repeated metapb.ZBuf zbufs = 2;
 }
 
 message ZBufHeartbeatRequest {
