@@ -62,6 +62,7 @@ enum DiskState {
   Disk_Broken = 2;
   Disk_Offline =3;  // See ZBuf_Offline.
   Disk_Tombstone = 4; // See ZBuf_Tombstone.
+  Disk_Disconnected  = 5; // Disk is lost in zBuf local storage, see https://g.tesamc.com/IT/keeper/issues/152 for details.
 }
 
 message Extents {
