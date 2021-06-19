@@ -55,7 +55,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{0}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -190,6 +190,9 @@ func (m *STM) GetExtParams() map[uint32]*ExtParams {
 }
 
 // Statement is the statement in state machine.
+// Naming it statement because its just a combination of a serial of actions,
+// not like a expression which could provide mathematics prove.
+//
 // Using scope & method at the same time for protecting our eyes:
 // The methods are so many. :D
 type Statement struct {
@@ -206,7 +209,7 @@ func (m *Statement) Reset()         { *m = Statement{} }
 func (m *Statement) String() string { return proto.CompactTextString(m) }
 func (*Statement) ProtoMessage()    {}
 func (*Statement) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{1}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{1}
 }
 func (m *Statement) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -277,7 +280,7 @@ func (m *OfflineParams) Reset()         { *m = OfflineParams{} }
 func (m *OfflineParams) String() string { return proto.CompactTextString(m) }
 func (*OfflineParams) ProtoMessage()    {}
 func (*OfflineParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{2}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{2}
 }
 func (m *OfflineParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -341,7 +344,7 @@ func (m *ExtParams) Reset()         { *m = ExtParams{} }
 func (m *ExtParams) String() string { return proto.CompactTextString(m) }
 func (*ExtParams) ProtoMessage()    {}
 func (*ExtParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{3}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{3}
 }
 func (m *ExtParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -395,7 +398,7 @@ func (m *ExtV1Params) Reset()         { *m = ExtV1Params{} }
 func (m *ExtV1Params) String() string { return proto.CompactTextString(m) }
 func (*ExtV1Params) ProtoMessage()    {}
 func (*ExtV1Params) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{4}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{4}
 }
 func (m *ExtV1Params) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -445,7 +448,7 @@ func (m *Dump) Reset()         { *m = Dump{} }
 func (m *Dump) String() string { return proto.CompactTextString(m) }
 func (*Dump) ProtoMessage()    {}
 func (*Dump) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_d2079a888777386f, []int{5}
+	return fileDescriptor_stmpb_c9cf01cdd29afe9f, []int{5}
 }
 func (m *Dump) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -2817,9 +2820,9 @@ var (
 	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
 )
 
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_d2079a888777386f) }
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_c9cf01cdd29afe9f) }
 
-var fileDescriptor_stmpb_d2079a888777386f = []byte{
+var fileDescriptor_stmpb_c9cf01cdd29afe9f = []byte{
 	// 766 bytes of a gzipped FileDescriptorProto
 	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x84, 0x54, 0xcb, 0x6e, 0xf3, 0x44,
 	0x14, 0xc6, 0x75, 0x2e, 0xf5, 0x71, 0x9c, 0x46, 0xa3, 0x5e, 0x4c, 0x24, 0x42, 0x30, 0x08, 0x19,

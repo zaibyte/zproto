@@ -39,6 +39,9 @@ message STM {
 }
 
 // Statement is the statement in state machine.
+// Naming it statement because its just a combination of a serial of actions,
+// not like a expression which could provide mathematics prove.
+//
 // Using scope & method at the same time for protecting our eyes:
 // The methods are so many. :D
 message Statement {
