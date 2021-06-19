@@ -23,15 +23,19 @@ message STM {
   map<uint64, string> keepers = 5;  // raft_node_id:keeper_address
 
   map<string, metapb.ZBuf> zbufs = 6;
-  map<uint32, metapb.Group> groups = 7;
 
-  map<uint64, metapb.OfflineJob> offlines = 8;
-  map<uint64, uint32> clones = 9;  // clone_job_id:group_id, for monitor.
-  uint64 next_job_id = 10;
+  uint32 last_group_id = 7;
+  uint32 next_group_id = 8;
+  repeated uint64 group_ids_bitmap = 9;
+  map<uint32, metapb.Group> groups = 10;
 
-  repeated uint32 collapse = 11;  // Collection of collapse group.  After manual fixing, should remove it from this list.
+  map<uint64, metapb.OfflineJob> offlines = 11;
+  map<uint64, uint32> clones = 12;  // clone_job_id:group_id, for monitor.
+  uint64 next_job_id = 13;
 
-  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
+  repeated uint32 collapse = 14;  // Collection of collapse group.  After manual fixing, should remove it from this list.
+
+  map<uint32, ExtParams> ext_params = 15; // ext_version:params. Each box will have fixed params for every extent version.
 }
 
 // Statement is the statement in state machine.
