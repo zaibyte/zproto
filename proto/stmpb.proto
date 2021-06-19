@@ -39,13 +39,13 @@ message STM {
 }
 
 // Statement is the statement in state machine.
+// Using scope & method at the same time for protecting our eyes:
+// The methods are so many. :D
 message Statement {
   uint32 scope = 1; // zbuf, group, clone...
   uint32 method = 2;  // create, delete, get... (defined in user side)
-  uint32 action = 3;  // reserved.
-  bytes key = 4;  // target. e.g. instance_id
-  bytes value = 5;  // new value of key.
-  uint64 version = 6; // Expected version in STM. If not, apply will be rejected.
+  bytes key = 3;  // target. e.g. instance_id
+  bytes value = 4;  // target's value. e.g. new value of the key.
 }
 
 // OfflineParams is used for creating offline job.
