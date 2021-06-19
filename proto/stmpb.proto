@@ -40,7 +40,7 @@ message STM {
 
 // Statement is the statement in state machine.
 // Naming it statement because its just a combination of a serial of actions,
-// not like a expression which could provide mathematics prove.
+// not like a expression which could provide mathematics property.
 //
 // Using scope & method at the same time for protecting our eyes:
 // The methods are so many. :D
@@ -49,6 +49,7 @@ message Statement {
   uint32 method = 2;  // create, delete, get... (defined in user side)
   bytes key = 3;  // target. e.g. instance_id
   bytes value = 4;  // target's value. e.g. new value of the key.
+  uint64 version = 5;   // Some methods need to check version.
 }
 
 // OfflineParams is used for creating offline job.
