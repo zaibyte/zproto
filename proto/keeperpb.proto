@@ -167,9 +167,3 @@ message Error {
     uint32 code = 1;
     string msg = 2;
 }
-
-message OfflineExecParams {
-    metapb.OfflineJob job = 1;
-    repeated metapb.Extent exts = 2;
-    uint64 version = 3;
-}
