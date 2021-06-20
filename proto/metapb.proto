@@ -185,3 +185,13 @@ enum OfflineState {
   Offline_Done = 3;
 }
 
+enum RemoveScope {
+  Remove_Disk = 0;
+  Remove_ZBuf = 1;
+}
+
+message RemoveParams {
+  RemoveScope scope = 1;
+  string scope_id = 2;
+}
+
