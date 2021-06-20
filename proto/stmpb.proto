@@ -52,13 +52,6 @@ message Statement {
   uint64 version = 5;   // Some methods need to check version.
 }
 
-// OfflineParams is used for creating offline job.
-message OfflineParams {
-  metapb.OfflineReason reason = 1;
-  uint64 min_disk_space = 2;  // Bytes.
-  repeated string isolation_levels = 3;
-}
-
 message ExtParams {
   // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
   // If zero, STM will invoke function in zaipkg/extutil to calculate the size.
