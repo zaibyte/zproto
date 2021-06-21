@@ -33,9 +33,7 @@ message STM {
   map<uint64, uint32> clones = 12;  // clone_job_id:group_id, for monitor.
   uint64 next_job_id = 13;
 
-  repeated uint32 collapse = 14;  // Collection of collapse group.  After manual fixing, should remove it from this list.
-
-  map<uint32, ExtParams> ext_params = 15; // ext_version:params. Each box will have fixed params for every extent version.
+  map<uint32, ExtParams> ext_params = 14; // ext_version:params. Each box will have fixed params for every extent version.
 }
 
 // Statement is the statement in state machine.
