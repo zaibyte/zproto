@@ -78,7 +78,7 @@ message Extent {
   // the new one will not be sent to Keeper, saving I/O.
   uint64 avail = 4;
   uint32 version = 5;
-  uint32 disk_id = 6;
+  string disk_id = 6;
   string instance_id = 7;
   DiskType prefer_disk = 8;
   CloneJob clone_job = 9;
