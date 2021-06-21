@@ -31,6 +31,7 @@ enum ZBufState {
   ZBuf_Down = 2;
   // This instance is shutting down, but is still in service.
   // It will happen when we set the instance offline, but the box still need it for migrating data.
+  // Offline will only be set after offline job has been created.
   ZBuf_Offline = 3;
   // This instance is shut down and has no data on it, so the instance can be removed.
   ZBuf_Tombstone = 4;
@@ -154,15 +155,9 @@ message OfflineJob {
   OfflinePrepareParams params = 6;
 }
 
-enum OfflineScope {
-  Offline_Disk = 0;
-  Offline_ZBuf = 1;
-}
-
 message OfflinePrepareParams {
-  OfflineScope scope = 1;
-  string scope_id = 2;  // zbuf_id or disk_id.
-  OfflineReason reason = 3;
+  DeviceScope device = 1;
+  OfflineReason reason = 2;
 }
 
 message OfflineExecParams {
@@ -185,13 +180,14 @@ enum OfflineState {
   Offline_Done = 3;
 }
 
-enum RemoveScope {
-  Remove_Disk = 0;
-  Remove_ZBuf = 1;
+enum DeviceName {
+  Device_Disk = 0;
+  Device_ZBuf = 1;
 }
 
-message RemoveParams {
-  RemoveScope scope = 1;
-  string scope_id = 2;
+message DeviceScope {
+  DeviceName name = 1;
+  string device_id = 2;
+  string instance_id = 3; // Whether zBuf/disk or not, instance_id should not be empty.
 }
 
