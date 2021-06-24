@@ -50,8 +50,8 @@ enum DiskType {
 message Disk {
   DiskState state = 1;
   string id = 2;
-  uint64 size = 3;
-  uint64 used = 4;
+  uint64 size = 3;  // Disk capacity bytes.
+  uint64 used = 4;  // Disk used bytes.
   DiskType type = 5;
   string instance_id = 6;
   string s_n = 7;
@@ -82,6 +82,7 @@ message Extent {
   string instance_id = 7;
   DiskType prefer_disk = 8;
   CloneJob clone_job = 9;
+  int64 last_heartbeat = 10;
 }
 
 enum ExtentState {
@@ -150,7 +151,7 @@ message OfflineJob {
   OfflineState state = 1;
   uint64 id = 2;
   uint64 son_total = 3;
-  uint64 son_done = 4;
+  uint64 son_done = 4;  // Both of son state done & collapse is done.
   uint64 parent_job_id = 5;
   OfflinePrepareParams params = 6;
 }
@@ -174,9 +175,9 @@ enum OfflineState {
   // If so, none of extent clone job will be created.
   Offline_Init_Failed = 1;
   Offline_Doing = 2; // Related clone jobs have been created.
-  // Add related clone jobs have been done/failed/collapse.
-  // Offline process has no ability to deal with clone job failed/collapse,
-  // we regard failed/collapse as done.
+  // Add related clone jobs have been done/collapse.
+  // Offline process has no ability to deal with clone job collapse,
+  // we regard collapse as done.
   Offline_Done = 3;
 }
 
