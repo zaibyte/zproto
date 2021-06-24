@@ -39,6 +39,8 @@ service KEEPER {
     rpc DeleteObjs(DeleteObjsRequest) returns (ResponseHeader) {}
 
     rpc GetPutPolicy(RequestHeader) returns (GetPutPolicyResponse) {}
+
+    rpc Clean(CleanRequest) returns (ResponseHeader) {}
 }
 
 message RequestHeader {
@@ -161,6 +163,11 @@ message PutPolicy  {
 message GetPutPolicyResponse {
     ResponseHeader header = 1;
     repeated PutPolicy policies = 2;
+}
+
+message CleanRequest {
+    RequestHeader header = 1;
+    int64 expiration = 2;
 }
 
 message Error {
