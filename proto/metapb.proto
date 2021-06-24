@@ -18,7 +18,9 @@ message ZBuf {
   map<string, metapb.Disk> disks = 4;
   // Supported extent versions.
   repeated uint32 supported_versions = 5;
-  // The last heartbeat timestamp of the store.
+  // The last heartbeat timestamp,
+  // it could be used as a indicator of the zBuf server's health,
+  // because zBuf should keep heartbeat.
   int64 last_heartbeat = 6;
 }
 
@@ -74,15 +76,16 @@ message Extent {
   uint32 id = 2;
   uint64 size = 3;
   // avail is a roughly avail size(bytes) for this Extent.
-  // I don't want it update too frequently. If the checksum of last heartbeat is as same as the new one,
-  // the new one will not be sent to Keeper, saving I/O.
   uint64 avail = 4;
   uint32 version = 5;
   string disk_id = 6;
   string instance_id = 7;
   DiskType prefer_disk = 8;
   CloneJob clone_job = 9;
-  int64 last_heartbeat = 10;
+  // I don't want it update too frequently. If the checksum of last heartbeat is as same as the new one,
+  // the new one will not be sent to Keeper, saving I/O & reducing conflict in state-machine
+  // (the more changes, the more conflict).
+  int64 last_update = 10;
 }
 
 enum ExtentState {
@@ -154,6 +157,7 @@ message OfflineJob {
   uint64 son_done = 4;  // Both of son state done & collapse is done.
   uint64 parent_job_id = 5;
   OfflinePrepareParams params = 6;
+  int64 last_update = 7;
 }
 
 message OfflinePrepareParams {
