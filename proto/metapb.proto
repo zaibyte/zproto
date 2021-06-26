@@ -118,9 +118,10 @@ message Groups {
 
 enum GroupState {
   Group_ReadWrite = 0;
-  Group_Sealed = 1; // Can't write, there is at least one extent is unhealthy.
-  Group_Collapse = 2; // All extents are unhealthy.
-  Group_All = 3;
+  Group_Full = 1;
+  Group_Broken = 2; // Not all extents broke, at least one broken. Still could be read.
+  Group_Collapse = 3; // All extents are unhealthy.
+  Group_All = 4;
 }
 
 enum CloneJobState {
