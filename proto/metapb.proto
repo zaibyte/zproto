@@ -95,7 +95,8 @@ enum ExtentState {
   // After creating clone job of extent, the extent should be removed in keeper.
   Extent_Broken = 2;
   // When there is an unhealthy extent, other healthy extents will become sealed.
-  // And when we want to offline zbuf/disk, we set extents sealed (if healthy) on it.
+  // And when we want to offline zBuf/disk, we set extents sealed (if healthy) on it.
+  // Anyway, sealed extent is healthy, could be read.
   Extent_Sealed = 3;
   Extent_Clone = 4; // Clone destination.
 }
@@ -118,10 +119,11 @@ message Groups {
 
 enum GroupState {
   Group_ReadWrite = 0;
-  Group_Full = 1;
-  Group_Broken = 2; // Not all extents broke, at least one broken. Still could be read.
-  Group_Collapse = 3; // All extents are unhealthy.
-  Group_All = 4;
+  // Not all extents broke, at least one broken. Still could be read.
+  // Or there is at least one extent is full.
+  Group_Read = 1;
+  Group_Collapse = 2; // All extents are unhealthy.
+  Group_All = 3;
 }
 
 enum CloneJobState {
