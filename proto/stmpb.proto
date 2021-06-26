@@ -24,17 +24,15 @@ message STM {
 
   map<string, metapb.ZBuf> zbufs = 6;
 
-  uint32 last_group_id = 7;
-  uint32 next_group_id = 8;
-  repeated uint64 group_ids_bitmap = 9;
-  map<uint32, metapb.Group> groups = 10;
+  bytes group_ids_bitmap = 7;
+  map<uint32, metapb.Group> groups = 8;
 
-  map<uint64, metapb.OfflineJob> offlines = 11;
-  map<uint64, uint32> clones = 12;  // clone_job_id:group_id, for monitor.
-  uint64 next_job_id = 13;
+  map<uint64, metapb.OfflineJob> offlines = 9;
+  map<uint64, uint32> clones = 10;  // clone_job_id:group_id, for monitor.
+  uint64 next_job_id = 11;
 
-  map<uint32, ExtParams> ext_params = 14; // ext_version:params. Each box will have fixed params for every extent version.
-  uint32 replicas = 15;
+  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
+  uint32 replicas = 13;
 }
 
 // Statement is the statement in state machine.
@@ -52,10 +50,11 @@ message Statement {
 }
 
 message ExtParams {
+  uint32 version = 1; // ext_version.
   // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
   // If zero, STM will invoke function in zaipkg/extutil to calculate the size.
-  uint64 size = 1;
-  bytes params = 2; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
+  uint64 size = 2;
+  bytes params = 3; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
 }
 
 message ExtV1Params {
@@ -71,5 +70,5 @@ message Dump {
 
 message ZBufParams {
   uint32 replicas = 1;
-  repeated ExtParams exts_params = 2;
+  map<uint32, ExtParams> exts_params = 2;
 }
