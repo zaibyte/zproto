@@ -24,15 +24,16 @@ message STM {
 
   map<string, metapb.ZBuf> zbufs = 6;
 
-  bytes group_ids_bitmap = 7;
-  map<uint32, metapb.Group> groups = 8;
+  uint32 last_group_id = 7;
+  bytes group_ids_bitmap = 8;
+  map<uint32, metapb.Group> groups = 9;
 
-  map<uint64, metapb.OfflineJob> offlines = 9;
-  map<uint64, uint32> clones = 10;  // clone_job_id:group_id, for monitor.
-  uint64 next_job_id = 11;
+  map<uint64, metapb.OfflineJob> offlines = 10;
+  map<uint64, uint32> clones = 11;  // clone_job_id:group_id, for monitor.
+  uint64 next_job_id = 12;
 
-  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
-  uint32 replicas = 13;
+  map<uint32, ExtParams> ext_params = 13; // ext_version:params. Each box will have fixed params for every extent version.
+  uint32 replicas = 14;
 }
 
 // Statement is the statement in state machine.
