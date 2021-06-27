@@ -43,7 +43,6 @@ message RequestHeader {
     uint64 cluster_id = 2;
     // sender_id is the ID of the sender server instance id.
     string sender_id = 3;
-    uint32 crc = 4;
 }
 
 message ResponseHeader {
@@ -52,7 +51,6 @@ message ResponseHeader {
     // cluster_id is the ID of the cluster which sent the response.
     uint64 cluster_id = 2;
     Error error = 3;
-    uint32 crc = 4;
 }
 
 message GetMemberResponse {
