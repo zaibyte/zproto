@@ -193,3 +193,7 @@ message DeviceScope {
   string instance_id = 3; // Whether zBuf/disk or not, instance_id should not be empty.
 }
 
+message OfflineDevice {
+  DeviceScope device = 1;
+  OfflineReason reason = 2;
+}

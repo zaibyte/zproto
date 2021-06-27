@@ -10,27 +10,17 @@ option (gogoproto.unmarshaler_all) = true;
 
 service KEEPER {
 
-    // GetInfo gets Keeper cluster basic info.
-    // RequestHeader's cluster_id could be empty.
-    rpc GetInfo(RequestHeader) returns (ResponseHeader) {}
-
-    rpc GetLeader(RequestHeader) returns (GetLeaderResponse) {}
-
     rpc GetMembers(RequestHeader) returns (GetMemberResponse) {}
+    rpc AddNode(AddNodeRequest) returns (ResponseHeader) {}
+    rpc RemoveNode(RemoveNodeRequest) returns (ResponseHeader) {}
 
-    rpc GetZBuf(ZbufRequest) returns (GetZBufResponse) {}
+    rpc GetZBufs(GetZBufsRequest) returns (GetZBufResponse) {}
+    rpc GetZBuf(GetZBufRequest) returns (GetZBufResponse) {}
+    rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (ZBufHeartbeatResponse) {}
 
-    rpc RemoveZBuf(ZbufRequest) returns (ResponseHeader) {}
-
-    rpc GetAllZBufs(RequestHeader) returns (GetAllZbufResponse) {}
-
-    rpc RemoveDisk(DiskRequest) returns (ResponseHeader) {}
-
-    rpc ZBufHeartbeat(ZBufHeartbeatRequest) returns (RequestHeader) {}
-
-    rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
-
+    rpc GetGroups(GetGroupsRequest) returns (GetGroupResponse) {}
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
+    rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
 
     rpc GetAllGroups(RequestHeader) returns (GetGroupsResponse) {}
 
@@ -62,12 +52,6 @@ message ResponseHeader {
     uint32 crc = 4;
 }
 
-message GetLeaderResponse {
-    ResponseHeader header = 1;
-    uint64 id = 2;
-    bool avail = 3;
-}
-
 message GetMemberResponse {
     ResponseHeader header = 1;
     map<uint64, string> members = 2;
@@ -75,26 +59,32 @@ message GetMemberResponse {
     bool leader_avail = 4;
 }
 
-message ZbufRequest {
+message AddNodeRequest {
     RequestHeader header = 1;
-
-    string instance_id = 2;
+    uint64 node_id = 2;
+    string addr = 3;
 }
 
-message DiskRequest {
+message RemoveNodeRequest {
+    ResponseHeader header = 1;
+    uint64 node_id = 2;
+}
+
+message GetZBufsRequest {
     RequestHeader header = 1;
-    string instance_id = 2;
-    string disk_id = 3;
+
+    metapb.ZBufState state = 2;
+}
+
+message GetZBufRequest {
+    RequestHeader header = 1;
+
+    string id = 2;
 }
 
 message GetZBufResponse {
     ResponseHeader header = 1;
-    metapb.ZBuf zbuf = 2;
-}
-
-message GetAllZbufResponse {
-    ResponseHeader header = 1;
-    repeated metapb.ZBuf zbufs = 2;
+    repeated metapb.ZBuf zbuf = 2;
 }
 
 message ZBufHeartbeatRequest {
@@ -112,6 +102,21 @@ message ZBufStateResponse {
     map<string, metapb.DiskState> disk_states = 2;
 }
 
+message GetGroupsRequest {
+    RequestHeader header = 1;
+    metapb.GroupState state = 2;
+}
+
+message GetGroupResponse {
+    ResponseHeader header = 1;
+    repeated metapb.Group group = 2;
+}
+
+message GetGroupRequest {
+    RequestHeader header = 1;
+    uint32 id = 2;
+}
+
 message ExtentHeartbeatRequest {
     RequestHeader header = 1;
     metapb.Extent extent = 2;
@@ -122,15 +127,9 @@ message ExtentHeartbeatResponse {
     metapb.Extent extent = 2;
 }
 
-message GetGroupRequest {
-    RequestHeader header = 1;
-    uint32 id = 2;
-}
 
-message GetGroupResponse {
-    ResponseHeader header = 1;
-    metapb.Group group = 2;
-}
+
+
 
 message GetGroupsResponse {
     ResponseHeader header = 1;
