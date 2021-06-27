@@ -129,8 +129,7 @@ enum GroupState {
 enum CloneJobState {
   CloneJob_Init = 0;
   CloneJob_Doing = 1;
-  CloneJob_Collapse = 2; // Caused by unrecoverable error.
-  CloneJob_Done = 3;
+  CloneJob_Done = 2;
 }
 
 message CloneJob {
