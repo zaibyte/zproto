@@ -3,6 +3,7 @@ package keeperpb;
 
 import "gogoproto/gogo.proto";
 import "metapb.proto";
+import "stmpb.proto";
 
 option (gogoproto.sizer_all) = true;
 option (gogoproto.marshaler_all) = true;
@@ -22,15 +23,17 @@ service KEEPER {
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
     rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
 
-    rpc GetAllGroups(RequestHeader) returns (GetGroupsResponse) {}
+    rpc ListOffline(RequestHeader) returns (ListOfflineResponse) {}
+    rpc ListOfflineJob(RequestHeader) returns (ListOfflineJobResponse) {}
+    rpc ListCollapse(RequestHeader) returns (ListCollapseResponse) {}
+    rpc RemoveCollapse(RemoveCollapseRequest) returns (ResponseHeader) {}
+    rpc Offline(OfflineRequest) returns (OfflineResponse) {}
+    rpc Dump(RequestHeader) returns (DumpResponse) {}
+    rpc Clean(CleanRequest) returns (ResponseHeader) {}
 
-    rpc GetWritableGroups(GetWritableGroupRequest) returns (GetWritableGroupResponse) {}
 
     rpc DeleteObjs(DeleteObjsRequest) returns (ResponseHeader) {}
-
     rpc GetPutPolicy(RequestHeader) returns (GetPutPolicyResponse) {}
-
-    rpc Clean(CleanRequest) returns (ResponseHeader) {}
 }
 
 message RequestHeader {
@@ -127,24 +130,39 @@ message ExtentHeartbeatResponse {
     metapb.Extent extent = 2;
 }
 
-
-
-
-
-message GetGroupsResponse {
+message ListOfflineResponse {
     ResponseHeader header = 1;
-    repeated metapb.Group groups = 2;
+    repeated metapb.OfflineDevice devices = 2;
 }
 
-message GetWritableGroupRequest {
+message ListOfflineJobResponse {
+    ResponseHeader header = 1;
+    repeated metapb.OfflineJob jobs = 2;
+}
+
+message ListCollapseResponse {
+    ResponseHeader header = 1;
+    repeated uint32 ids = 2;
+}
+
+message RemoveCollapseRequest {
     RequestHeader header = 1;
-    map<uint64, uint32> cnt = 2;    // version_disk-type:cnt_need
+    uint32 id = 2;
 }
 
-message GetWritableGroupResponse {
+message OfflineRequest {
+    RequestHeader header = 1;
+    metapb.DeviceScope device = 2;
+}
+
+message OfflineResponse {
     ResponseHeader header = 1;
-    uint64 default_attr = 2;
-    map<uint64, metapb.Groups> groups = 3;  // key is version_disk-type
+    metapb.OfflineJob job = 2;
+}
+
+message DumpResponse {
+    ResponseHeader header = 1;
+    stmpb.Dump dump = 2;
 }
 
 message DeleteObjsRequest {
