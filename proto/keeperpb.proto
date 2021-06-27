@@ -67,7 +67,7 @@ message AddNodeRequest {
 }
 
 message RemoveNodeRequest {
-    ResponseHeader header = 1;
+    RequestHeader header = 1;
     uint64 node_id = 2;
 }
 
