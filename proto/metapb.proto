@@ -69,21 +69,14 @@ message Extents {
 }
 
 message Extent {
-  ExtentState state = 1;
-  uint32 id = 2;
-  uint64 size = 3;
-  // avail is a roughly avail size(bytes) for this Extent.
-  uint64 avail = 4;
-  uint32 version = 5;
-  string disk_id = 6;
-  string instance_id = 7;
-  DiskType prefer_disk = 8;
-  CloneJob clone_job = 9;
-  int64 last_heartbeat = 10;
-  // update may be triggered by adding groups, offline etc.
-  // If last_update > last_heartbeat, we should put this extent in heartbeat response.
-  // If last_heartbeat > last_update, set last_update = last_heartbeat.
-  int64 last_update = 11;
+  uint32 id = 1;
+  ExtentState state = 2;
+  uint64 size = 3;   // size is the size taken by extent in disk.
+  uint64 avail = 4;  // avail is a roughly avail size(bytes) for this Extent.
+  string disk_id = 5;
+  string instance_id = 6;
+  int64 last_update = 7;
+  CloneJob clone_job = 8;
 }
 
 enum ExtentState {
