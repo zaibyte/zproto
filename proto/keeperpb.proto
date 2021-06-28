@@ -21,7 +21,7 @@ service KEEPER {
 
     rpc GetGroups(GetGroupsRequest) returns (GetGroupResponse) {}
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
-    rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
+    rpc ExtentHeartbeat(ExtentHeartbeatRequest) returns (ExtentHeartbeatResponse) {}
 
     rpc ListUnhealthy(RequestHeader) returns (ListUnhealthyResponse) {}
     rpc ListOfflineJob(RequestHeader) returns (ListOfflineJobResponse) {}
@@ -120,12 +120,12 @@ message GetGroupRequest {
 
 message ExtentHeartbeatRequest {
     RequestHeader header = 1;
-    metapb.Extent extent = 2;
+    repeated metapb.Extent extents = 2;
 }
 
 message ExtentHeartbeatResponse {
     ResponseHeader header = 1;
-    metapb.Extent extent = 2;
+    repeated metapb.Extent extent = 2;
 }
 
 message ListUnhealthyResponse {
