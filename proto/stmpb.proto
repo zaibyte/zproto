@@ -34,6 +34,12 @@ message STM {
 
   map<uint32, ExtParams> ext_params = 13; // ext_version:params. Each box will have fixed params for every extent version.
   uint32 replicas = 14;
+
+  map<string, ExtentSet> device_exts = 15;  // device:extents pair.
+}
+
+message ExtentSet {
+  map<uint32, metapb.Extent> set = 1;
 }
 
 // Statement is the statement in state machine.
