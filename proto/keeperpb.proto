@@ -23,7 +23,7 @@ service KEEPER {
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
     rpc ExtentHeartbeat(stream ExtentHeartbeatRequest) returns (stream ExtentHeartbeatResponse) {}
 
-    rpc ListOffline(RequestHeader) returns (ListOfflineResponse) {}
+    rpc ListUnhealthy(RequestHeader) returns (ListUnhealthyResponse) {}
     rpc ListOfflineJob(RequestHeader) returns (ListOfflineJobResponse) {}
     rpc ListCollapse(RequestHeader) returns (ListCollapseResponse) {}
     rpc RemoveCollapse(RemoveCollapseRequest) returns (ResponseHeader) {}
@@ -128,9 +128,9 @@ message ExtentHeartbeatResponse {
     metapb.Extent extent = 2;
 }
 
-message ListOfflineResponse {
+message ListUnhealthyResponse {
     ResponseHeader header = 1;
-    repeated metapb.OfflineDevice devices = 2;
+    repeated metapb.UnhealthyDevice devices = 2;
 }
 
 message ListOfflineJobResponse {

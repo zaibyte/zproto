@@ -28,18 +28,15 @@ enum ZBufState {
   ZBuf_Up = 0; // In service
   // The heartbeats of this instance cannot be detected currently, which might be caused by a failure or network interruption.
   ZBuf_Disconnected = 1;
-  // Keeper does not receive heartbeats from the instance for more than an hour (the time can be configured using max-down-time).
-  // At this time, Keeper adds a replica for the data on this instance(Won't trigger replica by default).
-  ZBuf_Down = 2;
   // This instance is shutting down, but is still in service.
   // It will happen when we set the instance offline, but the box still need it for migrating data.
   // Offline will only be set after offline job has been created.
-  ZBuf_Offline = 3;
+  ZBuf_Offline = 2;
   // This instance is shut down and has no data on it, so the instance can be removed.
-  ZBuf_Tombstone = 4;
+  ZBuf_Tombstone = 3;
   // Indicates all states of zBuf.
   // It could be used for getting all state zBufs when request Keeper state_machine.
-  ZBuf_All = 5;
+  ZBuf_All = 4;
 }
 
 enum DiskType {
@@ -82,10 +79,11 @@ message Extent {
   string instance_id = 7;
   DiskType prefer_disk = 8;
   CloneJob clone_job = 9;
-  // I don't want it update too frequently. If the checksum of last heartbeat is as same as the new one,
-  // the new one will not be sent to Keeper, saving I/O & reducing conflict in state-machine
-  // (the more changes, the more conflict).
-  int64 last_update = 10;
+  int64 last_heartbeat = 10;
+  // update may be triggered by adding groups, offline etc.
+  // If last_update > last_heartbeat, we should put this extent in heartbeat response.
+  // If last_heartbeat > last_update, set last_update = last_heartbeat.
+  int64 last_update = 11;
 }
 
 enum ExtentState {
@@ -193,7 +191,12 @@ message DeviceScope {
   string instance_id = 3; // Whether zBuf/disk or not, instance_id should not be empty.
 }
 
-message OfflineDevice {
+enum UnhealthyReason {
+  Disconnected = 0;
+  Broken = 1;
+}
+
+message UnhealthyDevice {
   DeviceScope device = 1;
-  OfflineReason reason = 2;
+  UnhealthyReason reason = 2;
 }
