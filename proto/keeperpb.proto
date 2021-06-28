@@ -21,6 +21,9 @@ service KEEPER {
 
     rpc GetGroups(GetGroupsRequest) returns (GetGroupResponse) {}
     rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {}
+    // zBuf server will send all extents to keeper in one request,
+    // each extent is only about 100bytes, so the request won't > 64KB (about 400 extents),
+    // it's not heavy load, simple request/response model is enough.
     rpc ExtentHeartbeat(ExtentHeartbeatRequest) returns (ExtentHeartbeatResponse) {}
 
     rpc ListUnhealthy(RequestHeader) returns (ListUnhealthyResponse) {}
