@@ -4,15 +4,14 @@
 package stmpb
 
 import (
-	"fmt"
-	"io"
-	"math"
-
-	proto "github.com/golang/protobuf/proto"
+	fmt "fmt"
+	io "io"
+	math "math"
+	math_bits "math/bits"
 
 	metapb "g.tesamc.com/IT/zproto/pkg/metapb"
-
 	_ "github.com/gogo/protobuf/gogoproto"
+	proto "github.com/golang/protobuf/proto"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -24,7 +23,7 @@ var _ = math.Inf
 // is compatible with the proto package it is being compiled against.
 // A compilation error at this line likely means your copy of the
 // proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
+const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 
 // STM is keeper's memory state machine structure.
 // It's the version 1 State Machine.
@@ -35,20 +34,20 @@ type STM struct {
 	BoxId          uint64                        `protobuf:"varint,2,opt,name=box_id,json=boxId,proto3" json:"box_id,omitempty"`
 	ClusterId      uint64                        `protobuf:"varint,3,opt,name=cluster_id,json=clusterId,proto3" json:"cluster_id,omitempty"`
 	NodeId         uint64                        `protobuf:"varint,4,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	Keepers        map[uint64]string             `protobuf:"bytes,5,rep,name=keepers" json:"keepers,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
-	Zbufs          map[string]*metapb.ZBuf       `protobuf:"bytes,6,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Keepers        map[uint64]string             `protobuf:"bytes,5,rep,name=keepers,proto3" json:"keepers,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+	Zbufs          map[string]*metapb.ZBuf       `protobuf:"bytes,6,rep,name=zbufs,proto3" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	LastGroupId    uint32                        `protobuf:"varint,7,opt,name=last_group_id,json=lastGroupId,proto3" json:"last_group_id,omitempty"`
 	GroupIdsBitmap []byte                        `protobuf:"bytes,8,opt,name=group_ids_bitmap,json=groupIdsBitmap,proto3" json:"group_ids_bitmap,omitempty"`
-	Groups         map[uint32]*metapb.Group      `protobuf:"bytes,9,rep,name=groups" json:"groups,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	Offlines       map[uint64]*metapb.OfflineJob `protobuf:"bytes,10,rep,name=offlines" json:"offlines,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
-	Clones         map[uint64]uint32             `protobuf:"bytes,11,rep,name=clones" json:"clones,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
+	Groups         map[uint32]*metapb.Group      `protobuf:"bytes,9,rep,name=groups,proto3" json:"groups,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+	Offlines       map[uint64]*metapb.OfflineJob `protobuf:"bytes,10,rep,name=offlines,proto3" json:"offlines,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
+	Clones         map[uint64]uint32             `protobuf:"bytes,11,rep,name=clones,proto3" json:"clones,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
 	NextJobId      uint64                        `protobuf:"varint,12,opt,name=next_job_id,json=nextJobId,proto3" json:"next_job_id,omitempty"`
-	ExtParams      map[uint32]*ExtParams         `protobuf:"bytes,13,rep,name=ext_params,json=extParams" json:"ext_params,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	ExtParams      map[uint32]*ExtParams         `protobuf:"bytes,13,rep,name=ext_params,json=extParams,proto3" json:"ext_params,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	Replicas       uint32                        `protobuf:"varint,14,opt,name=replicas,proto3" json:"replicas,omitempty"`
 	// zbuf:disk:extents pair.
 	//
 	// This inverted index helping for searching extents belong to device faster.
-	DeviceExts           map[string]*DiskExtent `protobuf:"bytes,15,rep,name=device_exts,json=deviceExts" json:"device_exts,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	DeviceExts           map[string]*DiskExtent `protobuf:"bytes,15,rep,name=device_exts,json=deviceExts,proto3" json:"device_exts,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	XXX_NoUnkeyedLiteral struct{}               `json:"-"`
 	XXX_unrecognized     []byte                 `json:"-"`
 	XXX_sizecache        int32                  `json:"-"`
@@ -58,7 +57,7 @@ func (m *STM) Reset()         { *m = STM{} }
 func (m *STM) String() string { return proto.CompactTextString(m) }
 func (*STM) ProtoMessage()    {}
 func (*STM) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{0}
+	return fileDescriptor_4bd020a151341b1b, []int{0}
 }
 func (m *STM) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -68,15 +67,15 @@ func (m *STM) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_STM.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *STM) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_STM.Merge(dst, src)
+func (m *STM) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_STM.Merge(m, src)
 }
 func (m *STM) XXX_Size() int {
 	return m.Size()
@@ -193,7 +192,7 @@ func (m *STM) GetDeviceExts() map[string]*DiskExtent {
 }
 
 type DiskExtent struct {
-	Exts                 map[string]*ExtentSet `protobuf:"bytes,1,rep,name=exts" json:"exts,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Exts                 map[string]*ExtentSet `protobuf:"bytes,1,rep,name=exts,proto3" json:"exts,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	XXX_NoUnkeyedLiteral struct{}              `json:"-"`
 	XXX_unrecognized     []byte                `json:"-"`
 	XXX_sizecache        int32                 `json:"-"`
@@ -203,7 +202,7 @@ func (m *DiskExtent) Reset()         { *m = DiskExtent{} }
 func (m *DiskExtent) String() string { return proto.CompactTextString(m) }
 func (*DiskExtent) ProtoMessage()    {}
 func (*DiskExtent) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{1}
+	return fileDescriptor_4bd020a151341b1b, []int{1}
 }
 func (m *DiskExtent) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -213,15 +212,15 @@ func (m *DiskExtent) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_DiskExtent.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *DiskExtent) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_DiskExtent.Merge(dst, src)
+func (m *DiskExtent) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DiskExtent.Merge(m, src)
 }
 func (m *DiskExtent) XXX_Size() int {
 	return m.Size()
@@ -240,7 +239,7 @@ func (m *DiskExtent) GetExts() map[string]*ExtentSet {
 }
 
 type ExtentSet struct {
-	Set                  map[uint32]*metapb.Extent `protobuf:"bytes,1,rep,name=set" json:"set,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Set                  map[uint32]*metapb.Extent `protobuf:"bytes,1,rep,name=set,proto3" json:"set,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	XXX_NoUnkeyedLiteral struct{}                  `json:"-"`
 	XXX_unrecognized     []byte                    `json:"-"`
 	XXX_sizecache        int32                     `json:"-"`
@@ -250,7 +249,7 @@ func (m *ExtentSet) Reset()         { *m = ExtentSet{} }
 func (m *ExtentSet) String() string { return proto.CompactTextString(m) }
 func (*ExtentSet) ProtoMessage()    {}
 func (*ExtentSet) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{2}
+	return fileDescriptor_4bd020a151341b1b, []int{2}
 }
 func (m *ExtentSet) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -260,15 +259,15 @@ func (m *ExtentSet) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_ExtentSet.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *ExtentSet) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ExtentSet.Merge(dst, src)
+func (m *ExtentSet) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ExtentSet.Merge(m, src)
 }
 func (m *ExtentSet) XXX_Size() int {
 	return m.Size()
@@ -307,7 +306,7 @@ func (m *Statement) Reset()         { *m = Statement{} }
 func (m *Statement) String() string { return proto.CompactTextString(m) }
 func (*Statement) ProtoMessage()    {}
 func (*Statement) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{3}
+	return fileDescriptor_4bd020a151341b1b, []int{3}
 }
 func (m *Statement) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -317,15 +316,15 @@ func (m *Statement) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Statement.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Statement) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Statement.Merge(dst, src)
+func (m *Statement) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Statement.Merge(m, src)
 }
 func (m *Statement) XXX_Size() int {
 	return m.Size()
@@ -386,7 +385,7 @@ func (m *ExtParams) Reset()         { *m = ExtParams{} }
 func (m *ExtParams) String() string { return proto.CompactTextString(m) }
 func (*ExtParams) ProtoMessage()    {}
 func (*ExtParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{4}
+	return fileDescriptor_4bd020a151341b1b, []int{4}
 }
 func (m *ExtParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -396,15 +395,15 @@ func (m *ExtParams) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_ExtParams.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *ExtParams) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ExtParams.Merge(dst, src)
+func (m *ExtParams) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ExtParams.Merge(m, src)
 }
 func (m *ExtParams) XXX_Size() int {
 	return m.Size()
@@ -447,7 +446,7 @@ func (m *ExtV1Params) Reset()         { *m = ExtV1Params{} }
 func (m *ExtV1Params) String() string { return proto.CompactTextString(m) }
 func (*ExtV1Params) ProtoMessage()    {}
 func (*ExtV1Params) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{5}
+	return fileDescriptor_4bd020a151341b1b, []int{5}
 }
 func (m *ExtV1Params) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -457,15 +456,15 @@ func (m *ExtV1Params) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) 
 		return xxx_messageInfo_ExtV1Params.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *ExtV1Params) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ExtV1Params.Merge(dst, src)
+func (m *ExtV1Params) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ExtV1Params.Merge(m, src)
 }
 func (m *ExtV1Params) XXX_Size() int {
 	return m.Size()
@@ -497,7 +496,7 @@ func (m *Dump) Reset()         { *m = Dump{} }
 func (m *Dump) String() string { return proto.CompactTextString(m) }
 func (*Dump) ProtoMessage()    {}
 func (*Dump) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{6}
+	return fileDescriptor_4bd020a151341b1b, []int{6}
 }
 func (m *Dump) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -507,15 +506,15 @@ func (m *Dump) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Dump.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Dump) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Dump.Merge(dst, src)
+func (m *Dump) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Dump.Merge(m, src)
 }
 func (m *Dump) XXX_Size() int {
 	return m.Size()
@@ -556,7 +555,7 @@ func (m *Dump) GetStm() []byte {
 
 type ZBufParams struct {
 	Replicas             uint32                `protobuf:"varint,1,opt,name=replicas,proto3" json:"replicas,omitempty"`
-	ExtsParams           map[uint32]*ExtParams `protobuf:"bytes,2,rep,name=exts_params,json=extsParams" json:"exts_params,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	ExtsParams           map[uint32]*ExtParams `protobuf:"bytes,2,rep,name=exts_params,json=extsParams,proto3" json:"exts_params,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	XXX_NoUnkeyedLiteral struct{}              `json:"-"`
 	XXX_unrecognized     []byte                `json:"-"`
 	XXX_sizecache        int32                 `json:"-"`
@@ -566,7 +565,7 @@ func (m *ZBufParams) Reset()         { *m = ZBufParams{} }
 func (m *ZBufParams) String() string { return proto.CompactTextString(m) }
 func (*ZBufParams) ProtoMessage()    {}
 func (*ZBufParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_stmpb_029a50a0cc19eccb, []int{7}
+	return fileDescriptor_4bd020a151341b1b, []int{7}
 }
 func (m *ZBufParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -576,15 +575,15 @@ func (m *ZBufParams) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_ZBufParams.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *ZBufParams) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ZBufParams.Merge(dst, src)
+func (m *ZBufParams) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ZBufParams.Merge(m, src)
 }
 func (m *ZBufParams) XXX_Size() int {
 	return m.Size()
@@ -629,10 +628,72 @@ func init() {
 	proto.RegisterType((*ZBufParams)(nil), "stmpb.ZBufParams")
 	proto.RegisterMapType((map[uint32]*ExtParams)(nil), "stmpb.ZBufParams.ExtsParamsEntry")
 }
+
+func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_4bd020a151341b1b) }
+
+var fileDescriptor_4bd020a151341b1b = []byte{
+	// 870 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xa4, 0x55, 0xcd, 0x92, 0xdb, 0x44,
+	0x10, 0x46, 0xeb, 0x9f, 0xb5, 0x5b, 0xd6, 0xee, 0x32, 0xb5, 0x49, 0x14, 0x51, 0x98, 0x8d, 0xa0,
+	0xc0, 0x55, 0xa9, 0x72, 0x48, 0xe0, 0x10, 0xc2, 0x6d, 0xb3, 0x0e, 0x38, 0x54, 0xd8, 0x60, 0x6f,
+	0xe5, 0x90, 0x8b, 0x4a, 0xb2, 0xc6, 0x8e, 0xb0, 0xe5, 0x51, 0x69, 0xc6, 0x5b, 0xca, 0xe6, 0xc2,
+	0x91, 0x47, 0xe0, 0x65, 0xb8, 0x73, 0xe4, 0x11, 0x60, 0x79, 0x11, 0x6a, 0x7a, 0x46, 0xf6, 0xc8,
+	0x6b, 0xe0, 0xc0, 0x4d, 0xdd, 0x5f, 0x7f, 0xdf, 0xf4, 0x74, 0xb7, 0x7a, 0xc0, 0xe6, 0x22, 0xcd,
+	0xa2, 0x7e, 0x96, 0x33, 0xc1, 0x48, 0x03, 0x0d, 0xef, 0x78, 0xc6, 0x66, 0x0c, 0x3d, 0x0f, 0xe4,
+	0x97, 0x02, 0xbd, 0x4e, 0x4a, 0x45, 0x58, 0x86, 0xfa, 0x7f, 0xb6, 0xa0, 0x36, 0xbe, 0x78, 0x41,
+	0x5c, 0xd8, 0xbf, 0xa4, 0x39, 0x4f, 0xd8, 0xd2, 0xb5, 0x4e, 0xac, 0x5e, 0x7d, 0x54, 0x9a, 0xe4,
+	0x16, 0x34, 0x23, 0x56, 0x04, 0x49, 0xec, 0xee, 0x21, 0xd0, 0x88, 0x58, 0x31, 0x8c, 0xc9, 0x87,
+	0x00, 0x93, 0xc5, 0x8a, 0x0b, 0x9a, 0x4b, 0xa8, 0x86, 0x50, 0x5b, 0x7b, 0x86, 0x31, 0xb9, 0x03,
+	0xfb, 0x4b, 0x16, 0x53, 0x89, 0xd5, 0x11, 0x6b, 0x4a, 0x73, 0x18, 0x93, 0x87, 0xb0, 0x3f, 0xa7,
+	0x34, 0xa3, 0x39, 0x77, 0x1b, 0x27, 0xb5, 0x9e, 0xfd, 0xe8, 0x4e, 0x5f, 0xa5, 0x3e, 0xbe, 0x78,
+	0xd1, 0xff, 0x4e, 0x21, 0x83, 0xa5, 0xc8, 0xdf, 0x8e, 0xca, 0x38, 0x72, 0x1f, 0x1a, 0x57, 0xd1,
+	0x6a, 0xca, 0xdd, 0x26, 0x12, 0x6e, 0x19, 0x84, 0xd7, 0xd2, 0xaf, 0xc2, 0x55, 0x0c, 0xf1, 0xc1,
+	0x59, 0x84, 0x5c, 0x04, 0xb3, 0x9c, 0xad, 0x32, 0x79, 0xfc, 0xfe, 0x89, 0xd5, 0x73, 0x46, 0xb6,
+	0x74, 0x7e, 0x23, 0x7d, 0xc3, 0x98, 0xf4, 0xe0, 0xa8, 0x84, 0x79, 0x10, 0x25, 0x22, 0x0d, 0x33,
+	0xb7, 0x75, 0x62, 0xf5, 0x3a, 0xa3, 0x83, 0x99, 0x0a, 0xe1, 0xa7, 0xe8, 0x25, 0x7d, 0x68, 0xa2,
+	0x87, 0xbb, 0x6d, 0x3c, 0xfb, 0xb6, 0x71, 0x36, 0xaa, 0xe9, 0xc3, 0x75, 0x14, 0xf9, 0x12, 0x5a,
+	0x6c, 0x3a, 0x5d, 0x24, 0x4b, 0xca, 0x5d, 0x40, 0x86, 0x6b, 0x30, 0xce, 0x35, 0xa4, 0x38, 0xeb,
+	0x48, 0x79, 0xca, 0x64, 0xc1, 0x24, 0xc7, 0xbe, 0x71, 0xca, 0x53, 0x04, 0xf4, 0x29, 0x2a, 0x8a,
+	0x74, 0xc1, 0x5e, 0xd2, 0x42, 0x04, 0x3f, 0xb2, 0x48, 0xde, 0xb0, 0xa3, 0x8a, 0x2f, 0x5d, 0xcf,
+	0x59, 0x34, 0x8c, 0xc9, 0x63, 0x00, 0x09, 0x67, 0x61, 0x1e, 0xa6, 0xdc, 0x75, 0x50, 0xf3, 0xae,
+	0xa1, 0x39, 0x28, 0xc4, 0x4b, 0xc4, 0x94, 0x6c, 0x9b, 0x96, 0x36, 0xf1, 0xa0, 0x95, 0xd3, 0x6c,
+	0x91, 0x4c, 0x42, 0xee, 0x1e, 0x60, 0xe1, 0xd6, 0x36, 0xf9, 0x1a, 0xec, 0x98, 0x5e, 0x26, 0x13,
+	0x1a, 0xd0, 0x42, 0x70, 0xf7, 0x10, 0x65, 0x3d, 0x43, 0xf6, 0x0c, 0xd1, 0x41, 0x21, 0xb4, 0x2e,
+	0xc4, 0x6b, 0x87, 0xf7, 0x04, 0x3a, 0x66, 0x73, 0xc9, 0x11, 0xd4, 0xe6, 0xf4, 0xad, 0x9e, 0x35,
+	0xf9, 0x49, 0x8e, 0xa1, 0x71, 0x19, 0x2e, 0x56, 0x14, 0xc7, 0xac, 0x3d, 0x52, 0xc6, 0x93, 0xbd,
+	0xc7, 0x96, 0xf7, 0x0c, 0x60, 0xd3, 0x67, 0x93, 0xd9, 0x56, 0x4c, 0xdf, 0x64, 0xda, 0x8f, 0x3a,
+	0x7d, 0x3d, 0xe1, 0xaf, 0x4f, 0x57, 0x53, 0x53, 0xe7, 0x5b, 0xb0, 0x8d, 0x9e, 0x99, 0x42, 0x8e,
+	0x12, 0xfa, 0xb8, 0x2a, 0xe4, 0x94, 0x42, 0xc8, 0x32, 0x95, 0xce, 0xc1, 0xa9, 0xf4, 0x72, 0xc7,
+	0x75, 0x7a, 0x55, 0x2d, 0x52, 0x6a, 0x69, 0xde, 0x73, 0x16, 0x99, 0x82, 0x5f, 0x81, 0x6d, 0x34,
+	0xfa, 0xbf, 0xaa, 0xe3, 0x98, 0xd4, 0xef, 0xe1, 0xa0, 0xda, 0xcf, 0x1d, 0x17, 0xfb, 0xb4, 0x9a,
+	0xcc, 0x91, 0x6e, 0xda, 0x9a, 0x67, 0xea, 0xbd, 0x84, 0xc3, 0xad, 0x46, 0xee, 0x28, 0xf9, 0x67,
+	0x55, 0xc1, 0xf7, 0xb5, 0xe0, 0x59, 0xc2, 0xe7, 0x83, 0x42, 0xd0, 0xa5, 0x30, 0x14, 0xfd, 0x9f,
+	0x2d, 0x80, 0x0d, 0x42, 0x1e, 0x40, 0x1d, 0x07, 0xc8, 0xc2, 0x01, 0xfa, 0xe0, 0x06, 0xb5, 0xbf,
+	0x99, 0x20, 0x0c, 0xf4, 0x86, 0xd0, 0xfe, 0xb7, 0x5c, 0xfe, 0xf9, 0x72, 0x74, 0x29, 0xc6, 0xb4,
+	0x92, 0xca, 0x4f, 0x16, 0x6a, 0x29, 0x80, 0xdc, 0x87, 0x1a, 0xa7, 0x42, 0x27, 0x72, 0x77, 0x9b,
+	0xd7, 0x1f, 0x53, 0xa1, 0xd2, 0x90, 0x51, 0xde, 0x33, 0x68, 0x95, 0x8e, 0x1d, 0x15, 0xfe, 0xa4,
+	0x9a, 0xc4, 0x41, 0xd9, 0xee, 0x9b, 0xd5, 0x78, 0x07, 0xed, 0xb1, 0x08, 0x05, 0x4d, 0x65, 0x2d,
+	0x8e, 0xa1, 0xc1, 0x27, 0x2c, 0xa3, 0x5a, 0x4a, 0x19, 0xe4, 0x36, 0x34, 0x53, 0x2a, 0xde, 0xb0,
+	0x58, 0x77, 0x5b, 0x5b, 0xe5, 0xb1, 0x35, 0x5c, 0x55, 0xd5, 0xb1, 0xa8, 0xa3, 0x4f, 0x19, 0xe6,
+	0x32, 0x6f, 0x54, 0x96, 0xb9, 0xff, 0x03, 0x5e, 0x5f, 0xff, 0xec, 0x5b, 0x3b, 0xdf, 0xd9, 0xec,
+	0x7c, 0x02, 0x75, 0x9e, 0x5c, 0x51, 0xbd, 0xf1, 0xf1, 0x5b, 0x26, 0xa5, 0x17, 0x8a, 0x3a, 0x5f,
+	0x5b, 0xfe, 0xe7, 0x60, 0x0f, 0x0a, 0xf1, 0xea, 0xa1, 0x16, 0xbd, 0x07, 0x1d, 0x4e, 0x67, 0xf2,
+	0x72, 0x01, 0x4a, 0xa8, 0x19, 0xb6, 0xb5, 0x6f, 0x9c, 0x5c, 0x51, 0xff, 0x1d, 0xd4, 0xcf, 0x56,
+	0x69, 0x46, 0x3e, 0xc2, 0x57, 0x2b, 0xa8, 0xbe, 0x3b, 0xc0, 0x45, 0xfa, 0x4a, 0xa7, 0x21, 0xb5,
+	0x44, 0x1a, 0x4c, 0xde, 0xd0, 0xc9, 0x9c, 0xaf, 0x52, 0x9d, 0x8e, 0x24, 0x3d, 0xd5, 0x2e, 0x7c,
+	0x86, 0x72, 0x1a, 0x0a, 0x1a, 0x07, 0x82, 0xaf, 0x9f, 0x21, 0xe5, 0xb9, 0xe0, 0xb2, 0x62, 0x5c,
+	0xa4, 0xba, 0x3a, 0xf2, 0xd3, 0xff, 0xd5, 0x02, 0x90, 0x8b, 0x61, 0xc7, 0xc2, 0xb3, 0xb6, 0x16,
+	0xde, 0x29, 0xd8, 0x72, 0xfe, 0xca, 0x3d, 0xba, 0x87, 0x63, 0x72, 0x4f, 0x8f, 0xc9, 0x46, 0x03,
+	0xe7, 0xd5, 0xdc, 0xa7, 0x72, 0xf9, 0x6a, 0x87, 0x77, 0x0e, 0x87, 0x5b, 0xf0, 0xff, 0xfb, 0x3d,
+	0x4f, 0x8f, 0x7e, 0xbb, 0xee, 0x5a, 0xbf, 0x5f, 0x77, 0xad, 0x3f, 0xae, 0xbb, 0xd6, 0x2f, 0x7f,
+	0x75, 0xdf, 0x8b, 0x9a, 0xf8, 0x92, 0x7f, 0xf1, 0x77, 0x00, 0x00, 0x00, 0xff, 0xff, 0xd5, 0x8e,
+	0xe1, 0xab, 0x03, 0x08, 0x00, 0x00,
+}
+
 func (m *STM) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -640,229 +701,224 @@ func (m *STM) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *STM) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *STM) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Version != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
-	if m.BoxId != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.BoxId))
-	}
-	if m.ClusterId != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.ClusterId))
-	}
-	if m.NodeId != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.NodeId))
-	}
-	if len(m.Keepers) > 0 {
-		for k, _ := range m.Keepers {
-			dAtA[i] = 0x2a
-			i++
-			v := m.Keepers[k]
-			mapSize := 1 + sovStmpb(uint64(k)) + 1 + len(v) + sovStmpb(uint64(len(v)))
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			dAtA[i] = 0x12
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(len(v)))
-			i += copy(dAtA[i:], v)
-		}
-	}
-	if len(m.Zbufs) > 0 {
-		for k, _ := range m.Zbufs {
-			dAtA[i] = 0x32
-			i++
-			v := m.Zbufs[k]
-			msgSize := 0
+	if len(m.DeviceExts) > 0 {
+		for k := range m.DeviceExts {
+			v := m.DeviceExts[k]
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
 			}
-			mapSize := 1 + len(k) + sovStmpb(uint64(len(k))) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0xa
-			i++
+			i -= len(k)
+			copy(dAtA[i:], k)
 			i = encodeVarintStmpb(dAtA, i, uint64(len(k)))
-			i += copy(dAtA[i:], k)
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n1, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n1
-			}
-		}
-	}
-	if m.LastGroupId != 0 {
-		dAtA[i] = 0x38
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.LastGroupId))
-	}
-	if len(m.GroupIdsBitmap) > 0 {
-		dAtA[i] = 0x42
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(len(m.GroupIdsBitmap)))
-		i += copy(dAtA[i:], m.GroupIdsBitmap)
-	}
-	if len(m.Groups) > 0 {
-		for k, _ := range m.Groups {
-			dAtA[i] = 0x4a
-			i++
-			v := m.Groups[k]
-			msgSize := 0
-			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n2, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n2
-			}
-		}
-	}
-	if len(m.Offlines) > 0 {
-		for k, _ := range m.Offlines {
-			dAtA[i] = 0x52
-			i++
-			v := m.Offlines[k]
-			msgSize := 0
-			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n3, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n3
-			}
-		}
-	}
-	if len(m.Clones) > 0 {
-		for k, _ := range m.Clones {
-			dAtA[i] = 0x5a
-			i++
-			v := m.Clones[k]
-			mapSize := 1 + sovStmpb(uint64(k)) + 1 + sovStmpb(uint64(v))
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			dAtA[i] = 0x10
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(v))
-		}
-	}
-	if m.NextJobId != 0 {
-		dAtA[i] = 0x60
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.NextJobId))
-	}
-	if len(m.ExtParams) > 0 {
-		for k, _ := range m.ExtParams {
-			dAtA[i] = 0x6a
-			i++
-			v := m.ExtParams[k]
-			msgSize := 0
-			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n4, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n4
-			}
+			i--
+			dAtA[i] = 0xa
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x7a
 		}
 	}
 	if m.Replicas != 0 {
-		dAtA[i] = 0x70
-		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Replicas))
+		i--
+		dAtA[i] = 0x70
 	}
-	if len(m.DeviceExts) > 0 {
-		for k, _ := range m.DeviceExts {
-			dAtA[i] = 0x7a
-			i++
-			v := m.DeviceExts[k]
-			msgSize := 0
+	if len(m.ExtParams) > 0 {
+		for k := range m.ExtParams {
+			v := m.ExtParams[k]
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + len(k) + sovStmpb(uint64(len(k))) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(len(k)))
-			i += copy(dAtA[i:], k)
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n5, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
 				}
-				i += n5
+				i--
+				dAtA[i] = 0x12
 			}
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x6a
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.NextJobId != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NextJobId))
+		i--
+		dAtA[i] = 0x60
 	}
-	return i, nil
+	if len(m.Clones) > 0 {
+		for k := range m.Clones {
+			v := m.Clones[k]
+			baseI := i
+			i = encodeVarintStmpb(dAtA, i, uint64(v))
+			i--
+			dAtA[i] = 0x10
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x5a
+		}
+	}
+	if len(m.Offlines) > 0 {
+		for k := range m.Offlines {
+			v := m.Offlines[k]
+			baseI := i
+			if v != nil {
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
+			}
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x52
+		}
+	}
+	if len(m.Groups) > 0 {
+		for k := range m.Groups {
+			v := m.Groups[k]
+			baseI := i
+			if v != nil {
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
+			}
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x4a
+		}
+	}
+	if len(m.GroupIdsBitmap) > 0 {
+		i -= len(m.GroupIdsBitmap)
+		copy(dAtA[i:], m.GroupIdsBitmap)
+		i = encodeVarintStmpb(dAtA, i, uint64(len(m.GroupIdsBitmap)))
+		i--
+		dAtA[i] = 0x42
+	}
+	if m.LastGroupId != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.LastGroupId))
+		i--
+		dAtA[i] = 0x38
+	}
+	if len(m.Zbufs) > 0 {
+		for k := range m.Zbufs {
+			v := m.Zbufs[k]
+			baseI := i
+			if v != nil {
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
+			}
+			i -= len(k)
+			copy(dAtA[i:], k)
+			i = encodeVarintStmpb(dAtA, i, uint64(len(k)))
+			i--
+			dAtA[i] = 0xa
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x32
+		}
+	}
+	if len(m.Keepers) > 0 {
+		for k := range m.Keepers {
+			v := m.Keepers[k]
+			baseI := i
+			i -= len(v)
+			copy(dAtA[i:], v)
+			i = encodeVarintStmpb(dAtA, i, uint64(len(v)))
+			i--
+			dAtA[i] = 0x12
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x2a
+		}
+	}
+	if m.NodeId != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.NodeId))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.ClusterId != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.ClusterId))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.BoxId != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.BoxId))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.Version != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *DiskExtent) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -870,48 +926,52 @@ func (m *DiskExtent) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *DiskExtent) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *DiskExtent) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
 	if len(m.Exts) > 0 {
-		for k, _ := range m.Exts {
-			dAtA[i] = 0xa
-			i++
+		for k := range m.Exts {
 			v := m.Exts[k]
-			msgSize := 0
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + len(k) + sovStmpb(uint64(len(k))) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(len(k)))
-			i += copy(dAtA[i:], k)
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n6, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
 				}
-				i += n6
+				i--
+				dAtA[i] = 0x12
 			}
+			i -= len(k)
+			copy(dAtA[i:], k)
+			i = encodeVarintStmpb(dAtA, i, uint64(len(k)))
+			i--
+			dAtA[i] = 0xa
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0xa
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *ExtentSet) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -919,47 +979,50 @@ func (m *ExtentSet) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *ExtentSet) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *ExtentSet) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
 	if len(m.Set) > 0 {
-		for k, _ := range m.Set {
-			dAtA[i] = 0xa
-			i++
+		for k := range m.Set {
 			v := m.Set[k]
-			msgSize := 0
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n7, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
 				}
-				i += n7
+				i--
+				dAtA[i] = 0x12
 			}
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0xa
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *Statement) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -967,47 +1030,55 @@ func (m *Statement) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Statement) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Statement) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Scope != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Scope))
-	}
-	if m.Method != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Method))
-	}
-	if len(m.Key) > 0 {
-		dAtA[i] = 0x1a
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Key)))
-		i += copy(dAtA[i:], m.Key)
-	}
-	if len(m.Value) > 0 {
-		dAtA[i] = 0x22
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Value)))
-		i += copy(dAtA[i:], m.Value)
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.Version != 0 {
-		dAtA[i] = 0x28
-		i++
 		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
+		i--
+		dAtA[i] = 0x28
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if len(m.Value) > 0 {
+		i -= len(m.Value)
+		copy(dAtA[i:], m.Value)
+		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Value)))
+		i--
+		dAtA[i] = 0x22
 	}
-	return i, nil
+	if len(m.Key) > 0 {
+		i -= len(m.Key)
+		copy(dAtA[i:], m.Key)
+		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Key)))
+		i--
+		dAtA[i] = 0x1a
+	}
+	if m.Method != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Method))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.Scope != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Scope))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *ExtParams) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1015,36 +1086,43 @@ func (m *ExtParams) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *ExtParams) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *ExtParams) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Version != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
-	}
-	if m.Size_ != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Size_))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if len(m.Params) > 0 {
-		dAtA[i] = 0x1a
-		i++
+		i -= len(m.Params)
+		copy(dAtA[i:], m.Params)
 		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Params)))
-		i += copy(dAtA[i:], m.Params)
+		i--
+		dAtA[i] = 0x1a
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.Size_ != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Size_))
+		i--
+		dAtA[i] = 0x10
 	}
-	return i, nil
+	if m.Version != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Version))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *ExtV1Params) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1052,25 +1130,31 @@ func (m *ExtV1Params) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *ExtV1Params) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *ExtV1Params) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.SegmentSize != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.SegmentSize))
-	}
 	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
-	return i, nil
+	if m.SegmentSize != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.SegmentSize))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *Dump) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1078,41 +1162,48 @@ func (m *Dump) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Dump) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Dump) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.StmVersion != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.StmVersion))
-	}
-	if m.StmChecksum != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.StmChecksum))
-	}
-	if m.CreatedTs != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.CreatedTs))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if len(m.Stm) > 0 {
-		dAtA[i] = 0x22
-		i++
+		i -= len(m.Stm)
+		copy(dAtA[i:], m.Stm)
 		i = encodeVarintStmpb(dAtA, i, uint64(len(m.Stm)))
-		i += copy(dAtA[i:], m.Stm)
+		i--
+		dAtA[i] = 0x22
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.CreatedTs != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.CreatedTs))
+		i--
+		dAtA[i] = 0x18
 	}
-	return i, nil
+	if m.StmChecksum != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.StmChecksum))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.StmVersion != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.StmVersion))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *ZBufParams) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1120,58 +1211,66 @@ func (m *ZBufParams) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *ZBufParams) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *ZBufParams) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Replicas != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintStmpb(dAtA, i, uint64(m.Replicas))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if len(m.ExtsParams) > 0 {
-		for k, _ := range m.ExtsParams {
-			dAtA[i] = 0x12
-			i++
+		for k := range m.ExtsParams {
 			v := m.ExtsParams[k]
-			msgSize := 0
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovStmpb(uint64(msgSize))
-			}
-			mapSize := 1 + sovStmpb(uint64(k)) + msgSize
-			i = encodeVarintStmpb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintStmpb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintStmpb(dAtA, i, uint64(v.Size()))
-				n8, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintStmpb(dAtA, i, uint64(size))
 				}
-				i += n8
+				i--
+				dAtA[i] = 0x12
 			}
+			i = encodeVarintStmpb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintStmpb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x12
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.Replicas != 0 {
+		i = encodeVarintStmpb(dAtA, i, uint64(m.Replicas))
+		i--
+		dAtA[i] = 0x8
 	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func encodeVarintStmpb(dAtA []byte, offset int, v uint64) int {
+	offset -= sovStmpb(v)
+	base := offset
 	for v >= 1<<7 {
 		dAtA[offset] = uint8(v&0x7f | 0x80)
 		v >>= 7
 		offset++
 	}
 	dAtA[offset] = uint8(v)
-	return offset + 1
+	return base
 }
 func (m *STM) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Version != 0 {
@@ -1287,6 +1386,9 @@ func (m *STM) Size() (n int) {
 }
 
 func (m *DiskExtent) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if len(m.Exts) > 0 {
@@ -1309,6 +1411,9 @@ func (m *DiskExtent) Size() (n int) {
 }
 
 func (m *ExtentSet) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if len(m.Set) > 0 {
@@ -1331,6 +1436,9 @@ func (m *ExtentSet) Size() (n int) {
 }
 
 func (m *Statement) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Scope != 0 {
@@ -1357,6 +1465,9 @@ func (m *Statement) Size() (n int) {
 }
 
 func (m *ExtParams) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Version != 0 {
@@ -1376,6 +1487,9 @@ func (m *ExtParams) Size() (n int) {
 }
 
 func (m *ExtV1Params) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.SegmentSize != 0 {
@@ -1388,6 +1502,9 @@ func (m *ExtV1Params) Size() (n int) {
 }
 
 func (m *Dump) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.StmVersion != 0 {
@@ -1410,6 +1527,9 @@ func (m *Dump) Size() (n int) {
 }
 
 func (m *ZBufParams) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Replicas != 0 {
@@ -1435,14 +1555,7 @@ func (m *ZBufParams) Size() (n int) {
 }
 
 func sovStmpb(x uint64) (n int) {
-	for {
-		n++
-		x >>= 7
-		if x == 0 {
-			break
-		}
-	}
-	return n
+	return (math_bits.Len64(x|1) + 6) / 7
 }
 func sozStmpb(x uint64) (n int) {
 	return sovStmpb(uint64((x << 1) ^ uint64((int64(x) >> 63))))
@@ -1462,7 +1575,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -1490,7 +1603,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Version |= (uint64(b) & 0x7F) << shift
+				m.Version |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1509,7 +1622,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.BoxId |= (uint64(b) & 0x7F) << shift
+				m.BoxId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1528,7 +1641,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.ClusterId |= (uint64(b) & 0x7F) << shift
+				m.ClusterId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1547,7 +1660,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.NodeId |= (uint64(b) & 0x7F) << shift
+				m.NodeId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1566,7 +1679,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1575,6 +1688,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -1595,7 +1711,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -1611,7 +1727,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint64(b) & 0x7F) << shift
+						mapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1627,7 +1743,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapvalue |= (uint64(b) & 0x7F) << shift
+						stringLenmapvalue |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1637,6 +1753,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postStringIndexmapvalue := iNdEx + intStringLenmapvalue
+					if postStringIndexmapvalue < 0 {
+						return ErrInvalidLengthStmpb
+					}
 					if postStringIndexmapvalue > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -1648,7 +1767,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -1673,7 +1792,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1682,6 +1801,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -1702,7 +1824,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -1719,7 +1841,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapkey |= (uint64(b) & 0x7F) << shift
+						stringLenmapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1729,6 +1851,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postStringIndexmapkey := iNdEx + intStringLenmapkey
+					if postStringIndexmapkey < 0 {
+						return ErrInvalidLengthStmpb
+					}
 					if postStringIndexmapkey > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -1745,7 +1870,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1754,7 +1879,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -1771,7 +1896,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -1796,7 +1921,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.LastGroupId |= (uint32(b) & 0x7F) << shift
+				m.LastGroupId |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1815,7 +1940,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				byteLen |= (int(b) & 0x7F) << shift
+				byteLen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1824,6 +1949,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + byteLen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -1846,7 +1974,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1855,6 +1983,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -1875,7 +2006,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -1891,7 +2022,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint32(b) & 0x7F) << shift
+						mapkey |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1907,7 +2038,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -1916,7 +2047,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -1933,7 +2064,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -1958,7 +2089,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -1967,6 +2098,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -1987,7 +2121,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2003,7 +2137,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint64(b) & 0x7F) << shift
+						mapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2019,7 +2153,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2028,7 +2162,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -2045,7 +2179,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2070,7 +2204,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2079,6 +2213,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2099,7 +2236,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2115,7 +2252,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint64(b) & 0x7F) << shift
+						mapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2130,7 +2267,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapvalue |= (uint32(b) & 0x7F) << shift
+						mapvalue |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2141,7 +2278,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2166,7 +2303,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.NextJobId |= (uint64(b) & 0x7F) << shift
+				m.NextJobId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2185,7 +2322,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2194,6 +2331,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2214,7 +2354,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2230,7 +2370,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint32(b) & 0x7F) << shift
+						mapkey |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2246,7 +2386,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2255,7 +2395,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -2272,7 +2412,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2297,7 +2437,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Replicas |= (uint32(b) & 0x7F) << shift
+				m.Replicas |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2316,7 +2456,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2325,6 +2465,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2345,7 +2488,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2362,7 +2505,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapkey |= (uint64(b) & 0x7F) << shift
+						stringLenmapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2372,6 +2515,9 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postStringIndexmapkey := iNdEx + intStringLenmapkey
+					if postStringIndexmapkey < 0 {
+						return ErrInvalidLengthStmpb
+					}
 					if postStringIndexmapkey > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -2388,7 +2534,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2397,7 +2543,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -2414,7 +2560,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2431,7 +2577,7 @@ func (m *STM) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -2462,7 +2608,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2490,7 +2636,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2499,6 +2645,9 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2519,7 +2668,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2536,7 +2685,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapkey |= (uint64(b) & 0x7F) << shift
+						stringLenmapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2546,6 +2695,9 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postStringIndexmapkey := iNdEx + intStringLenmapkey
+					if postStringIndexmapkey < 0 {
+						return ErrInvalidLengthStmpb
+					}
 					if postStringIndexmapkey > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -2562,7 +2714,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2571,7 +2723,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -2588,7 +2740,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2605,7 +2757,7 @@ func (m *DiskExtent) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -2636,7 +2788,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2664,7 +2816,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2673,6 +2825,9 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2693,7 +2848,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2709,7 +2864,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint32(b) & 0x7F) << shift
+						mapkey |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2725,7 +2880,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2734,7 +2889,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -2751,7 +2906,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2768,7 +2923,7 @@ func (m *ExtentSet) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -2799,7 +2954,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2827,7 +2982,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Scope |= (uint32(b) & 0x7F) << shift
+				m.Scope |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2846,7 +3001,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Method |= (uint32(b) & 0x7F) << shift
+				m.Method |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2865,7 +3020,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				byteLen |= (int(b) & 0x7F) << shift
+				byteLen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2874,6 +3029,9 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + byteLen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2896,7 +3054,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				byteLen |= (int(b) & 0x7F) << shift
+				byteLen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2905,6 +3063,9 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + byteLen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2927,7 +3088,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Version |= (uint64(b) & 0x7F) << shift
+				m.Version |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2938,7 +3099,7 @@ func (m *Statement) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -2969,7 +3130,7 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2997,7 +3158,7 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Version |= (uint32(b) & 0x7F) << shift
+				m.Version |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3016,7 +3177,7 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Size_ |= (uint64(b) & 0x7F) << shift
+				m.Size_ |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3035,7 +3196,7 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				byteLen |= (int(b) & 0x7F) << shift
+				byteLen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3044,6 +3205,9 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + byteLen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3058,7 +3222,7 @@ func (m *ExtParams) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -3089,7 +3253,7 @@ func (m *ExtV1Params) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3117,7 +3281,7 @@ func (m *ExtV1Params) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.SegmentSize |= (uint64(b) & 0x7F) << shift
+				m.SegmentSize |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3128,7 +3292,7 @@ func (m *ExtV1Params) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -3159,7 +3323,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3187,7 +3351,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.StmVersion |= (uint64(b) & 0x7F) << shift
+				m.StmVersion |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3206,7 +3370,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.StmChecksum |= (uint64(b) & 0x7F) << shift
+				m.StmChecksum |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3225,7 +3389,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.CreatedTs |= (uint64(b) & 0x7F) << shift
+				m.CreatedTs |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3244,7 +3408,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				byteLen |= (int(b) & 0x7F) << shift
+				byteLen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3253,6 +3417,9 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + byteLen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3267,7 +3434,7 @@ func (m *Dump) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -3298,7 +3465,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3326,7 +3493,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Replicas |= (uint32(b) & 0x7F) << shift
+				m.Replicas |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3345,7 +3512,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3354,6 +3521,9 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthStmpb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthStmpb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3374,7 +3544,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -3390,7 +3560,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint32(b) & 0x7F) << shift
+						mapkey |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -3406,7 +3576,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -3415,7 +3585,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthStmpb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if postmsgIndex > l {
@@ -3432,7 +3602,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthStmpb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -3449,7 +3619,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthStmpb
 			}
 			if (iNdEx + skippy) > l {
@@ -3468,6 +3638,7 @@ func (m *ZBufParams) Unmarshal(dAtA []byte) error {
 func skipStmpb(dAtA []byte) (n int, err error) {
 	l := len(dAtA)
 	iNdEx := 0
+	depth := 0
 	for iNdEx < l {
 		var wire uint64
 		for shift := uint(0); ; shift += 7 {
@@ -3499,10 +3670,8 @@ func skipStmpb(dAtA []byte) (n int, err error) {
 					break
 				}
 			}
-			return iNdEx, nil
 		case 1:
 			iNdEx += 8
-			return iNdEx, nil
 		case 2:
 			var length int
 			for shift := uint(0); ; shift += 7 {
@@ -3519,114 +3688,34 @@ func skipStmpb(dAtA []byte) (n int, err error) {
 					break
 				}
 			}
-			iNdEx += length
 			if length < 0 {
 				return 0, ErrInvalidLengthStmpb
 			}
-			return iNdEx, nil
+			iNdEx += length
 		case 3:
-			for {
-				var innerWire uint64
-				var start int = iNdEx
-				for shift := uint(0); ; shift += 7 {
-					if shift >= 64 {
-						return 0, ErrIntOverflowStmpb
-					}
-					if iNdEx >= l {
-						return 0, io.ErrUnexpectedEOF
-					}
-					b := dAtA[iNdEx]
-					iNdEx++
-					innerWire |= (uint64(b) & 0x7F) << shift
-					if b < 0x80 {
-						break
-					}
-				}
-				innerWireType := int(innerWire & 0x7)
-				if innerWireType == 4 {
-					break
-				}
-				next, err := skipStmpb(dAtA[start:])
-				if err != nil {
-					return 0, err
-				}
-				iNdEx = start + next
-			}
-			return iNdEx, nil
+			depth++
 		case 4:
-			return iNdEx, nil
+			if depth == 0 {
+				return 0, ErrUnexpectedEndOfGroupStmpb
+			}
+			depth--
 		case 5:
 			iNdEx += 4
-			return iNdEx, nil
 		default:
 			return 0, fmt.Errorf("proto: illegal wireType %d", wireType)
 		}
+		if iNdEx < 0 {
+			return 0, ErrInvalidLengthStmpb
+		}
+		if depth == 0 {
+			return iNdEx, nil
+		}
 	}
-	panic("unreachable")
+	return 0, io.ErrUnexpectedEOF
 }
 
 var (
-	ErrInvalidLengthStmpb = fmt.Errorf("proto: negative length found during unmarshaling")
-	ErrIntOverflowStmpb   = fmt.Errorf("proto: integer overflow")
+	ErrInvalidLengthStmpb        = fmt.Errorf("proto: negative length found during unmarshaling")
+	ErrIntOverflowStmpb          = fmt.Errorf("proto: integer overflow")
+	ErrUnexpectedEndOfGroupStmpb = fmt.Errorf("proto: unexpected end of group")
 )
-
-func init() { proto.RegisterFile("stmpb.proto", fileDescriptor_stmpb_029a50a0cc19eccb) }
-
-var fileDescriptor_stmpb_029a50a0cc19eccb = []byte{
-	// 870 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xa4, 0x55, 0xcd, 0x92, 0xdb, 0x44,
-	0x10, 0x46, 0xeb, 0x9f, 0xb5, 0x5b, 0xd6, 0xee, 0x32, 0xb5, 0x49, 0x14, 0x51, 0x98, 0x8d, 0xa0,
-	0xc0, 0x55, 0xa9, 0x72, 0x48, 0xe0, 0x10, 0xc2, 0x6d, 0xb3, 0x0e, 0x38, 0x54, 0xd8, 0x60, 0x6f,
-	0xe5, 0x90, 0x8b, 0x4a, 0xb2, 0xc6, 0x8e, 0xb0, 0xe5, 0x51, 0x69, 0xc6, 0x5b, 0xca, 0xe6, 0xc2,
-	0x91, 0x47, 0xe0, 0x65, 0xb8, 0x73, 0xe4, 0x11, 0x60, 0x79, 0x11, 0x6a, 0x7a, 0x46, 0xf6, 0xc8,
-	0x6b, 0xe0, 0xc0, 0x4d, 0xdd, 0x5f, 0x7f, 0xdf, 0xf4, 0x74, 0xb7, 0x7a, 0xc0, 0xe6, 0x22, 0xcd,
-	0xa2, 0x7e, 0x96, 0x33, 0xc1, 0x48, 0x03, 0x0d, 0xef, 0x78, 0xc6, 0x66, 0x0c, 0x3d, 0x0f, 0xe4,
-	0x97, 0x02, 0xbd, 0x4e, 0x4a, 0x45, 0x58, 0x86, 0xfa, 0x7f, 0xb6, 0xa0, 0x36, 0xbe, 0x78, 0x41,
-	0x5c, 0xd8, 0xbf, 0xa4, 0x39, 0x4f, 0xd8, 0xd2, 0xb5, 0x4e, 0xac, 0x5e, 0x7d, 0x54, 0x9a, 0xe4,
-	0x16, 0x34, 0x23, 0x56, 0x04, 0x49, 0xec, 0xee, 0x21, 0xd0, 0x88, 0x58, 0x31, 0x8c, 0xc9, 0x87,
-	0x00, 0x93, 0xc5, 0x8a, 0x0b, 0x9a, 0x4b, 0xa8, 0x86, 0x50, 0x5b, 0x7b, 0x86, 0x31, 0xb9, 0x03,
-	0xfb, 0x4b, 0x16, 0x53, 0x89, 0xd5, 0x11, 0x6b, 0x4a, 0x73, 0x18, 0x93, 0x87, 0xb0, 0x3f, 0xa7,
-	0x34, 0xa3, 0x39, 0x77, 0x1b, 0x27, 0xb5, 0x9e, 0xfd, 0xe8, 0x4e, 0x5f, 0xa5, 0x3e, 0xbe, 0x78,
-	0xd1, 0xff, 0x4e, 0x21, 0x83, 0xa5, 0xc8, 0xdf, 0x8e, 0xca, 0x38, 0x72, 0x1f, 0x1a, 0x57, 0xd1,
-	0x6a, 0xca, 0xdd, 0x26, 0x12, 0x6e, 0x19, 0x84, 0xd7, 0xd2, 0xaf, 0xc2, 0x55, 0x0c, 0xf1, 0xc1,
-	0x59, 0x84, 0x5c, 0x04, 0xb3, 0x9c, 0xad, 0x32, 0x79, 0xfc, 0xfe, 0x89, 0xd5, 0x73, 0x46, 0xb6,
-	0x74, 0x7e, 0x23, 0x7d, 0xc3, 0x98, 0xf4, 0xe0, 0xa8, 0x84, 0x79, 0x10, 0x25, 0x22, 0x0d, 0x33,
-	0xb7, 0x75, 0x62, 0xf5, 0x3a, 0xa3, 0x83, 0x99, 0x0a, 0xe1, 0xa7, 0xe8, 0x25, 0x7d, 0x68, 0xa2,
-	0x87, 0xbb, 0x6d, 0x3c, 0xfb, 0xb6, 0x71, 0x36, 0xaa, 0xe9, 0xc3, 0x75, 0x14, 0xf9, 0x12, 0x5a,
-	0x6c, 0x3a, 0x5d, 0x24, 0x4b, 0xca, 0x5d, 0x40, 0x86, 0x6b, 0x30, 0xce, 0x35, 0xa4, 0x38, 0xeb,
-	0x48, 0x79, 0xca, 0x64, 0xc1, 0x24, 0xc7, 0xbe, 0x71, 0xca, 0x53, 0x04, 0xf4, 0x29, 0x2a, 0x8a,
-	0x74, 0xc1, 0x5e, 0xd2, 0x42, 0x04, 0x3f, 0xb2, 0x48, 0xde, 0xb0, 0xa3, 0x8a, 0x2f, 0x5d, 0xcf,
-	0x59, 0x34, 0x8c, 0xc9, 0x63, 0x00, 0x09, 0x67, 0x61, 0x1e, 0xa6, 0xdc, 0x75, 0x50, 0xf3, 0xae,
-	0xa1, 0x39, 0x28, 0xc4, 0x4b, 0xc4, 0x94, 0x6c, 0x9b, 0x96, 0x36, 0xf1, 0xa0, 0x95, 0xd3, 0x6c,
-	0x91, 0x4c, 0x42, 0xee, 0x1e, 0x60, 0xe1, 0xd6, 0x36, 0xf9, 0x1a, 0xec, 0x98, 0x5e, 0x26, 0x13,
-	0x1a, 0xd0, 0x42, 0x70, 0xf7, 0x10, 0x65, 0x3d, 0x43, 0xf6, 0x0c, 0xd1, 0x41, 0x21, 0xb4, 0x2e,
-	0xc4, 0x6b, 0x87, 0xf7, 0x04, 0x3a, 0x66, 0x73, 0xc9, 0x11, 0xd4, 0xe6, 0xf4, 0xad, 0x9e, 0x35,
-	0xf9, 0x49, 0x8e, 0xa1, 0x71, 0x19, 0x2e, 0x56, 0x14, 0xc7, 0xac, 0x3d, 0x52, 0xc6, 0x93, 0xbd,
-	0xc7, 0x96, 0xf7, 0x0c, 0x60, 0xd3, 0x67, 0x93, 0xd9, 0x56, 0x4c, 0xdf, 0x64, 0xda, 0x8f, 0x3a,
-	0x7d, 0x3d, 0xe1, 0xaf, 0x4f, 0x57, 0x53, 0x53, 0xe7, 0x5b, 0xb0, 0x8d, 0x9e, 0x99, 0x42, 0x8e,
-	0x12, 0xfa, 0xb8, 0x2a, 0xe4, 0x94, 0x42, 0xc8, 0x32, 0x95, 0xce, 0xc1, 0xa9, 0xf4, 0x72, 0xc7,
-	0x75, 0x7a, 0x55, 0x2d, 0x52, 0x6a, 0x69, 0xde, 0x73, 0x16, 0x99, 0x82, 0x5f, 0x81, 0x6d, 0x34,
-	0xfa, 0xbf, 0xaa, 0xe3, 0x98, 0xd4, 0xef, 0xe1, 0xa0, 0xda, 0xcf, 0x1d, 0x17, 0xfb, 0xb4, 0x9a,
-	0xcc, 0x91, 0x6e, 0xda, 0x9a, 0x67, 0xea, 0xbd, 0x84, 0xc3, 0xad, 0x46, 0xee, 0x28, 0xf9, 0x67,
-	0x55, 0xc1, 0xf7, 0xb5, 0xe0, 0x59, 0xc2, 0xe7, 0x83, 0x42, 0xd0, 0xa5, 0x30, 0x14, 0xfd, 0x9f,
-	0x2d, 0x80, 0x0d, 0x42, 0x1e, 0x40, 0x1d, 0x07, 0xc8, 0xc2, 0x01, 0xfa, 0xe0, 0x06, 0xb5, 0xbf,
-	0x99, 0x20, 0x0c, 0xf4, 0x86, 0xd0, 0xfe, 0xb7, 0x5c, 0xfe, 0xf9, 0x72, 0x74, 0x29, 0xc6, 0xb4,
-	0x92, 0xca, 0x4f, 0x16, 0x6a, 0x29, 0x80, 0xdc, 0x87, 0x1a, 0xa7, 0x42, 0x27, 0x72, 0x77, 0x9b,
-	0xd7, 0x1f, 0x53, 0xa1, 0xd2, 0x90, 0x51, 0xde, 0x33, 0x68, 0x95, 0x8e, 0x1d, 0x15, 0xfe, 0xa4,
-	0x9a, 0xc4, 0x41, 0xd9, 0xee, 0x9b, 0xd5, 0x78, 0x07, 0xed, 0xb1, 0x08, 0x05, 0x4d, 0x65, 0x2d,
-	0x8e, 0xa1, 0xc1, 0x27, 0x2c, 0xa3, 0x5a, 0x4a, 0x19, 0xe4, 0x36, 0x34, 0x53, 0x2a, 0xde, 0xb0,
-	0x58, 0x77, 0x5b, 0x5b, 0xe5, 0xb1, 0x35, 0x5c, 0x55, 0xd5, 0xb1, 0xa8, 0xa3, 0x4f, 0x19, 0xe6,
-	0x32, 0x6f, 0x54, 0x96, 0xb9, 0xff, 0x03, 0x5e, 0x5f, 0xff, 0xec, 0x5b, 0x3b, 0xdf, 0xd9, 0xec,
-	0x7c, 0x02, 0x75, 0x9e, 0x5c, 0x51, 0xbd, 0xf1, 0xf1, 0x5b, 0x26, 0xa5, 0x17, 0x8a, 0x3a, 0x5f,
-	0x5b, 0xfe, 0xe7, 0x60, 0x0f, 0x0a, 0xf1, 0xea, 0xa1, 0x16, 0xbd, 0x07, 0x1d, 0x4e, 0x67, 0xf2,
-	0x72, 0x01, 0x4a, 0xa8, 0x19, 0xb6, 0xb5, 0x6f, 0x9c, 0x5c, 0x51, 0xff, 0x1d, 0xd4, 0xcf, 0x56,
-	0x69, 0x46, 0x3e, 0xc2, 0x57, 0x2b, 0xa8, 0xbe, 0x3b, 0xc0, 0x45, 0xfa, 0x4a, 0xa7, 0x21, 0xb5,
-	0x44, 0x1a, 0x4c, 0xde, 0xd0, 0xc9, 0x9c, 0xaf, 0x52, 0x9d, 0x8e, 0x24, 0x3d, 0xd5, 0x2e, 0x7c,
-	0x86, 0x72, 0x1a, 0x0a, 0x1a, 0x07, 0x82, 0xaf, 0x9f, 0x21, 0xe5, 0xb9, 0xe0, 0xb2, 0x62, 0x5c,
-	0xa4, 0xba, 0x3a, 0xf2, 0xd3, 0xff, 0xd5, 0x02, 0x90, 0x8b, 0x61, 0xc7, 0xc2, 0xb3, 0xb6, 0x16,
-	0xde, 0x29, 0xd8, 0x72, 0xfe, 0xca, 0x3d, 0xba, 0x87, 0x63, 0x72, 0x4f, 0x8f, 0xc9, 0x46, 0x03,
-	0xe7, 0xd5, 0xdc, 0xa7, 0x72, 0xf9, 0x6a, 0x87, 0x77, 0x0e, 0x87, 0x5b, 0xf0, 0xff, 0xfb, 0x3d,
-	0x4f, 0x8f, 0x7e, 0xbb, 0xee, 0x5a, 0xbf, 0x5f, 0x77, 0xad, 0x3f, 0xae, 0xbb, 0xd6, 0x2f, 0x7f,
-	0x75, 0xdf, 0x8b, 0x9a, 0xf8, 0x92, 0x7f, 0xf1, 0x77, 0x00, 0x00, 0x00, 0xff, 0xff, 0xd5, 0x8e,
-	0xe1, 0xab, 0x03, 0x08, 0x00, 0x00,
-}

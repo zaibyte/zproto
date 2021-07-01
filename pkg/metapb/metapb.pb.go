@@ -4,13 +4,13 @@
 package metapb
 
 import (
-	"fmt"
-	"io"
-	"math"
-
-	proto "github.com/golang/protobuf/proto"
+	fmt "fmt"
+	io "io"
+	math "math"
+	math_bits "math/bits"
 
 	_ "github.com/gogo/protobuf/gogoproto"
+	proto "github.com/golang/protobuf/proto"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -22,7 +22,7 @@ var _ = math.Inf
 // is compatible with the proto package it is being compiled against.
 // A compilation error at this line likely means your copy of the
 // proto package needs to be updated.
-const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
+const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 
 type ZBufState int32
 
@@ -48,6 +48,7 @@ var ZBufState_name = map[int32]string{
 	3: "ZBuf_Tombstone",
 	4: "ZBuf_All",
 }
+
 var ZBufState_value = map[string]int32{
 	"ZBuf_Up":           0,
 	"ZBuf_Disconnected": 1,
@@ -59,8 +60,9 @@ var ZBufState_value = map[string]int32{
 func (x ZBufState) String() string {
 	return proto.EnumName(ZBufState_name, int32(x))
 }
+
 func (ZBufState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{0}
+	return fileDescriptor_77b4d575d5a68dda, []int{0}
 }
 
 type DiskType int32
@@ -78,6 +80,7 @@ var DiskType_name = map[int32]string{
 	2: "Disk_SATA",
 	3: "Disk_Unknown",
 }
+
 var DiskType_value = map[string]int32{
 	"Disk_NVMe":    0,
 	"Disk_Optane":  1,
@@ -88,8 +91,9 @@ var DiskType_value = map[string]int32{
 func (x DiskType) String() string {
 	return proto.EnumName(DiskType_name, int32(x))
 }
+
 func (DiskType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{1}
+	return fileDescriptor_77b4d575d5a68dda, []int{1}
 }
 
 type DiskState int32
@@ -109,6 +113,7 @@ var DiskState_name = map[int32]string{
 	3: "Disk_Offline",
 	4: "Disk_Tombstone",
 }
+
 var DiskState_value = map[string]int32{
 	"Disk_ReadWrite": 0,
 	"Disk_Full":      1,
@@ -120,8 +125,9 @@ var DiskState_value = map[string]int32{
 func (x DiskState) String() string {
 	return proto.EnumName(DiskState_name, int32(x))
 }
+
 func (DiskState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{2}
+	return fileDescriptor_77b4d575d5a68dda, []int{2}
 }
 
 type ExtentState int32
@@ -146,6 +152,7 @@ var ExtentState_name = map[int32]string{
 	3: "Extent_Sealed",
 	4: "Extent_Clone",
 }
+
 var ExtentState_value = map[string]int32{
 	"Extent_ReadWrite": 0,
 	"Extent_Full":      1,
@@ -157,8 +164,9 @@ var ExtentState_value = map[string]int32{
 func (x ExtentState) String() string {
 	return proto.EnumName(ExtentState_name, int32(x))
 }
+
 func (ExtentState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{3}
+	return fileDescriptor_77b4d575d5a68dda, []int{3}
 }
 
 type GroupState int32
@@ -178,6 +186,7 @@ var GroupState_name = map[int32]string{
 	2: "Group_Collapse",
 	3: "Group_All",
 }
+
 var GroupState_value = map[string]int32{
 	"Group_ReadWrite": 0,
 	"Group_Read":      1,
@@ -188,8 +197,9 @@ var GroupState_value = map[string]int32{
 func (x GroupState) String() string {
 	return proto.EnumName(GroupState_name, int32(x))
 }
+
 func (GroupState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{4}
+	return fileDescriptor_77b4d575d5a68dda, []int{4}
 }
 
 type CloneJobState int32
@@ -205,6 +215,7 @@ var CloneJobState_name = map[int32]string{
 	1: "CloneJob_Doing",
 	2: "CloneJob_Done",
 }
+
 var CloneJobState_value = map[string]int32{
 	"CloneJob_Init":  0,
 	"CloneJob_Doing": 1,
@@ -214,8 +225,9 @@ var CloneJobState_value = map[string]int32{
 func (x CloneJobState) String() string {
 	return proto.EnumName(CloneJobState_name, int32(x))
 }
+
 func (CloneJobState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{5}
+	return fileDescriptor_77b4d575d5a68dda, []int{5}
 }
 
 type OfflineReason int32
@@ -229,6 +241,7 @@ var OfflineReason_name = map[int32]string{
 	0: "Offline_Broken",
 	1: "Offline_OP",
 }
+
 var OfflineReason_value = map[string]int32{
 	"Offline_Broken": 0,
 	"Offline_OP":     1,
@@ -237,8 +250,9 @@ var OfflineReason_value = map[string]int32{
 func (x OfflineReason) String() string {
 	return proto.EnumName(OfflineReason_name, int32(x))
 }
+
 func (OfflineReason) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{6}
+	return fileDescriptor_77b4d575d5a68dda, []int{6}
 }
 
 type OfflineState int32
@@ -261,6 +275,7 @@ var OfflineState_name = map[int32]string{
 	2: "Offline_Doing",
 	3: "Offline_Done",
 }
+
 var OfflineState_value = map[string]int32{
 	"Offline_Init":        0,
 	"Offline_Init_Failed": 1,
@@ -271,8 +286,9 @@ var OfflineState_value = map[string]int32{
 func (x OfflineState) String() string {
 	return proto.EnumName(OfflineState_name, int32(x))
 }
+
 func (OfflineState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{7}
+	return fileDescriptor_77b4d575d5a68dda, []int{7}
 }
 
 type DeviceName int32
@@ -286,6 +302,7 @@ var DeviceName_name = map[int32]string{
 	0: "Device_Disk",
 	1: "Device_ZBuf",
 }
+
 var DeviceName_value = map[string]int32{
 	"Device_Disk": 0,
 	"Device_ZBuf": 1,
@@ -294,8 +311,9 @@ var DeviceName_value = map[string]int32{
 func (x DeviceName) String() string {
 	return proto.EnumName(DeviceName_name, int32(x))
 }
+
 func (DeviceName) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{8}
+	return fileDescriptor_77b4d575d5a68dda, []int{8}
 }
 
 type UnhealthyReason int32
@@ -309,6 +327,7 @@ var UnhealthyReason_name = map[int32]string{
 	0: "Disconnected",
 	1: "Broken",
 }
+
 var UnhealthyReason_value = map[string]int32{
 	"Disconnected": 0,
 	"Broken":       1,
@@ -317,12 +336,13 @@ var UnhealthyReason_value = map[string]int32{
 func (x UnhealthyReason) String() string {
 	return proto.EnumName(UnhealthyReason_name, int32(x))
 }
+
 func (UnhealthyReason) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{9}
+	return fileDescriptor_77b4d575d5a68dda, []int{9}
 }
 
 type InsZBuf struct {
-	Zbufs                map[string]*ZBuf `protobuf:"bytes,1,rep,name=zbufs" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Zbufs                map[string]*ZBuf `protobuf:"bytes,1,rep,name=zbufs,proto3" json:"zbufs,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	XXX_NoUnkeyedLiteral struct{}         `json:"-"`
 	XXX_unrecognized     []byte           `json:"-"`
 	XXX_sizecache        int32            `json:"-"`
@@ -332,7 +352,7 @@ func (m *InsZBuf) Reset()         { *m = InsZBuf{} }
 func (m *InsZBuf) String() string { return proto.CompactTextString(m) }
 func (*InsZBuf) ProtoMessage()    {}
 func (*InsZBuf) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{0}
+	return fileDescriptor_77b4d575d5a68dda, []int{0}
 }
 func (m *InsZBuf) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -342,15 +362,15 @@ func (m *InsZBuf) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_InsZBuf.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *InsZBuf) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_InsZBuf.Merge(dst, src)
+func (m *InsZBuf) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_InsZBuf.Merge(m, src)
 }
 func (m *InsZBuf) XXX_Size() int {
 	return m.Size()
@@ -371,10 +391,10 @@ func (m *InsZBuf) GetZbufs() map[string]*ZBuf {
 type ZBuf struct {
 	State   ZBufState        `protobuf:"varint,1,opt,name=state,proto3,enum=metapb.ZBufState" json:"state,omitempty"`
 	Id      string           `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Address []string         `protobuf:"bytes,3,rep,name=address" json:"address,omitempty"`
-	Disks   map[string]*Disk `protobuf:"bytes,4,rep,name=disks" json:"disks,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Address []string         `protobuf:"bytes,3,rep,name=address,proto3" json:"address,omitempty"`
+	Disks   map[string]*Disk `protobuf:"bytes,4,rep,name=disks,proto3" json:"disks,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	// Supported extent versions.
-	SupportedVersions []uint32 `protobuf:"varint,5,rep,packed,name=supported_versions,json=supportedVersions" json:"supported_versions,omitempty"`
+	SupportedVersions []uint32 `protobuf:"varint,5,rep,packed,name=supported_versions,json=supportedVersions,proto3" json:"supported_versions,omitempty"`
 	// The last heartbeat timestamp,
 	// it could be used as a indicator of the zBuf server's health,
 	// because zBuf should keep heartbeat.
@@ -388,7 +408,7 @@ func (m *ZBuf) Reset()         { *m = ZBuf{} }
 func (m *ZBuf) String() string { return proto.CompactTextString(m) }
 func (*ZBuf) ProtoMessage()    {}
 func (*ZBuf) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{1}
+	return fileDescriptor_77b4d575d5a68dda, []int{1}
 }
 func (m *ZBuf) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -398,15 +418,15 @@ func (m *ZBuf) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_ZBuf.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *ZBuf) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_ZBuf.Merge(dst, src)
+func (m *ZBuf) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_ZBuf.Merge(m, src)
 }
 func (m *ZBuf) XXX_Size() int {
 	return m.Size()
@@ -476,7 +496,7 @@ func (m *Disk) Reset()         { *m = Disk{} }
 func (m *Disk) String() string { return proto.CompactTextString(m) }
 func (*Disk) ProtoMessage()    {}
 func (*Disk) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{2}
+	return fileDescriptor_77b4d575d5a68dda, []int{2}
 }
 func (m *Disk) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -486,15 +506,15 @@ func (m *Disk) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Disk.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Disk) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Disk.Merge(dst, src)
+func (m *Disk) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Disk.Merge(m, src)
 }
 func (m *Disk) XXX_Size() int {
 	return m.Size()
@@ -555,7 +575,7 @@ func (m *Disk) GetSN() string {
 }
 
 type Extents struct {
-	Exts                 []*Extent `protobuf:"bytes,1,rep,name=exts" json:"exts,omitempty"`
+	Exts                 []*Extent `protobuf:"bytes,1,rep,name=exts,proto3" json:"exts,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}  `json:"-"`
 	XXX_unrecognized     []byte    `json:"-"`
 	XXX_sizecache        int32     `json:"-"`
@@ -565,7 +585,7 @@ func (m *Extents) Reset()         { *m = Extents{} }
 func (m *Extents) String() string { return proto.CompactTextString(m) }
 func (*Extents) ProtoMessage()    {}
 func (*Extents) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{3}
+	return fileDescriptor_77b4d575d5a68dda, []int{3}
 }
 func (m *Extents) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -575,15 +595,15 @@ func (m *Extents) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Extents.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Extents) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Extents.Merge(dst, src)
+func (m *Extents) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Extents.Merge(m, src)
 }
 func (m *Extents) XXX_Size() int {
 	return m.Size()
@@ -609,7 +629,7 @@ type Extent struct {
 	DiskId               string      `protobuf:"bytes,5,opt,name=disk_id,json=diskId,proto3" json:"disk_id,omitempty"`
 	InstanceId           string      `protobuf:"bytes,6,opt,name=instance_id,json=instanceId,proto3" json:"instance_id,omitempty"`
 	LastUpdate           int64       `protobuf:"varint,7,opt,name=last_update,json=lastUpdate,proto3" json:"last_update,omitempty"`
-	CloneJob             *CloneJob   `protobuf:"bytes,8,opt,name=clone_job,json=cloneJob" json:"clone_job,omitempty"`
+	CloneJob             *CloneJob   `protobuf:"bytes,8,opt,name=clone_job,json=cloneJob,proto3" json:"clone_job,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}    `json:"-"`
 	XXX_unrecognized     []byte      `json:"-"`
 	XXX_sizecache        int32       `json:"-"`
@@ -619,7 +639,7 @@ func (m *Extent) Reset()         { *m = Extent{} }
 func (m *Extent) String() string { return proto.CompactTextString(m) }
 func (*Extent) ProtoMessage()    {}
 func (*Extent) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{4}
+	return fileDescriptor_77b4d575d5a68dda, []int{4}
 }
 func (m *Extent) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -629,15 +649,15 @@ func (m *Extent) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Extent.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Extent) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Extent.Merge(dst, src)
+func (m *Extent) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Extent.Merge(m, src)
 }
 func (m *Extent) XXX_Size() int {
 	return m.Size()
@@ -707,7 +727,7 @@ func (m *Extent) GetCloneJob() *CloneJob {
 type Group struct {
 	Version uint32             `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
 	Id      uint32             `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
-	Exts    map[uint32]*Extent `protobuf:"bytes,3,rep,name=exts" json:"exts,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value"`
+	Exts    map[uint32]*Extent `protobuf:"bytes,3,rep,name=exts,proto3" json:"exts,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	State   GroupState         `protobuf:"varint,4,opt,name=state,proto3,enum=metapb.GroupState" json:"state,omitempty"`
 	// prefer_disk is the disk_type which Group should be.
 	// Sometimes we don't have enough space for Group in this type,
@@ -723,7 +743,7 @@ func (m *Group) Reset()         { *m = Group{} }
 func (m *Group) String() string { return proto.CompactTextString(m) }
 func (*Group) ProtoMessage()    {}
 func (*Group) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{5}
+	return fileDescriptor_77b4d575d5a68dda, []int{5}
 }
 func (m *Group) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -733,15 +753,15 @@ func (m *Group) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Group.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Group) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Group.Merge(dst, src)
+func (m *Group) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Group.Merge(m, src)
 }
 func (m *Group) XXX_Size() int {
 	return m.Size()
@@ -795,7 +815,7 @@ func (m *Group) GetAvail() uint64 {
 }
 
 type Groups struct {
-	Groups               []*Group `protobuf:"bytes,1,rep,name=groups" json:"groups,omitempty"`
+	Groups               []*Group `protobuf:"bytes,1,rep,name=groups,proto3" json:"groups,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -805,7 +825,7 @@ func (m *Groups) Reset()         { *m = Groups{} }
 func (m *Groups) String() string { return proto.CompactTextString(m) }
 func (*Groups) ProtoMessage()    {}
 func (*Groups) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{6}
+	return fileDescriptor_77b4d575d5a68dda, []int{6}
 }
 func (m *Groups) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -815,15 +835,15 @@ func (m *Groups) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_Groups.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *Groups) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Groups.Merge(dst, src)
+func (m *Groups) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_Groups.Merge(m, src)
 }
 func (m *Groups) XXX_Size() int {
 	return m.Size()
@@ -858,7 +878,7 @@ func (m *CloneJob) Reset()         { *m = CloneJob{} }
 func (m *CloneJob) String() string { return proto.CompactTextString(m) }
 func (*CloneJob) ProtoMessage()    {}
 func (*CloneJob) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{7}
+	return fileDescriptor_77b4d575d5a68dda, []int{7}
 }
 func (m *CloneJob) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -868,15 +888,15 @@ func (m *CloneJob) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_CloneJob.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *CloneJob) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_CloneJob.Merge(dst, src)
+func (m *CloneJob) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_CloneJob.Merge(m, src)
 }
 func (m *CloneJob) XXX_Size() int {
 	return m.Size()
@@ -942,7 +962,7 @@ type OfflineJob struct {
 	SonTotal             uint64                `protobuf:"varint,3,opt,name=son_total,json=sonTotal,proto3" json:"son_total,omitempty"`
 	SonDone              uint64                `protobuf:"varint,4,opt,name=son_done,json=sonDone,proto3" json:"son_done,omitempty"`
 	ParentJobId          uint64                `protobuf:"varint,5,opt,name=parent_job_id,json=parentJobId,proto3" json:"parent_job_id,omitempty"`
-	Params               *OfflinePrepareParams `protobuf:"bytes,6,opt,name=params" json:"params,omitempty"`
+	Params               *OfflinePrepareParams `protobuf:"bytes,6,opt,name=params,proto3" json:"params,omitempty"`
 	LastUpdate           int64                 `protobuf:"varint,7,opt,name=last_update,json=lastUpdate,proto3" json:"last_update,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}              `json:"-"`
 	XXX_unrecognized     []byte                `json:"-"`
@@ -953,7 +973,7 @@ func (m *OfflineJob) Reset()         { *m = OfflineJob{} }
 func (m *OfflineJob) String() string { return proto.CompactTextString(m) }
 func (*OfflineJob) ProtoMessage()    {}
 func (*OfflineJob) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{8}
+	return fileDescriptor_77b4d575d5a68dda, []int{8}
 }
 func (m *OfflineJob) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -963,15 +983,15 @@ func (m *OfflineJob) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
 		return xxx_messageInfo_OfflineJob.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *OfflineJob) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_OfflineJob.Merge(dst, src)
+func (m *OfflineJob) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_OfflineJob.Merge(m, src)
 }
 func (m *OfflineJob) XXX_Size() int {
 	return m.Size()
@@ -1032,7 +1052,7 @@ func (m *OfflineJob) GetLastUpdate() int64 {
 }
 
 type OfflinePrepareParams struct {
-	Device               *DeviceScope  `protobuf:"bytes,1,opt,name=device" json:"device,omitempty"`
+	Device               *DeviceScope  `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
 	Reason               OfflineReason `protobuf:"varint,2,opt,name=reason,proto3,enum=metapb.OfflineReason" json:"reason,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}      `json:"-"`
 	XXX_unrecognized     []byte        `json:"-"`
@@ -1043,7 +1063,7 @@ func (m *OfflinePrepareParams) Reset()         { *m = OfflinePrepareParams{} }
 func (m *OfflinePrepareParams) String() string { return proto.CompactTextString(m) }
 func (*OfflinePrepareParams) ProtoMessage()    {}
 func (*OfflinePrepareParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{9}
+	return fileDescriptor_77b4d575d5a68dda, []int{9}
 }
 func (m *OfflinePrepareParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1053,15 +1073,15 @@ func (m *OfflinePrepareParams) XXX_Marshal(b []byte, deterministic bool) ([]byte
 		return xxx_messageInfo_OfflinePrepareParams.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *OfflinePrepareParams) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_OfflinePrepareParams.Merge(dst, src)
+func (m *OfflinePrepareParams) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_OfflinePrepareParams.Merge(m, src)
 }
 func (m *OfflinePrepareParams) XXX_Size() int {
 	return m.Size()
@@ -1087,21 +1107,19 @@ func (m *OfflinePrepareParams) GetReason() OfflineReason {
 }
 
 type OfflineExecParams struct {
-	// If len(jobs) > 1, jobs[0] must be a zbuf offline job,
-	// and jobs[i] (i >= 1) must be jobs[0]'s sons.
-	Jobs                 []*OfflineJob `protobuf:"bytes,1,rep,name=jobs" json:"jobs,omitempty"`
-	Exts                 []*Extent     `protobuf:"bytes,2,rep,name=exts" json:"exts,omitempty"`
-	Version              uint64        `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
-	XXX_NoUnkeyedLiteral struct{}      `json:"-"`
-	XXX_unrecognized     []byte        `json:"-"`
-	XXX_sizecache        int32         `json:"-"`
+	ZBuf_Job             *OfflineJob              `protobuf:"bytes,1,opt,name=zBuf_Job,json=zBufJob,proto3" json:"zBuf_Job,omitempty"`
+	DiskJob              []*OfflineDiskExecParams `protobuf:"bytes,2,rep,name=disk_job,json=diskJob,proto3" json:"disk_job,omitempty"`
+	Version              uint64                   `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}                 `json:"-"`
+	XXX_unrecognized     []byte                   `json:"-"`
+	XXX_sizecache        int32                    `json:"-"`
 }
 
 func (m *OfflineExecParams) Reset()         { *m = OfflineExecParams{} }
 func (m *OfflineExecParams) String() string { return proto.CompactTextString(m) }
 func (*OfflineExecParams) ProtoMessage()    {}
 func (*OfflineExecParams) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{10}
+	return fileDescriptor_77b4d575d5a68dda, []int{10}
 }
 func (m *OfflineExecParams) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1111,15 +1129,15 @@ func (m *OfflineExecParams) XXX_Marshal(b []byte, deterministic bool) ([]byte, e
 		return xxx_messageInfo_OfflineExecParams.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *OfflineExecParams) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_OfflineExecParams.Merge(dst, src)
+func (m *OfflineExecParams) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_OfflineExecParams.Merge(m, src)
 }
 func (m *OfflineExecParams) XXX_Size() int {
 	return m.Size()
@@ -1130,16 +1148,16 @@ func (m *OfflineExecParams) XXX_DiscardUnknown() {
 
 var xxx_messageInfo_OfflineExecParams proto.InternalMessageInfo
 
-func (m *OfflineExecParams) GetJobs() []*OfflineJob {
+func (m *OfflineExecParams) GetZBuf_Job() *OfflineJob {
 	if m != nil {
-		return m.Jobs
+		return m.ZBuf_Job
 	}
 	return nil
 }
 
-func (m *OfflineExecParams) GetExts() []*Extent {
+func (m *OfflineExecParams) GetDiskJob() []*OfflineDiskExecParams {
 	if m != nil {
-		return m.Exts
+		return m.DiskJob
 	}
 	return nil
 }
@@ -1149,6 +1167,61 @@ func (m *OfflineExecParams) GetVersion() uint64 {
 		return m.Version
 	}
 	return 0
+}
+
+type OfflineDiskExecParams struct {
+	Job                  *OfflineJob `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
+	Exts                 []*Extent   `protobuf:"bytes,2,rep,name=exts,proto3" json:"exts,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}    `json:"-"`
+	XXX_unrecognized     []byte      `json:"-"`
+	XXX_sizecache        int32       `json:"-"`
+}
+
+func (m *OfflineDiskExecParams) Reset()         { *m = OfflineDiskExecParams{} }
+func (m *OfflineDiskExecParams) String() string { return proto.CompactTextString(m) }
+func (*OfflineDiskExecParams) ProtoMessage()    {}
+func (*OfflineDiskExecParams) Descriptor() ([]byte, []int) {
+	return fileDescriptor_77b4d575d5a68dda, []int{11}
+}
+func (m *OfflineDiskExecParams) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *OfflineDiskExecParams) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_OfflineDiskExecParams.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *OfflineDiskExecParams) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_OfflineDiskExecParams.Merge(m, src)
+}
+func (m *OfflineDiskExecParams) XXX_Size() int {
+	return m.Size()
+}
+func (m *OfflineDiskExecParams) XXX_DiscardUnknown() {
+	xxx_messageInfo_OfflineDiskExecParams.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_OfflineDiskExecParams proto.InternalMessageInfo
+
+func (m *OfflineDiskExecParams) GetJob() *OfflineJob {
+	if m != nil {
+		return m.Job
+	}
+	return nil
+}
+
+func (m *OfflineDiskExecParams) GetExts() []*Extent {
+	if m != nil {
+		return m.Exts
+	}
+	return nil
 }
 
 type DeviceScope struct {
@@ -1164,7 +1237,7 @@ func (m *DeviceScope) Reset()         { *m = DeviceScope{} }
 func (m *DeviceScope) String() string { return proto.CompactTextString(m) }
 func (*DeviceScope) ProtoMessage()    {}
 func (*DeviceScope) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{11}
+	return fileDescriptor_77b4d575d5a68dda, []int{12}
 }
 func (m *DeviceScope) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1174,15 +1247,15 @@ func (m *DeviceScope) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) 
 		return xxx_messageInfo_DeviceScope.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *DeviceScope) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_DeviceScope.Merge(dst, src)
+func (m *DeviceScope) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DeviceScope.Merge(m, src)
 }
 func (m *DeviceScope) XXX_Size() int {
 	return m.Size()
@@ -1215,7 +1288,7 @@ func (m *DeviceScope) GetInstanceId() string {
 }
 
 type UnhealthyDevice struct {
-	Device               *DeviceScope    `protobuf:"bytes,1,opt,name=device" json:"device,omitempty"`
+	Device               *DeviceScope    `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
 	Reason               UnhealthyReason `protobuf:"varint,2,opt,name=reason,proto3,enum=metapb.UnhealthyReason" json:"reason,omitempty"`
 	XXX_NoUnkeyedLiteral struct{}        `json:"-"`
 	XXX_unrecognized     []byte          `json:"-"`
@@ -1226,7 +1299,7 @@ func (m *UnhealthyDevice) Reset()         { *m = UnhealthyDevice{} }
 func (m *UnhealthyDevice) String() string { return proto.CompactTextString(m) }
 func (*UnhealthyDevice) ProtoMessage()    {}
 func (*UnhealthyDevice) Descriptor() ([]byte, []int) {
-	return fileDescriptor_metapb_65da7d1582c7a2db, []int{12}
+	return fileDescriptor_77b4d575d5a68dda, []int{13}
 }
 func (m *UnhealthyDevice) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -1236,15 +1309,15 @@ func (m *UnhealthyDevice) XXX_Marshal(b []byte, deterministic bool) ([]byte, err
 		return xxx_messageInfo_UnhealthyDevice.Marshal(b, m, deterministic)
 	} else {
 		b = b[:cap(b)]
-		n, err := m.MarshalTo(b)
+		n, err := m.MarshalToSizedBuffer(b)
 		if err != nil {
 			return nil, err
 		}
 		return b[:n], nil
 	}
 }
-func (dst *UnhealthyDevice) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_UnhealthyDevice.Merge(dst, src)
+func (m *UnhealthyDevice) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_UnhealthyDevice.Merge(m, src)
 }
 func (m *UnhealthyDevice) XXX_Size() int {
 	return m.Size()
@@ -1270,6 +1343,16 @@ func (m *UnhealthyDevice) GetReason() UnhealthyReason {
 }
 
 func init() {
+	proto.RegisterEnum("metapb.ZBufState", ZBufState_name, ZBufState_value)
+	proto.RegisterEnum("metapb.DiskType", DiskType_name, DiskType_value)
+	proto.RegisterEnum("metapb.DiskState", DiskState_name, DiskState_value)
+	proto.RegisterEnum("metapb.ExtentState", ExtentState_name, ExtentState_value)
+	proto.RegisterEnum("metapb.GroupState", GroupState_name, GroupState_value)
+	proto.RegisterEnum("metapb.CloneJobState", CloneJobState_name, CloneJobState_value)
+	proto.RegisterEnum("metapb.OfflineReason", OfflineReason_name, OfflineReason_value)
+	proto.RegisterEnum("metapb.OfflineState", OfflineState_name, OfflineState_value)
+	proto.RegisterEnum("metapb.DeviceName", DeviceName_name, DeviceName_value)
+	proto.RegisterEnum("metapb.UnhealthyReason", UnhealthyReason_name, UnhealthyReason_value)
 	proto.RegisterType((*InsZBuf)(nil), "metapb.InsZBuf")
 	proto.RegisterMapType((map[string]*ZBuf)(nil), "metapb.InsZBuf.ZbufsEntry")
 	proto.RegisterType((*ZBuf)(nil), "metapb.ZBuf")
@@ -1284,23 +1367,106 @@ func init() {
 	proto.RegisterType((*OfflineJob)(nil), "metapb.OfflineJob")
 	proto.RegisterType((*OfflinePrepareParams)(nil), "metapb.OfflinePrepareParams")
 	proto.RegisterType((*OfflineExecParams)(nil), "metapb.OfflineExecParams")
+	proto.RegisterType((*OfflineDiskExecParams)(nil), "metapb.OfflineDiskExecParams")
 	proto.RegisterType((*DeviceScope)(nil), "metapb.DeviceScope")
 	proto.RegisterType((*UnhealthyDevice)(nil), "metapb.UnhealthyDevice")
-	proto.RegisterEnum("metapb.ZBufState", ZBufState_name, ZBufState_value)
-	proto.RegisterEnum("metapb.DiskType", DiskType_name, DiskType_value)
-	proto.RegisterEnum("metapb.DiskState", DiskState_name, DiskState_value)
-	proto.RegisterEnum("metapb.ExtentState", ExtentState_name, ExtentState_value)
-	proto.RegisterEnum("metapb.GroupState", GroupState_name, GroupState_value)
-	proto.RegisterEnum("metapb.CloneJobState", CloneJobState_name, CloneJobState_value)
-	proto.RegisterEnum("metapb.OfflineReason", OfflineReason_name, OfflineReason_value)
-	proto.RegisterEnum("metapb.OfflineState", OfflineState_name, OfflineState_value)
-	proto.RegisterEnum("metapb.DeviceName", DeviceName_name, DeviceName_value)
-	proto.RegisterEnum("metapb.UnhealthyReason", UnhealthyReason_name, UnhealthyReason_value)
 }
+
+func init() { proto.RegisterFile("metapb.proto", fileDescriptor_77b4d575d5a68dda) }
+
+var fileDescriptor_77b4d575d5a68dda = []byte{
+	// 1351 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x94, 0x57, 0xcd, 0x6e, 0xdb, 0xc6,
+	0x13, 0x37, 0x45, 0xea, 0x6b, 0x64, 0xc9, 0xf4, 0xc6, 0x41, 0x14, 0xe7, 0xff, 0x77, 0x04, 0x22,
+	0x6d, 0x55, 0x05, 0xb6, 0x5b, 0xa7, 0x87, 0xa0, 0xb7, 0x38, 0x4e, 0x52, 0xa5, 0x68, 0x1c, 0xd0,
+	0x76, 0x0a, 0xe4, 0x50, 0x82, 0x12, 0xd7, 0x0e, 0x63, 0x9a, 0x4b, 0x70, 0x29, 0x37, 0xce, 0xb5,
+	0xef, 0x50, 0x14, 0x7d, 0x80, 0xbe, 0x46, 0x6f, 0x45, 0x8f, 0x7d, 0x84, 0x22, 0x7d, 0x88, 0x1e,
+	0x7a, 0x29, 0x66, 0x76, 0x49, 0x91, 0xaa, 0x93, 0x20, 0xb7, 0x9d, 0xdf, 0x0c, 0xe7, 0xf3, 0x37,
+	0x23, 0x1b, 0x96, 0xcf, 0x78, 0xe6, 0x27, 0x93, 0xad, 0x24, 0x15, 0x99, 0x60, 0x0d, 0x25, 0xad,
+	0xaf, 0x9d, 0x88, 0x13, 0x41, 0xd0, 0x36, 0xbe, 0x94, 0xd6, 0xf9, 0xc1, 0x80, 0xe6, 0x38, 0x96,
+	0xcf, 0x77, 0x67, 0xc7, 0xec, 0x33, 0xa8, 0xbf, 0x9e, 0xcc, 0x8e, 0x65, 0xdf, 0x18, 0x98, 0xc3,
+	0xce, 0xce, 0xfa, 0x96, 0xf6, 0xa3, 0xf5, 0x5b, 0xcf, 0x51, 0xf9, 0x20, 0xce, 0xd2, 0x0b, 0x57,
+	0x19, 0xae, 0x3f, 0x04, 0x98, 0x83, 0xcc, 0x06, 0xf3, 0x94, 0x5f, 0xf4, 0x8d, 0x81, 0x31, 0x6c,
+	0xbb, 0xf8, 0x64, 0x0e, 0xd4, 0xcf, 0xfd, 0x68, 0xc6, 0xfb, 0xb5, 0x81, 0x31, 0xec, 0xec, 0x2c,
+	0xe7, 0x1e, 0xd1, 0x9d, 0xab, 0x54, 0x5f, 0xd6, 0xee, 0x1a, 0xce, 0x2f, 0x35, 0xb0, 0x28, 0x85,
+	0x4f, 0xa0, 0x2e, 0x33, 0x3f, 0xe3, 0xe4, 0xa4, 0xb7, 0xb3, 0x5a, 0xfe, 0xe0, 0x00, 0x15, 0xae,
+	0xd2, 0xb3, 0x1e, 0xd4, 0xc2, 0x80, 0xdc, 0xb6, 0xdd, 0x5a, 0x18, 0xb0, 0x3e, 0x34, 0xfd, 0x20,
+	0x48, 0xb9, 0x94, 0x7d, 0x73, 0x60, 0x0e, 0xdb, 0x6e, 0x2e, 0xb2, 0x4d, 0xa8, 0x07, 0xa1, 0x3c,
+	0x95, 0x7d, 0x8b, 0xaa, 0xba, 0x56, 0x76, 0xb9, 0xb5, 0x87, 0x1a, 0x5d, 0x12, 0x59, 0xb1, 0x4d,
+	0x60, 0x72, 0x96, 0x24, 0x22, 0xcd, 0x78, 0xe0, 0x9d, 0xf3, 0x54, 0x86, 0x22, 0x96, 0xfd, 0xfa,
+	0xc0, 0x1c, 0x76, 0xdd, 0xd5, 0x42, 0xf3, 0x4c, 0x2b, 0xd8, 0x47, 0xd0, 0x8b, 0x7c, 0x99, 0x79,
+	0x2f, 0xb8, 0x9f, 0x66, 0x13, 0xee, 0x67, 0xfd, 0xc6, 0xc0, 0x18, 0x9a, 0x6e, 0x17, 0xd1, 0xaf,
+	0x72, 0x10, 0x1b, 0x35, 0x0f, 0xf5, 0x01, 0x8d, 0xc2, 0x8f, 0xca, 0x8d, 0xfa, 0xd5, 0x00, 0x0b,
+	0xb1, 0xb7, 0x36, 0x0a, 0x95, 0xef, 0x6c, 0x14, 0x03, 0x4b, 0x86, 0xaf, 0x79, 0xdf, 0x1c, 0x18,
+	0x43, 0xcb, 0xa5, 0x37, 0x62, 0x33, 0xc9, 0x83, 0xbe, 0xa5, 0x30, 0x7c, 0xb3, 0x5b, 0x60, 0x65,
+	0x17, 0x09, 0xef, 0xd7, 0xc9, 0xbf, 0x5d, 0xf6, 0x7f, 0x78, 0x91, 0x70, 0x97, 0xb4, 0xec, 0x26,
+	0x74, 0xc2, 0x58, 0x66, 0x7e, 0x3c, 0xe5, 0x5e, 0x18, 0x50, 0xed, 0x6d, 0x17, 0x72, 0x68, 0x1c,
+	0xb0, 0x15, 0x30, 0xa5, 0x17, 0xf7, 0x9b, 0x2a, 0xbe, 0x7c, 0xe2, 0x6c, 0x42, 0xf3, 0xc1, 0xab,
+	0x8c, 0xc7, 0x99, 0x64, 0x0e, 0x58, 0xfc, 0x55, 0x96, 0xd3, 0xad, 0x97, 0x87, 0x50, 0x6a, 0x97,
+	0x74, 0xce, 0xdf, 0x06, 0x34, 0x14, 0xa0, 0x2b, 0xc1, 0x7a, 0xbb, 0x54, 0xc9, 0xa7, 0x79, 0x0b,
+	0x6a, 0x94, 0xe2, 0x95, 0xea, 0xf7, 0x95, 0x26, 0x5c, 0x56, 0xf4, 0x1a, 0xd4, 0xfd, 0x73, 0x3f,
+	0x8c, 0x74, 0xd5, 0x4a, 0x60, 0xd7, 0xa0, 0x89, 0x3c, 0xc0, 0x62, 0xea, 0x94, 0x73, 0x03, 0xc5,
+	0x71, 0xf0, 0xfe, 0x4a, 0x6f, 0x42, 0x87, 0x98, 0x30, 0x4b, 0x02, 0x4c, 0xaa, 0x49, 0x34, 0x00,
+	0x84, 0x8e, 0x08, 0x61, 0x9b, 0xd0, 0x9e, 0x46, 0x22, 0xe6, 0xde, 0x4b, 0x31, 0xe9, 0xb7, 0x68,
+	0xce, 0x45, 0x5b, 0xef, 0xa3, 0xe2, 0xb1, 0x98, 0xb8, 0xad, 0xa9, 0x7e, 0x39, 0x3f, 0xd7, 0xa0,
+	0xfe, 0x28, 0x15, 0xb3, 0x04, 0xb9, 0xad, 0x89, 0xa8, 0xab, 0xcf, 0xc5, 0xd2, 0x70, 0x55, 0x4b,
+	0x6e, 0xeb, 0x8e, 0x9a, 0x55, 0xaa, 0x93, 0x1b, 0xec, 0x8b, 0xa6, 0x3a, 0x19, 0xb1, 0x61, 0xde,
+	0x3f, 0x8b, 0xfa, 0xc7, 0x2a, 0xd6, 0x95, 0xf6, 0x7d, 0x0e, 0x9d, 0x24, 0xe5, 0xc7, 0x3c, 0xf5,
+	0xb0, 0x19, 0x6f, 0xa5, 0x04, 0x28, 0x23, 0xe2, 0x67, 0xd1, 0xdd, 0x46, 0xa9, 0xbb, 0xeb, 0x8f,
+	0xa0, 0x5d, 0x64, 0x51, 0xde, 0x82, 0xae, 0xda, 0x82, 0x5b, 0xd5, 0x2d, 0x58, 0x64, 0x44, 0x69,
+	0x0f, 0xb6, 0xa1, 0x41, 0x69, 0xe2, 0x02, 0x36, 0x4e, 0xe8, 0xa5, 0x69, 0xd4, 0xad, 0x94, 0xe1,
+	0x6a, 0xa5, 0xf3, 0x9b, 0x01, 0xad, 0xbc, 0xc9, 0xec, 0x06, 0xb4, 0x43, 0xe9, 0x49, 0x31, 0x4b,
+	0xa7, 0x6a, 0x81, 0x5a, 0x6e, 0x2b, 0x94, 0x07, 0x24, 0xb3, 0xdb, 0x55, 0x5a, 0x5d, 0x5d, 0x1c,
+	0xd1, 0x25, 0xdb, 0xa5, 0x68, 0x85, 0x03, 0xb8, 0x01, 0xed, 0xc4, 0x4f, 0x79, 0x9c, 0x21, 0x47,
+	0x14, 0xb1, 0x5a, 0x0a, 0x18, 0x07, 0xd8, 0x93, 0x4c, 0x64, 0x7e, 0x44, 0x0d, 0xb4, 0x5c, 0x25,
+	0x20, 0x37, 0x03, 0x11, 0x73, 0xdd, 0x28, 0x7a, 0xb3, 0xeb, 0xd0, 0x12, 0x61, 0x20, 0x3d, 0x11,
+	0x06, 0x44, 0x24, 0xcb, 0x6d, 0xa2, 0xbc, 0x1f, 0x06, 0xce, 0x3f, 0x06, 0xc0, 0xfe, 0xf1, 0x71,
+	0x14, 0xaa, 0x52, 0x46, 0xd5, 0x3b, 0xb0, 0x96, 0x67, 0xab, 0x4d, 0xde, 0x72, 0x0a, 0x8a, 0x64,
+	0xa5, 0x88, 0x3d, 0x95, 0x93, 0xaa, 0xa1, 0x25, 0x45, 0x7c, 0x48, 0x69, 0x5d, 0x07, 0x7c, 0x7b,
+	0x94, 0x9a, 0x2a, 0xa4, 0x29, 0x45, 0xbc, 0x87, 0xd9, 0x39, 0xd0, 0xd5, 0x45, 0xbe, 0x14, 0x93,
+	0x7c, 0x53, 0x2c, 0xb7, 0xa3, 0xc0, 0xc7, 0x62, 0x32, 0x0e, 0xd8, 0x17, 0xd0, 0x48, 0xfc, 0xd4,
+	0x3f, 0x93, 0x54, 0x57, 0x67, 0xe7, 0x7f, 0x0b, 0x89, 0x3d, 0x4d, 0x39, 0x9a, 0x3f, 0x25, 0x1b,
+	0x57, 0xdb, 0xbe, 0x77, 0x87, 0x9c, 0x14, 0xd6, 0x2e, 0x73, 0xc0, 0x6e, 0x43, 0x23, 0xe0, 0xe7,
+	0xa1, 0x1e, 0x67, 0x67, 0x7e, 0x0c, 0xf6, 0x08, 0x3d, 0x98, 0x8a, 0x84, 0xbb, 0xda, 0x84, 0x6d,
+	0x42, 0x23, 0xe5, 0xbe, 0x14, 0xf1, 0xe2, 0x88, 0xb5, 0x6b, 0x97, 0x94, 0xae, 0x36, 0x72, 0x7e,
+	0x34, 0x60, 0x55, 0x6b, 0x1e, 0xbc, 0xe2, 0x53, 0x1d, 0x71, 0x13, 0x5a, 0xaf, 0x77, 0x67, 0xc7,
+	0xde, 0x63, 0x31, 0xd1, 0x31, 0xd9, 0x82, 0x1b, 0x5c, 0xe7, 0x26, 0xda, 0xe0, 0x9c, 0xee, 0x42,
+	0x8b, 0xee, 0x0a, 0xee, 0x7e, 0x8d, 0x88, 0xfa, 0xff, 0x05, 0x73, 0x5c, 0x9b, 0xb9, 0x7f, 0x97,
+	0xce, 0x10, 0x7e, 0x59, 0xda, 0x7e, 0x35, 0xa3, 0x5c, 0x74, 0x7c, 0xb8, 0x7a, 0xe9, 0xb7, 0xec,
+	0x16, 0x98, 0x2f, 0xdf, 0x99, 0x16, 0xaa, 0x8b, 0xf3, 0x5b, 0x7b, 0xc7, 0xf9, 0x95, 0xd0, 0x29,
+	0x75, 0x90, 0x7d, 0x0c, 0x56, 0xec, 0x9f, 0xe5, 0x64, 0x63, 0xd5, 0x26, 0x3f, 0xf1, 0xcf, 0xb8,
+	0x4b, 0x7a, 0x64, 0x96, 0xea, 0xb5, 0x57, 0xfc, 0xf6, 0xb4, 0x14, 0xf0, 0xdf, 0x4b, 0x6a, 0x2e,
+	0x5e, 0x52, 0x47, 0xc0, 0xca, 0x51, 0xfc, 0x82, 0xfb, 0x51, 0xf6, 0xe2, 0x42, 0xb9, 0xfe, 0xb0,
+	0xf9, 0x6e, 0x2f, 0xcc, 0xb7, 0xb8, 0x83, 0x85, 0xd7, 0xea, 0x84, 0x47, 0x53, 0x68, 0x17, 0x7f,
+	0x60, 0xb0, 0x0e, 0x34, 0x51, 0xf0, 0x8e, 0x12, 0x7b, 0x89, 0x5d, 0x85, 0x55, 0x12, 0xf6, 0x42,
+	0x39, 0x15, 0x71, 0xcc, 0xa7, 0x19, 0x0f, 0x6c, 0x83, 0xd9, 0xb0, 0x4c, 0xb0, 0x6e, 0xa9, 0x5d,
+	0x63, 0x0c, 0x7a, 0x84, 0x1c, 0x8a, 0xb3, 0x89, 0xcc, 0x44, 0xcc, 0x6d, 0x93, 0x2d, 0x43, 0x8b,
+	0xb0, 0x7b, 0x51, 0x64, 0x5b, 0xa3, 0xaf, 0xa1, 0x95, 0x5f, 0x4a, 0xd6, 0x85, 0x36, 0xbe, 0xbd,
+	0x27, 0xcf, 0xbe, 0xe1, 0xf6, 0x12, 0x5b, 0x81, 0x0e, 0x89, 0xfb, 0x49, 0xe6, 0xc7, 0xdc, 0x36,
+	0x0a, 0xfd, 0xc1, 0xbd, 0xc3, 0x7b, 0x76, 0x0d, 0xc3, 0x91, 0x78, 0x14, 0x9f, 0xc6, 0xe2, 0xfb,
+	0xd8, 0x36, 0x47, 0x5c, 0x19, 0x1c, 0xe8, 0x5f, 0xb7, 0x1e, 0xa9, 0x5d, 0xee, 0x07, 0xdf, 0xa6,
+	0x61, 0x86, 0x2e, 0x73, 0x0f, 0x0f, 0x67, 0x51, 0x64, 0x1b, 0x45, 0x84, 0xdd, 0x54, 0x9c, 0xf2,
+	0xb8, 0xe4, 0x32, 0xaf, 0xc0, 0x2c, 0xbc, 0xcc, 0x2b, 0xb0, 0x46, 0x11, 0x74, 0x4a, 0xbf, 0xa6,
+	0x6c, 0x0d, 0x6c, 0x25, 0x56, 0x42, 0xad, 0xe4, 0x46, 0x79, 0xb0, 0x55, 0xe8, 0x6a, 0xa0, 0x08,
+	0x37, 0x87, 0x0e, 0xb8, 0x1f, 0xf1, 0xc0, 0x36, 0x31, 0x03, 0x0d, 0xd1, 0x65, 0xb5, 0xad, 0xd1,
+	0x21, 0xc0, 0xfc, 0xb7, 0x87, 0x5d, 0x81, 0x15, 0x92, 0x2a, 0xb1, 0x7a, 0xda, 0x84, 0x40, 0xdb,
+	0xc0, 0xa4, 0x95, 0x7c, 0x5f, 0x44, 0x91, 0x9f, 0x48, 0x1c, 0x45, 0x17, 0xda, 0x0a, 0xc3, 0xbe,
+	0x9b, 0xa3, 0x31, 0x74, 0x2b, 0xa7, 0x1b, 0x73, 0xc9, 0x01, 0x6f, 0x1c, 0x87, 0x99, 0xbd, 0x84,
+	0x6e, 0x0a, 0x68, 0x4f, 0x84, 0xf1, 0x89, 0xaa, 0xa2, 0x84, 0xe1, 0x90, 0x47, 0x77, 0xa0, 0x5b,
+	0x39, 0x11, 0xf8, 0x9d, 0x06, 0xf2, 0x52, 0x29, 0xc5, 0x1c, 0xdb, 0x7f, 0x6a, 0x1b, 0xa3, 0xef,
+	0x60, 0xb9, 0x7c, 0x8c, 0xb1, 0xee, 0x5c, 0xaf, 0xa3, 0x5f, 0x83, 0x2b, 0x65, 0xc4, 0x7b, 0xe8,
+	0x87, 0x11, 0xd1, 0x6c, 0xb5, 0x88, 0xa7, 0xb3, 0xaa, 0x95, 0xbf, 0xa6, 0xa4, 0xcc, 0xd1, 0x16,
+	0xc0, 0x7c, 0xff, 0x68, 0xd0, 0x6a, 0xf3, 0x70, 0x98, 0x9a, 0x5b, 0x0a, 0x40, 0x2e, 0xda, 0xc6,
+	0x68, 0xbb, 0xb4, 0x5d, 0xba, 0x0c, 0x45, 0x86, 0x39, 0xc1, 0x97, 0x18, 0x40, 0x43, 0x17, 0x64,
+	0xec, 0xda, 0xbf, 0xbf, 0xd9, 0x30, 0xfe, 0x78, 0xb3, 0x61, 0xfc, 0xf9, 0x66, 0xc3, 0xf8, 0xe9,
+	0xaf, 0x8d, 0xa5, 0x49, 0x83, 0xfe, 0x77, 0xb8, 0xf3, 0x6f, 0x00, 0x00, 0x00, 0xff, 0xff, 0xca,
+	0xb0, 0x44, 0xc4, 0x69, 0x0c, 0x00, 0x00,
+}
+
 func (m *InsZBuf) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1308,48 +1474,52 @@ func (m *InsZBuf) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *InsZBuf) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *InsZBuf) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
 	if len(m.Zbufs) > 0 {
-		for k, _ := range m.Zbufs {
-			dAtA[i] = 0xa
-			i++
+		for k := range m.Zbufs {
 			v := m.Zbufs[k]
-			msgSize := 0
+			baseI := i
 			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovMetapb(uint64(msgSize))
-			}
-			mapSize := 1 + len(k) + sovMetapb(uint64(len(k))) + msgSize
-			i = encodeVarintMetapb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(len(k)))
-			i += copy(dAtA[i:], k)
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintMetapb(dAtA, i, uint64(v.Size()))
-				n1, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintMetapb(dAtA, i, uint64(size))
 				}
-				i += n1
+				i--
+				dAtA[i] = 0x12
 			}
+			i -= len(k)
+			copy(dAtA[i:], k)
+			i = encodeVarintMetapb(dAtA, i, uint64(len(k)))
+			i--
+			dAtA[i] = 0xa
+			i = encodeVarintMetapb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0xa
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *ZBuf) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1357,96 +1527,96 @@ func (m *ZBuf) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *ZBuf) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *ZBuf) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.State != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if len(m.Id) > 0 {
-		dAtA[i] = 0x12
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.Id)))
-		i += copy(dAtA[i:], m.Id)
-	}
-	if len(m.Address) > 0 {
-		for _, s := range m.Address {
-			dAtA[i] = 0x1a
-			i++
-			l = len(s)
-			for l >= 1<<7 {
-				dAtA[i] = uint8(uint64(l)&0x7f | 0x80)
-				l >>= 7
-				i++
-			}
-			dAtA[i] = uint8(l)
-			i++
-			i += copy(dAtA[i:], s)
-		}
-	}
-	if len(m.Disks) > 0 {
-		for k, _ := range m.Disks {
-			dAtA[i] = 0x22
-			i++
-			v := m.Disks[k]
-			msgSize := 0
-			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovMetapb(uint64(msgSize))
-			}
-			mapSize := 1 + len(k) + sovMetapb(uint64(len(k))) + msgSize
-			i = encodeVarintMetapb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(len(k)))
-			i += copy(dAtA[i:], k)
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintMetapb(dAtA, i, uint64(v.Size()))
-				n2, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n2
-			}
-		}
-	}
-	if len(m.SupportedVersions) > 0 {
-		dAtA4 := make([]byte, len(m.SupportedVersions)*10)
-		var j3 int
-		for _, num := range m.SupportedVersions {
-			for num >= 1<<7 {
-				dAtA4[j3] = uint8(uint64(num)&0x7f | 0x80)
-				num >>= 7
-				j3++
-			}
-			dAtA4[j3] = uint8(num)
-			j3++
-		}
-		dAtA[i] = 0x2a
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(j3))
-		i += copy(dAtA[i:], dAtA4[:j3])
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.LastHeartbeat != 0 {
-		dAtA[i] = 0x30
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.LastHeartbeat))
+		i--
+		dAtA[i] = 0x30
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if len(m.SupportedVersions) > 0 {
+		dAtA3 := make([]byte, len(m.SupportedVersions)*10)
+		var j2 int
+		for _, num := range m.SupportedVersions {
+			for num >= 1<<7 {
+				dAtA3[j2] = uint8(uint64(num)&0x7f | 0x80)
+				num >>= 7
+				j2++
+			}
+			dAtA3[j2] = uint8(num)
+			j2++
+		}
+		i -= j2
+		copy(dAtA[i:], dAtA3[:j2])
+		i = encodeVarintMetapb(dAtA, i, uint64(j2))
+		i--
+		dAtA[i] = 0x2a
 	}
-	return i, nil
+	if len(m.Disks) > 0 {
+		for k := range m.Disks {
+			v := m.Disks[k]
+			baseI := i
+			if v != nil {
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintMetapb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
+			}
+			i -= len(k)
+			copy(dAtA[i:], k)
+			i = encodeVarintMetapb(dAtA, i, uint64(len(k)))
+			i--
+			dAtA[i] = 0xa
+			i = encodeVarintMetapb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x22
+		}
+	}
+	if len(m.Address) > 0 {
+		for iNdEx := len(m.Address) - 1; iNdEx >= 0; iNdEx-- {
+			i -= len(m.Address[iNdEx])
+			copy(dAtA[i:], m.Address[iNdEx])
+			i = encodeVarintMetapb(dAtA, i, uint64(len(m.Address[iNdEx])))
+			i--
+			dAtA[i] = 0x1a
+		}
+	}
+	if len(m.Id) > 0 {
+		i -= len(m.Id)
+		copy(dAtA[i:], m.Id)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.Id)))
+		i--
+		dAtA[i] = 0x12
+	}
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *Disk) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1454,58 +1624,67 @@ func (m *Disk) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Disk) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Disk) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.State != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if len(m.Id) > 0 {
-		dAtA[i] = 0x12
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.Id)))
-		i += copy(dAtA[i:], m.Id)
-	}
-	if m.Size_ != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Size_))
-	}
-	if m.Used != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Used))
-	}
-	if m.Type != 0 {
-		dAtA[i] = 0x28
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Type))
-	}
-	if len(m.InstanceId) > 0 {
-		dAtA[i] = 0x32
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.InstanceId)))
-		i += copy(dAtA[i:], m.InstanceId)
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if len(m.SN) > 0 {
-		dAtA[i] = 0x3a
-		i++
+		i -= len(m.SN)
+		copy(dAtA[i:], m.SN)
 		i = encodeVarintMetapb(dAtA, i, uint64(len(m.SN)))
-		i += copy(dAtA[i:], m.SN)
+		i--
+		dAtA[i] = 0x3a
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if len(m.InstanceId) > 0 {
+		i -= len(m.InstanceId)
+		copy(dAtA[i:], m.InstanceId)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.InstanceId)))
+		i--
+		dAtA[i] = 0x32
 	}
-	return i, nil
+	if m.Type != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Type))
+		i--
+		dAtA[i] = 0x28
+	}
+	if m.Used != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Used))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.Size_ != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Size_))
+		i--
+		dAtA[i] = 0x18
+	}
+	if len(m.Id) > 0 {
+		i -= len(m.Id)
+		copy(dAtA[i:], m.Id)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.Id)))
+		i--
+		dAtA[i] = 0x12
+	}
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *Extents) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1513,32 +1692,40 @@ func (m *Extents) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Extents) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Extents) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
 	if len(m.Exts) > 0 {
-		for _, msg := range m.Exts {
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(msg.Size()))
-			n, err := msg.MarshalTo(dAtA[i:])
-			if err != nil {
-				return 0, err
+		for iNdEx := len(m.Exts) - 1; iNdEx >= 0; iNdEx-- {
+			{
+				size, err := m.Exts[iNdEx].MarshalToSizedBuffer(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = encodeVarintMetapb(dAtA, i, uint64(size))
 			}
-			i += n
+			i--
+			dAtA[i] = 0xa
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *Extent) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1546,67 +1733,77 @@ func (m *Extent) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Extent) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Extent) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Id != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
-	}
-	if m.State != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if m.Size_ != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Size_))
-	}
-	if m.Avail != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Avail))
-	}
-	if len(m.DiskId) > 0 {
-		dAtA[i] = 0x2a
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.DiskId)))
-		i += copy(dAtA[i:], m.DiskId)
-	}
-	if len(m.InstanceId) > 0 {
-		dAtA[i] = 0x32
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.InstanceId)))
-		i += copy(dAtA[i:], m.InstanceId)
-	}
-	if m.LastUpdate != 0 {
-		dAtA[i] = 0x38
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.LastUpdate))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.CloneJob != nil {
-		dAtA[i] = 0x42
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.CloneJob.Size()))
-		n5, err := m.CloneJob.MarshalTo(dAtA[i:])
-		if err != nil {
-			return 0, err
+		{
+			size, err := m.CloneJob.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
 		}
-		i += n5
+		i--
+		dAtA[i] = 0x42
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.LastUpdate != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.LastUpdate))
+		i--
+		dAtA[i] = 0x38
 	}
-	return i, nil
+	if len(m.InstanceId) > 0 {
+		i -= len(m.InstanceId)
+		copy(dAtA[i:], m.InstanceId)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.InstanceId)))
+		i--
+		dAtA[i] = 0x32
+	}
+	if len(m.DiskId) > 0 {
+		i -= len(m.DiskId)
+		copy(dAtA[i:], m.DiskId)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.DiskId)))
+		i--
+		dAtA[i] = 0x2a
+	}
+	if m.Avail != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Avail))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.Size_ != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Size_))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.Id != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *Group) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1614,72 +1811,75 @@ func (m *Group) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Group) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Group) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Version != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Version))
-	}
-	if m.Id != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
-	}
-	if len(m.Exts) > 0 {
-		for k, _ := range m.Exts {
-			dAtA[i] = 0x1a
-			i++
-			v := m.Exts[k]
-			msgSize := 0
-			if v != nil {
-				msgSize = v.Size()
-				msgSize += 1 + sovMetapb(uint64(msgSize))
-			}
-			mapSize := 1 + sovMetapb(uint64(k)) + msgSize
-			i = encodeVarintMetapb(dAtA, i, uint64(mapSize))
-			dAtA[i] = 0x8
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(k))
-			if v != nil {
-				dAtA[i] = 0x12
-				i++
-				i = encodeVarintMetapb(dAtA, i, uint64(v.Size()))
-				n6, err := v.MarshalTo(dAtA[i:])
-				if err != nil {
-					return 0, err
-				}
-				i += n6
-			}
-		}
-	}
-	if m.State != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if m.PreferDisk != 0 {
-		dAtA[i] = 0x28
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.PreferDisk))
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.Avail != 0 {
-		dAtA[i] = 0x30
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.Avail))
+		i--
+		dAtA[i] = 0x30
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.PreferDisk != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.PreferDisk))
+		i--
+		dAtA[i] = 0x28
 	}
-	return i, nil
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x20
+	}
+	if len(m.Exts) > 0 {
+		for k := range m.Exts {
+			v := m.Exts[k]
+			baseI := i
+			if v != nil {
+				{
+					size, err := v.MarshalToSizedBuffer(dAtA[:i])
+					if err != nil {
+						return 0, err
+					}
+					i -= size
+					i = encodeVarintMetapb(dAtA, i, uint64(size))
+				}
+				i--
+				dAtA[i] = 0x12
+			}
+			i = encodeVarintMetapb(dAtA, i, uint64(k))
+			i--
+			dAtA[i] = 0x8
+			i = encodeVarintMetapb(dAtA, i, uint64(baseI-i))
+			i--
+			dAtA[i] = 0x1a
+		}
+	}
+	if m.Id != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.Version != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Version))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *Groups) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1687,32 +1887,40 @@ func (m *Groups) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *Groups) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *Groups) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
 	if len(m.Groups) > 0 {
-		for _, msg := range m.Groups {
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(msg.Size()))
-			n, err := msg.MarshalTo(dAtA[i:])
-			if err != nil {
-				return 0, err
+		for iNdEx := len(m.Groups) - 1; iNdEx >= 0; iNdEx-- {
+			{
+				size, err := m.Groups[iNdEx].MarshalToSizedBuffer(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = encodeVarintMetapb(dAtA, i, uint64(size))
 			}
-			i += n
+			i--
+			dAtA[i] = 0xa
 		}
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *CloneJob) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1720,60 +1928,66 @@ func (m *CloneJob) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *CloneJob) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *CloneJob) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
+	}
+	if m.OidsOid != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.OidsOid))
+		i--
+		dAtA[i] = 0x38
+	}
+	if m.Done != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Done))
+		i--
+		dAtA[i] = 0x30
+	}
+	if m.Total != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Total))
+		i--
+		dAtA[i] = 0x28
+	}
+	if m.ParentId != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.ParentId))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.Id != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x10
+	}
 	if m.IsSource {
-		dAtA[i] = 0x8
-		i++
+		i--
 		if m.IsSource {
 			dAtA[i] = 1
 		} else {
 			dAtA[i] = 0
 		}
-		i++
+		i--
+		dAtA[i] = 0x8
 	}
-	if m.State != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if m.Id != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
-	}
-	if m.ParentId != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.ParentId))
-	}
-	if m.Total != 0 {
-		dAtA[i] = 0x28
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Total))
-	}
-	if m.Done != 0 {
-		dAtA[i] = 0x30
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Done))
-	}
-	if m.OidsOid != 0 {
-		dAtA[i] = 0x38
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.OidsOid))
-	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *OfflineJob) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1781,60 +1995,68 @@ func (m *OfflineJob) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *OfflineJob) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *OfflineJob) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.State != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
-	}
-	if m.Id != 0 {
-		dAtA[i] = 0x10
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
-	}
-	if m.SonTotal != 0 {
-		dAtA[i] = 0x18
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.SonTotal))
-	}
-	if m.SonDone != 0 {
-		dAtA[i] = 0x20
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.SonDone))
-	}
-	if m.ParentJobId != 0 {
-		dAtA[i] = 0x28
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.ParentJobId))
-	}
-	if m.Params != nil {
-		dAtA[i] = 0x32
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Params.Size()))
-		n7, err := m.Params.MarshalTo(dAtA[i:])
-		if err != nil {
-			return 0, err
-		}
-		i += n7
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.LastUpdate != 0 {
-		dAtA[i] = 0x38
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.LastUpdate))
+		i--
+		dAtA[i] = 0x38
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.Params != nil {
+		{
+			size, err := m.Params.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
+		}
+		i--
+		dAtA[i] = 0x32
 	}
-	return i, nil
+	if m.ParentJobId != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.ParentJobId))
+		i--
+		dAtA[i] = 0x28
+	}
+	if m.SonDone != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.SonDone))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.SonTotal != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.SonTotal))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.Id != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Id))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.State != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.State))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *OfflinePrepareParams) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1842,35 +2064,43 @@ func (m *OfflinePrepareParams) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *OfflinePrepareParams) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *OfflinePrepareParams) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Device != nil {
-		dAtA[i] = 0xa
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Device.Size()))
-		n8, err := m.Device.MarshalTo(dAtA[i:])
-		if err != nil {
-			return 0, err
-		}
-		i += n8
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.Reason != 0 {
-		dAtA[i] = 0x10
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.Reason))
+		i--
+		dAtA[i] = 0x10
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.Device != nil {
+		{
+			size, err := m.Device.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
+		}
+		i--
+		dAtA[i] = 0xa
 	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func (m *OfflineExecParams) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1878,49 +2108,110 @@ func (m *OfflineExecParams) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *OfflineExecParams) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *OfflineExecParams) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if len(m.Jobs) > 0 {
-		for _, msg := range m.Jobs {
-			dAtA[i] = 0xa
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(msg.Size()))
-			n, err := msg.MarshalTo(dAtA[i:])
-			if err != nil {
-				return 0, err
-			}
-			i += n
-		}
-	}
-	if len(m.Exts) > 0 {
-		for _, msg := range m.Exts {
-			dAtA[i] = 0x12
-			i++
-			i = encodeVarintMetapb(dAtA, i, uint64(msg.Size()))
-			n, err := msg.MarshalTo(dAtA[i:])
-			if err != nil {
-				return 0, err
-			}
-			i += n
-		}
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.Version != 0 {
-		dAtA[i] = 0x18
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.Version))
+		i--
+		dAtA[i] = 0x18
 	}
+	if len(m.DiskJob) > 0 {
+		for iNdEx := len(m.DiskJob) - 1; iNdEx >= 0; iNdEx-- {
+			{
+				size, err := m.DiskJob[iNdEx].MarshalToSizedBuffer(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = encodeVarintMetapb(dAtA, i, uint64(size))
+			}
+			i--
+			dAtA[i] = 0x12
+		}
+	}
+	if m.ZBuf_Job != nil {
+		{
+			size, err := m.ZBuf_Job.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
+		}
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *OfflineDiskExecParams) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *OfflineDiskExecParams) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *OfflineDiskExecParams) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
 	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
-	return i, nil
+	if len(m.Exts) > 0 {
+		for iNdEx := len(m.Exts) - 1; iNdEx >= 0; iNdEx-- {
+			{
+				size, err := m.Exts[iNdEx].MarshalToSizedBuffer(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = encodeVarintMetapb(dAtA, i, uint64(size))
+			}
+			i--
+			dAtA[i] = 0x12
+		}
+	}
+	if m.Job != nil {
+		{
+			size, err := m.Job.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
+		}
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *DeviceScope) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1928,37 +2219,45 @@ func (m *DeviceScope) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *DeviceScope) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *DeviceScope) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Name != 0 {
-		dAtA[i] = 0x8
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Name))
-	}
-	if len(m.DeviceId) > 0 {
-		dAtA[i] = 0x12
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(len(m.DeviceId)))
-		i += copy(dAtA[i:], m.DeviceId)
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if len(m.InstanceId) > 0 {
-		dAtA[i] = 0x1a
-		i++
+		i -= len(m.InstanceId)
+		copy(dAtA[i:], m.InstanceId)
 		i = encodeVarintMetapb(dAtA, i, uint64(len(m.InstanceId)))
-		i += copy(dAtA[i:], m.InstanceId)
+		i--
+		dAtA[i] = 0x1a
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if len(m.DeviceId) > 0 {
+		i -= len(m.DeviceId)
+		copy(dAtA[i:], m.DeviceId)
+		i = encodeVarintMetapb(dAtA, i, uint64(len(m.DeviceId)))
+		i--
+		dAtA[i] = 0x12
 	}
-	return i, nil
+	if m.Name != 0 {
+		i = encodeVarintMetapb(dAtA, i, uint64(m.Name))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
 }
 
 func (m *UnhealthyDevice) Marshal() (dAtA []byte, err error) {
 	size := m.Size()
 	dAtA = make([]byte, size)
-	n, err := m.MarshalTo(dAtA)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
 	if err != nil {
 		return nil, err
 	}
@@ -1966,41 +2265,54 @@ func (m *UnhealthyDevice) Marshal() (dAtA []byte, err error) {
 }
 
 func (m *UnhealthyDevice) MarshalTo(dAtA []byte) (int, error) {
-	var i int
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *UnhealthyDevice) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
 	_ = i
 	var l int
 	_ = l
-	if m.Device != nil {
-		dAtA[i] = 0xa
-		i++
-		i = encodeVarintMetapb(dAtA, i, uint64(m.Device.Size()))
-		n9, err := m.Device.MarshalTo(dAtA[i:])
-		if err != nil {
-			return 0, err
-		}
-		i += n9
+	if m.XXX_unrecognized != nil {
+		i -= len(m.XXX_unrecognized)
+		copy(dAtA[i:], m.XXX_unrecognized)
 	}
 	if m.Reason != 0 {
-		dAtA[i] = 0x10
-		i++
 		i = encodeVarintMetapb(dAtA, i, uint64(m.Reason))
+		i--
+		dAtA[i] = 0x10
 	}
-	if m.XXX_unrecognized != nil {
-		i += copy(dAtA[i:], m.XXX_unrecognized)
+	if m.Device != nil {
+		{
+			size, err := m.Device.MarshalToSizedBuffer(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = encodeVarintMetapb(dAtA, i, uint64(size))
+		}
+		i--
+		dAtA[i] = 0xa
 	}
-	return i, nil
+	return len(dAtA) - i, nil
 }
 
 func encodeVarintMetapb(dAtA []byte, offset int, v uint64) int {
+	offset -= sovMetapb(v)
+	base := offset
 	for v >= 1<<7 {
 		dAtA[offset] = uint8(v&0x7f | 0x80)
 		v >>= 7
 		offset++
 	}
 	dAtA[offset] = uint8(v)
-	return offset + 1
+	return base
 }
 func (m *InsZBuf) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if len(m.Zbufs) > 0 {
@@ -2023,6 +2335,9 @@ func (m *InsZBuf) Size() (n int) {
 }
 
 func (m *ZBuf) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.State != 0 {
@@ -2068,6 +2383,9 @@ func (m *ZBuf) Size() (n int) {
 }
 
 func (m *Disk) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.State != 0 {
@@ -2101,6 +2419,9 @@ func (m *Disk) Size() (n int) {
 }
 
 func (m *Extents) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if len(m.Exts) > 0 {
@@ -2116,6 +2437,9 @@ func (m *Extents) Size() (n int) {
 }
 
 func (m *Extent) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Id != 0 {
@@ -2152,6 +2476,9 @@ func (m *Extent) Size() (n int) {
 }
 
 func (m *Group) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Version != 0 {
@@ -2189,6 +2516,9 @@ func (m *Group) Size() (n int) {
 }
 
 func (m *Groups) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if len(m.Groups) > 0 {
@@ -2204,6 +2534,9 @@ func (m *Groups) Size() (n int) {
 }
 
 func (m *CloneJob) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.IsSource {
@@ -2234,6 +2567,9 @@ func (m *CloneJob) Size() (n int) {
 }
 
 func (m *OfflineJob) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.State != 0 {
@@ -2265,6 +2601,9 @@ func (m *OfflineJob) Size() (n int) {
 }
 
 func (m *OfflinePrepareParams) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Device != nil {
@@ -2281,16 +2620,17 @@ func (m *OfflinePrepareParams) Size() (n int) {
 }
 
 func (m *OfflineExecParams) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
-	if len(m.Jobs) > 0 {
-		for _, e := range m.Jobs {
-			l = e.Size()
-			n += 1 + l + sovMetapb(uint64(l))
-		}
+	if m.ZBuf_Job != nil {
+		l = m.ZBuf_Job.Size()
+		n += 1 + l + sovMetapb(uint64(l))
 	}
-	if len(m.Exts) > 0 {
-		for _, e := range m.Exts {
+	if len(m.DiskJob) > 0 {
+		for _, e := range m.DiskJob {
 			l = e.Size()
 			n += 1 + l + sovMetapb(uint64(l))
 		}
@@ -2304,7 +2644,32 @@ func (m *OfflineExecParams) Size() (n int) {
 	return n
 }
 
+func (m *OfflineDiskExecParams) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.Job != nil {
+		l = m.Job.Size()
+		n += 1 + l + sovMetapb(uint64(l))
+	}
+	if len(m.Exts) > 0 {
+		for _, e := range m.Exts {
+			l = e.Size()
+			n += 1 + l + sovMetapb(uint64(l))
+		}
+	}
+	if m.XXX_unrecognized != nil {
+		n += len(m.XXX_unrecognized)
+	}
+	return n
+}
+
 func (m *DeviceScope) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Name != 0 {
@@ -2325,6 +2690,9 @@ func (m *DeviceScope) Size() (n int) {
 }
 
 func (m *UnhealthyDevice) Size() (n int) {
+	if m == nil {
+		return 0
+	}
 	var l int
 	_ = l
 	if m.Device != nil {
@@ -2341,14 +2709,7 @@ func (m *UnhealthyDevice) Size() (n int) {
 }
 
 func sovMetapb(x uint64) (n int) {
-	for {
-		n++
-		x >>= 7
-		if x == 0 {
-			break
-		}
-	}
-	return n
+	return (math_bits.Len64(x|1) + 6) / 7
 }
 func sozMetapb(x uint64) (n int) {
 	return sovMetapb(uint64((x << 1) ^ uint64((int64(x) >> 63))))
@@ -2368,7 +2729,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2396,7 +2757,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2405,6 +2766,9 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2425,7 +2789,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2442,7 +2806,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapkey |= (uint64(b) & 0x7F) << shift
+						stringLenmapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2452,6 +2816,9 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthMetapb
 					}
 					postStringIndexmapkey := iNdEx + intStringLenmapkey
+					if postStringIndexmapkey < 0 {
+						return ErrInvalidLengthMetapb
+					}
 					if postStringIndexmapkey > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -2468,7 +2835,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2477,7 +2844,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthMetapb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if postmsgIndex > l {
@@ -2494,7 +2861,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2511,7 +2878,7 @@ func (m *InsZBuf) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -2542,7 +2909,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2570,7 +2937,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (ZBufState(b) & 0x7F) << shift
+				m.State |= ZBufState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2589,7 +2956,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2599,6 +2966,9 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2618,7 +2988,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2628,6 +2998,9 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2647,7 +3020,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2656,6 +3029,9 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2676,7 +3052,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2693,7 +3069,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						stringLenmapkey |= (uint64(b) & 0x7F) << shift
+						stringLenmapkey |= uint64(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2703,6 +3079,9 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthMetapb
 					}
 					postStringIndexmapkey := iNdEx + intStringLenmapkey
+					if postStringIndexmapkey < 0 {
+						return ErrInvalidLengthMetapb
+					}
 					if postStringIndexmapkey > l {
 						return io.ErrUnexpectedEOF
 					}
@@ -2719,7 +3098,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2728,7 +3107,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthMetapb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if postmsgIndex > l {
@@ -2745,7 +3124,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -2768,7 +3147,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					v |= (uint32(b) & 0x7F) << shift
+					v |= uint32(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2785,7 +3164,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					packedLen |= (int(b) & 0x7F) << shift
+					packedLen |= int(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -2794,8 +3173,22 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 					return ErrInvalidLengthMetapb
 				}
 				postIndex := iNdEx + packedLen
+				if postIndex < 0 {
+					return ErrInvalidLengthMetapb
+				}
 				if postIndex > l {
 					return io.ErrUnexpectedEOF
+				}
+				var elementCount int
+				var count int
+				for _, integer := range dAtA[iNdEx:postIndex] {
+					if integer < 128 {
+						count++
+					}
+				}
+				elementCount = count
+				if elementCount != 0 && len(m.SupportedVersions) == 0 {
+					m.SupportedVersions = make([]uint32, 0, elementCount)
 				}
 				for iNdEx < postIndex {
 					var v uint32
@@ -2808,7 +3201,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						v |= (uint32(b) & 0x7F) << shift
+						v |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -2832,7 +3225,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.LastHeartbeat |= (int64(b) & 0x7F) << shift
+				m.LastHeartbeat |= int64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2843,7 +3236,7 @@ func (m *ZBuf) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -2874,7 +3267,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -2902,7 +3295,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (DiskState(b) & 0x7F) << shift
+				m.State |= DiskState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2921,7 +3314,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2931,6 +3324,9 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -2950,7 +3346,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Size_ |= (uint64(b) & 0x7F) << shift
+				m.Size_ |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2969,7 +3365,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Used |= (uint64(b) & 0x7F) << shift
+				m.Used |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -2988,7 +3384,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Type |= (DiskType(b) & 0x7F) << shift
+				m.Type |= DiskType(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3007,7 +3403,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3017,6 +3413,9 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3036,7 +3435,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3046,6 +3445,9 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3057,7 +3459,7 @@ func (m *Disk) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3088,7 +3490,7 @@ func (m *Extents) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3116,7 +3518,7 @@ func (m *Extents) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3125,6 +3527,9 @@ func (m *Extents) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3139,7 +3544,7 @@ func (m *Extents) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3170,7 +3575,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3198,7 +3603,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Id |= (uint32(b) & 0x7F) << shift
+				m.Id |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3217,7 +3622,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (ExtentState(b) & 0x7F) << shift
+				m.State |= ExtentState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3236,7 +3641,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Size_ |= (uint64(b) & 0x7F) << shift
+				m.Size_ |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3255,7 +3660,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Avail |= (uint64(b) & 0x7F) << shift
+				m.Avail |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3274,7 +3679,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3284,6 +3689,9 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3303,7 +3711,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3313,6 +3721,9 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3332,7 +3743,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.LastUpdate |= (int64(b) & 0x7F) << shift
+				m.LastUpdate |= int64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3351,7 +3762,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3360,6 +3771,9 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3376,7 +3790,7 @@ func (m *Extent) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3407,7 +3821,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3435,7 +3849,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Version |= (uint32(b) & 0x7F) << shift
+				m.Version |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3454,7 +3868,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Id |= (uint32(b) & 0x7F) << shift
+				m.Id |= uint32(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3473,7 +3887,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3482,6 +3896,9 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3502,7 +3919,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 					}
 					b := dAtA[iNdEx]
 					iNdEx++
-					wire |= (uint64(b) & 0x7F) << shift
+					wire |= uint64(b&0x7F) << shift
 					if b < 0x80 {
 						break
 					}
@@ -3518,7 +3935,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapkey |= (uint32(b) & 0x7F) << shift
+						mapkey |= uint32(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -3534,7 +3951,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 						}
 						b := dAtA[iNdEx]
 						iNdEx++
-						mapmsglen |= (int(b) & 0x7F) << shift
+						mapmsglen |= int(b&0x7F) << shift
 						if b < 0x80 {
 							break
 						}
@@ -3543,7 +3960,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 						return ErrInvalidLengthMetapb
 					}
 					postmsgIndex := iNdEx + mapmsglen
-					if mapmsglen < 0 {
+					if postmsgIndex < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if postmsgIndex > l {
@@ -3560,7 +3977,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 					if err != nil {
 						return err
 					}
-					if skippy < 0 {
+					if (skippy < 0) || (iNdEx+skippy) < 0 {
 						return ErrInvalidLengthMetapb
 					}
 					if (iNdEx + skippy) > postIndex {
@@ -3585,7 +4002,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (GroupState(b) & 0x7F) << shift
+				m.State |= GroupState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3604,7 +4021,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.PreferDisk |= (DiskType(b) & 0x7F) << shift
+				m.PreferDisk |= DiskType(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3623,7 +4040,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Avail |= (uint64(b) & 0x7F) << shift
+				m.Avail |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3634,7 +4051,7 @@ func (m *Group) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3665,7 +4082,7 @@ func (m *Groups) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3693,7 +4110,7 @@ func (m *Groups) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3702,6 +4119,9 @@ func (m *Groups) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -3716,7 +4136,7 @@ func (m *Groups) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3747,7 +4167,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3775,7 +4195,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				v |= (int(b) & 0x7F) << shift
+				v |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3795,7 +4215,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (CloneJobState(b) & 0x7F) << shift
+				m.State |= CloneJobState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3814,7 +4234,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Id |= (uint64(b) & 0x7F) << shift
+				m.Id |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3833,7 +4253,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.ParentId |= (uint64(b) & 0x7F) << shift
+				m.ParentId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3852,7 +4272,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Total |= (uint64(b) & 0x7F) << shift
+				m.Total |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3871,7 +4291,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Done |= (uint64(b) & 0x7F) << shift
+				m.Done |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3890,7 +4310,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.OidsOid |= (uint64(b) & 0x7F) << shift
+				m.OidsOid |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3901,7 +4321,7 @@ func (m *CloneJob) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -3932,7 +4352,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -3960,7 +4380,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.State |= (OfflineState(b) & 0x7F) << shift
+				m.State |= OfflineState(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3979,7 +4399,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Id |= (uint64(b) & 0x7F) << shift
+				m.Id |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -3998,7 +4418,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.SonTotal |= (uint64(b) & 0x7F) << shift
+				m.SonTotal |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4017,7 +4437,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.SonDone |= (uint64(b) & 0x7F) << shift
+				m.SonDone |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4036,7 +4456,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.ParentJobId |= (uint64(b) & 0x7F) << shift
+				m.ParentJobId |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4055,7 +4475,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4064,6 +4484,9 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -4088,7 +4511,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.LastUpdate |= (int64(b) & 0x7F) << shift
+				m.LastUpdate |= int64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4099,7 +4522,7 @@ func (m *OfflineJob) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -4130,7 +4553,7 @@ func (m *OfflinePrepareParams) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -4158,7 +4581,7 @@ func (m *OfflinePrepareParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4167,6 +4590,9 @@ func (m *OfflinePrepareParams) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -4191,7 +4617,7 @@ func (m *OfflinePrepareParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Reason |= (OfflineReason(b) & 0x7F) << shift
+				m.Reason |= OfflineReason(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4202,7 +4628,7 @@ func (m *OfflinePrepareParams) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -4233,7 +4659,7 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -4249,7 +4675,7 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 		switch fieldNum {
 		case 1:
 			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Jobs", wireType)
+				return fmt.Errorf("proto: wrong wireType = %d for field ZBuf_Job", wireType)
 			}
 			var msglen int
 			for shift := uint(0); ; shift += 7 {
@@ -4261,7 +4687,7 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4270,17 +4696,22 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			m.Jobs = append(m.Jobs, &OfflineJob{})
-			if err := m.Jobs[len(m.Jobs)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+			if m.ZBuf_Job == nil {
+				m.ZBuf_Job = &OfflineJob{}
+			}
+			if err := m.ZBuf_Job.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
 		case 2:
 			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field Exts", wireType)
+				return fmt.Errorf("proto: wrong wireType = %d for field DiskJob", wireType)
 			}
 			var msglen int
 			for shift := uint(0); ; shift += 7 {
@@ -4292,7 +4723,7 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4301,11 +4732,14 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			m.Exts = append(m.Exts, &Extent{})
-			if err := m.Exts[len(m.Exts)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+			m.DiskJob = append(m.DiskJob, &OfflineDiskExecParams{})
+			if err := m.DiskJob[len(m.DiskJob)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex
@@ -4323,7 +4757,7 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Version |= (uint64(b) & 0x7F) << shift
+				m.Version |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4334,7 +4768,128 @@ func (m *OfflineExecParams) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthMetapb
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.XXX_unrecognized = append(m.XXX_unrecognized, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *OfflineDiskExecParams) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowMetapb
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: OfflineDiskExecParams: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: OfflineDiskExecParams: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Job", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowMetapb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthMetapb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Job == nil {
+				m.Job = &OfflineJob{}
+			}
+			if err := m.Job.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Exts", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowMetapb
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthMetapb
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Exts = append(m.Exts, &Extent{})
+			if err := m.Exts[len(m.Exts)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipMetapb(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -4365,7 +4920,7 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -4393,7 +4948,7 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Name |= (DeviceName(b) & 0x7F) << shift
+				m.Name |= DeviceName(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4412,7 +4967,7 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4422,6 +4977,9 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -4441,7 +4999,7 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				stringLen |= (uint64(b) & 0x7F) << shift
+				stringLen |= uint64(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4451,6 +5009,9 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -4462,7 +5023,7 @@ func (m *DeviceScope) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -4493,7 +5054,7 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 			}
 			b := dAtA[iNdEx]
 			iNdEx++
-			wire |= (uint64(b) & 0x7F) << shift
+			wire |= uint64(b&0x7F) << shift
 			if b < 0x80 {
 				break
 			}
@@ -4521,7 +5082,7 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				msglen |= (int(b) & 0x7F) << shift
+				msglen |= int(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4530,6 +5091,9 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 				return ErrInvalidLengthMetapb
 			}
 			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthMetapb
+			}
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
@@ -4554,7 +5118,7 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Reason |= (UnhealthyReason(b) & 0x7F) << shift
+				m.Reason |= UnhealthyReason(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -4565,7 +5129,7 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if skippy < 0 {
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
 				return ErrInvalidLengthMetapb
 			}
 			if (iNdEx + skippy) > l {
@@ -4584,6 +5148,7 @@ func (m *UnhealthyDevice) Unmarshal(dAtA []byte) error {
 func skipMetapb(dAtA []byte) (n int, err error) {
 	l := len(dAtA)
 	iNdEx := 0
+	depth := 0
 	for iNdEx < l {
 		var wire uint64
 		for shift := uint(0); ; shift += 7 {
@@ -4615,10 +5180,8 @@ func skipMetapb(dAtA []byte) (n int, err error) {
 					break
 				}
 			}
-			return iNdEx, nil
 		case 1:
 			iNdEx += 8
-			return iNdEx, nil
 		case 2:
 			var length int
 			for shift := uint(0); ; shift += 7 {
@@ -4635,141 +5198,34 @@ func skipMetapb(dAtA []byte) (n int, err error) {
 					break
 				}
 			}
-			iNdEx += length
 			if length < 0 {
 				return 0, ErrInvalidLengthMetapb
 			}
-			return iNdEx, nil
+			iNdEx += length
 		case 3:
-			for {
-				var innerWire uint64
-				var start int = iNdEx
-				for shift := uint(0); ; shift += 7 {
-					if shift >= 64 {
-						return 0, ErrIntOverflowMetapb
-					}
-					if iNdEx >= l {
-						return 0, io.ErrUnexpectedEOF
-					}
-					b := dAtA[iNdEx]
-					iNdEx++
-					innerWire |= (uint64(b) & 0x7F) << shift
-					if b < 0x80 {
-						break
-					}
-				}
-				innerWireType := int(innerWire & 0x7)
-				if innerWireType == 4 {
-					break
-				}
-				next, err := skipMetapb(dAtA[start:])
-				if err != nil {
-					return 0, err
-				}
-				iNdEx = start + next
-			}
-			return iNdEx, nil
+			depth++
 		case 4:
-			return iNdEx, nil
+			if depth == 0 {
+				return 0, ErrUnexpectedEndOfGroupMetapb
+			}
+			depth--
 		case 5:
 			iNdEx += 4
-			return iNdEx, nil
 		default:
 			return 0, fmt.Errorf("proto: illegal wireType %d", wireType)
 		}
+		if iNdEx < 0 {
+			return 0, ErrInvalidLengthMetapb
+		}
+		if depth == 0 {
+			return iNdEx, nil
+		}
 	}
-	panic("unreachable")
+	return 0, io.ErrUnexpectedEOF
 }
 
 var (
-	ErrInvalidLengthMetapb = fmt.Errorf("proto: negative length found during unmarshaling")
-	ErrIntOverflowMetapb   = fmt.Errorf("proto: integer overflow")
+	ErrInvalidLengthMetapb        = fmt.Errorf("proto: negative length found during unmarshaling")
+	ErrIntOverflowMetapb          = fmt.Errorf("proto: integer overflow")
+	ErrUnexpectedEndOfGroupMetapb = fmt.Errorf("proto: unexpected end of group")
 )
-
-func init() { proto.RegisterFile("metapb.proto", fileDescriptor_metapb_65da7d1582c7a2db) }
-
-var fileDescriptor_metapb_65da7d1582c7a2db = []byte{
-	// 1305 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x94, 0x56, 0xcf, 0x6e, 0xdb, 0xc6,
-	0x13, 0x36, 0x45, 0xea, 0xdf, 0xd0, 0x92, 0xe9, 0x8d, 0x83, 0x30, 0xce, 0x0f, 0x8e, 0x40, 0xe4,
-	0xd7, 0xaa, 0x0a, 0x6c, 0xb7, 0x4e, 0x0f, 0x45, 0x6f, 0x49, 0x9c, 0xa4, 0x4a, 0xd1, 0x38, 0xa0,
-	0xed, 0x14, 0xc8, 0xa1, 0x04, 0x25, 0xae, 0x1d, 0xc6, 0xf4, 0x2e, 0xc1, 0xa5, 0xdc, 0x28, 0xd7,
-	0xbe, 0x44, 0xd1, 0x07, 0xe8, 0x6b, 0xf4, 0x56, 0xf4, 0xd8, 0x47, 0x28, 0xd2, 0x87, 0xe8, 0xa1,
-	0x97, 0x62, 0x67, 0x97, 0x14, 0xa9, 0xda, 0x0d, 0x72, 0xdb, 0xf9, 0x66, 0x38, 0x3b, 0xdf, 0xb7,
-	0x33, 0x23, 0xc1, 0xea, 0x39, 0xcd, 0xc3, 0x74, 0xb2, 0x93, 0x66, 0x3c, 0xe7, 0xa4, 0xa5, 0xac,
-	0xcd, 0x8d, 0x53, 0x7e, 0xca, 0x11, 0xda, 0x95, 0x27, 0xe5, 0xf5, 0x7e, 0x30, 0xa0, 0x3d, 0x66,
-	0xe2, 0xe5, 0x83, 0xd9, 0x09, 0xf9, 0x14, 0x9a, 0x6f, 0x27, 0xb3, 0x13, 0xe1, 0x1a, 0x03, 0x73,
-	0x68, 0xef, 0x6d, 0xee, 0xe8, 0x3c, 0xda, 0xbf, 0xf3, 0x52, 0x3a, 0x1f, 0xb1, 0x3c, 0x9b, 0xfb,
-	0x2a, 0x70, 0xf3, 0x31, 0xc0, 0x02, 0x24, 0x0e, 0x98, 0x67, 0x74, 0xee, 0x1a, 0x03, 0x63, 0xd8,
-	0xf5, 0xe5, 0x91, 0x78, 0xd0, 0xbc, 0x08, 0x93, 0x19, 0x75, 0x1b, 0x03, 0x63, 0x68, 0xef, 0xad,
-	0x16, 0x19, 0x65, 0x3a, 0x5f, 0xb9, 0xbe, 0x6c, 0x7c, 0x61, 0x78, 0x3f, 0x37, 0xc0, 0xc2, 0x12,
-	0x3e, 0x86, 0xa6, 0xc8, 0xc3, 0x9c, 0x62, 0x92, 0xfe, 0xde, 0x7a, 0xf5, 0x83, 0x43, 0xe9, 0xf0,
-	0x95, 0x9f, 0xf4, 0xa1, 0x11, 0x47, 0x98, 0xb6, 0xeb, 0x37, 0xe2, 0x88, 0xb8, 0xd0, 0x0e, 0xa3,
-	0x28, 0xa3, 0x42, 0xb8, 0xe6, 0xc0, 0x1c, 0x76, 0xfd, 0xc2, 0x24, 0xdb, 0xd0, 0x8c, 0x62, 0x71,
-	0x26, 0x5c, 0x0b, 0x59, 0xdd, 0xa8, 0xa6, 0xdc, 0xd9, 0x97, 0x1e, 0x4d, 0x09, 0xa3, 0xc8, 0x36,
-	0x10, 0x31, 0x4b, 0x53, 0x9e, 0xe5, 0x34, 0x0a, 0x2e, 0x68, 0x26, 0x62, 0xce, 0x84, 0xdb, 0x1c,
-	0x98, 0xc3, 0x9e, 0xbf, 0x5e, 0x7a, 0x5e, 0x68, 0x07, 0xf9, 0x3f, 0xf4, 0x93, 0x50, 0xe4, 0xc1,
-	0x2b, 0x1a, 0x66, 0xf9, 0x84, 0x86, 0xb9, 0xdb, 0x1a, 0x18, 0x43, 0xd3, 0xef, 0x49, 0xf4, 0xab,
-	0x02, 0x94, 0x42, 0x2d, 0xae, 0xfa, 0x00, 0xa1, 0xe4, 0x47, 0x55, 0xa1, 0x7e, 0x31, 0xc0, 0x92,
-	0xd8, 0x95, 0x42, 0x49, 0xe7, 0x7f, 0x0a, 0x45, 0xc0, 0x12, 0xf1, 0x5b, 0xea, 0x9a, 0x03, 0x63,
-	0x68, 0xf9, 0x78, 0x96, 0xd8, 0x4c, 0xd0, 0xc8, 0xb5, 0x14, 0x26, 0xcf, 0xe4, 0x0e, 0x58, 0xf9,
-	0x3c, 0xa5, 0x6e, 0x13, 0xf3, 0x3b, 0xd5, 0xfc, 0x47, 0xf3, 0x94, 0xfa, 0xe8, 0x25, 0xb7, 0xc1,
-	0x8e, 0x99, 0xc8, 0x43, 0x36, 0xa5, 0x41, 0x1c, 0x21, 0xf7, 0xae, 0x0f, 0x05, 0x34, 0x8e, 0xc8,
-	0x1a, 0x98, 0x22, 0x60, 0x6e, 0x5b, 0xdd, 0x2f, 0x9e, 0x79, 0xdb, 0xd0, 0x7e, 0xf4, 0x26, 0xa7,
-	0x2c, 0x17, 0xc4, 0x03, 0x8b, 0xbe, 0xc9, 0x8b, 0x76, 0xeb, 0x17, 0x57, 0x28, 0xb7, 0x8f, 0x3e,
-	0xef, 0x2f, 0x03, 0x5a, 0x0a, 0xd0, 0x4c, 0x24, 0xdf, 0x1e, 0x32, 0xf9, 0xa4, 0x90, 0xa0, 0x81,
-	0x25, 0x5e, 0xab, 0x7f, 0x5f, 0x13, 0xe1, 0x32, 0xd2, 0x1b, 0xd0, 0x0c, 0x2f, 0xc2, 0x38, 0xd1,
-	0xac, 0x95, 0x41, 0x6e, 0x40, 0x5b, 0xf6, 0x81, 0x24, 0xd3, 0xc4, 0x9a, 0x5b, 0xd2, 0x1c, 0x47,
-	0xef, 0x67, 0x7a, 0x1b, 0x6c, 0xec, 0x84, 0x59, 0x1a, 0xc9, 0xa2, 0xda, 0xd8, 0x06, 0x20, 0xa1,
-	0x63, 0x44, 0xc8, 0x36, 0x74, 0xa7, 0x09, 0x67, 0x34, 0x78, 0xcd, 0x27, 0x6e, 0x07, 0xdf, 0xb9,
-	0x94, 0xf5, 0xa1, 0x74, 0x3c, 0xe5, 0x13, 0xbf, 0x33, 0xd5, 0x27, 0xef, 0xa7, 0x06, 0x34, 0x9f,
-	0x64, 0x7c, 0x96, 0xca, 0xde, 0xd6, 0x8d, 0xa8, 0xd9, 0x17, 0x66, 0xe5, 0x71, 0x95, 0x24, 0x77,
-	0xb5, 0xa2, 0x66, 0xbd, 0xd5, 0x31, 0x8d, 0xd4, 0x45, 0xb7, 0x3a, 0x06, 0x91, 0x61, 0xa1, 0x9f,
-	0x85, 0xfa, 0x91, 0x5a, 0x74, 0x4d, 0xbe, 0xcf, 0xc0, 0x4e, 0x33, 0x7a, 0x42, 0xb3, 0x40, 0x8a,
-	0x71, 0x65, 0x4b, 0x80, 0x0a, 0xc2, 0xfe, 0x2c, 0xd5, 0x6d, 0x55, 0xd4, 0xdd, 0x7c, 0x02, 0xdd,
-	0xb2, 0x8a, 0xea, 0x14, 0xf4, 0xd4, 0x14, 0xdc, 0xa9, 0x4f, 0xc1, 0x72, 0x47, 0x54, 0xe6, 0x60,
-	0x17, 0x5a, 0x58, 0xa6, 0x1c, 0xc0, 0xd6, 0x29, 0x9e, 0x74, 0x1b, 0xf5, 0x6a, 0x34, 0x7c, 0xed,
-	0xf4, 0x7e, 0x35, 0xa0, 0x53, 0x88, 0x4c, 0x6e, 0x41, 0x37, 0x16, 0x81, 0xe0, 0xb3, 0x6c, 0xaa,
-	0x06, 0xa8, 0xe3, 0x77, 0x62, 0x71, 0x88, 0x36, 0xb9, 0x5b, 0x6f, 0xab, 0xeb, 0xcb, 0x4f, 0x74,
-	0xc9, 0x74, 0xa9, 0xb6, 0x92, 0x0f, 0x70, 0x0b, 0xba, 0x69, 0x98, 0x51, 0x96, 0xcb, 0x1e, 0x51,
-	0x8d, 0xd5, 0x51, 0xc0, 0x38, 0x92, 0x9a, 0xe4, 0x3c, 0x0f, 0x13, 0x14, 0xd0, 0xf2, 0x95, 0x21,
-	0x7b, 0x33, 0xe2, 0x8c, 0x6a, 0xa1, 0xf0, 0x4c, 0x6e, 0x42, 0x87, 0xc7, 0x91, 0x08, 0x78, 0x1c,
-	0x61, 0x23, 0x59, 0x7e, 0x5b, 0xda, 0x07, 0x71, 0xe4, 0xfd, 0x6d, 0x00, 0x1c, 0x9c, 0x9c, 0x24,
-	0xb1, 0xa2, 0x32, 0xaa, 0xef, 0x81, 0x8d, 0xa2, 0x5a, 0x1d, 0x72, 0xc5, 0x2a, 0x28, 0x8b, 0x15,
-	0x9c, 0x05, 0xaa, 0x26, 0xc5, 0xa1, 0x23, 0x38, 0x3b, 0xc2, 0xb2, 0x6e, 0x82, 0x3c, 0x07, 0x58,
-	0x9a, 0x22, 0xd2, 0x16, 0x9c, 0xed, 0xcb, 0xea, 0x3c, 0xe8, 0x69, 0x92, 0xaf, 0xf9, 0xa4, 0x98,
-	0x14, 0xcb, 0xb7, 0x15, 0xf8, 0x94, 0x4f, 0xc6, 0x11, 0xf9, 0x1c, 0x5a, 0x69, 0x98, 0x85, 0xe7,
-	0x02, 0x79, 0xd9, 0x7b, 0xff, 0x5b, 0x2a, 0xec, 0x79, 0x46, 0x65, 0xf8, 0x73, 0x8c, 0xf1, 0x75,
-	0xec, 0x7b, 0x67, 0xc8, 0xcb, 0x60, 0xe3, 0xb2, 0x04, 0xe4, 0x2e, 0xb4, 0x22, 0x7a, 0x11, 0xeb,
-	0xe7, 0xb4, 0x17, 0xcb, 0x60, 0x1f, 0xd1, 0xc3, 0x29, 0x4f, 0xa9, 0xaf, 0x43, 0xc8, 0x36, 0xb4,
-	0x32, 0x1a, 0x0a, 0xce, 0x96, 0x9f, 0x58, 0xa7, 0xf6, 0xd1, 0xe9, 0xeb, 0x20, 0x6f, 0x0e, 0xeb,
-	0xda, 0xf1, 0xe8, 0x0d, 0x9d, 0xea, 0x0b, 0x3f, 0x02, 0xeb, 0x35, 0x9f, 0x14, 0x4d, 0x47, 0x96,
-	0x32, 0xc8, 0x49, 0x46, 0x7f, 0xb9, 0xe3, 0x1a, 0x57, 0xef, 0xb8, 0xea, 0x7c, 0xab, 0x57, 0x28,
-	0x4c, 0x4f, 0x80, 0x5d, 0x21, 0x20, 0x2f, 0x65, 0xe1, 0x79, 0xf1, 0xd6, 0xa4, 0xce, 0xf1, 0x59,
-	0x78, 0x4e, 0x7d, 0xf4, 0xcb, 0x87, 0x55, 0x54, 0x83, 0x72, 0xf5, 0x77, 0x14, 0xf0, 0xef, 0x45,
-	0x66, 0x2e, 0x2f, 0x32, 0x8f, 0xc3, 0xda, 0x31, 0x7b, 0x45, 0xc3, 0x24, 0x7f, 0x35, 0x57, 0xa9,
-	0x3f, 0x4c, 0xde, 0xdd, 0x25, 0x79, 0xcb, 0x35, 0x54, 0x66, 0xad, 0x0b, 0x3c, 0x9a, 0x42, 0xb7,
-	0xfc, 0x7d, 0x27, 0x36, 0xb4, 0xa5, 0x11, 0x1c, 0xa7, 0xce, 0x0a, 0xb9, 0x0e, 0xeb, 0x68, 0xec,
-	0xc7, 0x62, 0xca, 0x19, 0xa3, 0xd3, 0x9c, 0x46, 0x8e, 0x41, 0x1c, 0x58, 0x45, 0x58, 0xab, 0xed,
-	0x34, 0x08, 0x81, 0x3e, 0x22, 0x47, 0xfc, 0x7c, 0x22, 0x72, 0xce, 0xa8, 0x63, 0x92, 0x55, 0xe8,
-	0x20, 0x76, 0x3f, 0x49, 0x1c, 0x6b, 0xf4, 0x35, 0x74, 0x8a, 0x45, 0x45, 0x7a, 0xd0, 0x95, 0xe7,
-	0xe0, 0xd9, 0x8b, 0x6f, 0xa8, 0xb3, 0x42, 0xd6, 0xc0, 0x46, 0xf3, 0x20, 0xcd, 0x43, 0x46, 0x1d,
-	0xa3, 0xf4, 0x1f, 0xde, 0x3f, 0xba, 0xef, 0x34, 0xe4, 0x75, 0x68, 0x1e, 0xb3, 0x33, 0xc6, 0xbf,
-	0x67, 0x8e, 0x39, 0xa2, 0x2a, 0xe0, 0x50, 0xff, 0xb8, 0xf4, 0xd1, 0xed, 0xd3, 0x30, 0xfa, 0x36,
-	0x8b, 0x73, 0x99, 0xb2, 0xc8, 0xf0, 0x78, 0x96, 0x24, 0x8e, 0x51, 0xde, 0xf0, 0x20, 0xe3, 0x67,
-	0x94, 0x55, 0x52, 0x16, 0x0c, 0xcc, 0x32, 0xcb, 0x82, 0x81, 0x35, 0x4a, 0xc0, 0xae, 0xfc, 0x98,
-	0x91, 0x0d, 0x70, 0x94, 0x59, 0xbb, 0x6a, 0xad, 0x08, 0x2a, 0x2e, 0x5b, 0x87, 0x9e, 0x06, 0xca,
-	0xeb, 0x16, 0xd0, 0x21, 0x0d, 0x13, 0x1a, 0x39, 0xa6, 0xac, 0x40, 0x43, 0xb8, 0xd8, 0x1c, 0x6b,
-	0x74, 0x04, 0xb0, 0x58, 0xfd, 0xe4, 0x1a, 0xac, 0xa1, 0x55, 0xbb, 0xab, 0xaf, 0x43, 0x10, 0x74,
-	0x0c, 0x59, 0xb4, 0xb2, 0x1f, 0xf2, 0x24, 0x09, 0x53, 0x21, 0x9f, 0xa2, 0x07, 0x5d, 0x85, 0x49,
-	0xdd, 0xcd, 0xd1, 0x18, 0x7a, 0xb5, 0xcd, 0x29, 0x6b, 0x29, 0x80, 0x60, 0xcc, 0xe2, 0xdc, 0x59,
-	0x91, 0x69, 0x4a, 0x68, 0x9f, 0xc7, 0xec, 0x54, 0xb1, 0xa8, 0x60, 0xf2, 0x91, 0x47, 0xf7, 0xa0,
-	0x57, 0x9b, 0x50, 0xf9, 0x9d, 0x06, 0x0a, 0xaa, 0x58, 0x62, 0x81, 0x1d, 0x3c, 0x77, 0x8c, 0xd1,
-	0x77, 0xb0, 0x5a, 0xdd, 0x85, 0x92, 0x77, 0xe1, 0xd7, 0xb7, 0xdf, 0x80, 0x6b, 0x55, 0x24, 0x78,
-	0x1c, 0xc6, 0x09, 0xb6, 0xd9, 0x7a, 0x79, 0x9f, 0xae, 0xaa, 0x51, 0xfd, 0x1a, 0x8b, 0x32, 0x47,
-	0x3b, 0x00, 0x8b, 0xf9, 0xc3, 0x87, 0x56, 0x93, 0x27, 0x1f, 0x53, 0xf7, 0x96, 0x02, 0x64, 0x2f,
-	0x3a, 0xc6, 0x68, 0xb7, 0x32, 0x5d, 0x9a, 0x86, 0x6a, 0x86, 0x45, 0x83, 0xaf, 0x10, 0x80, 0x96,
-	0x26, 0x64, 0x3c, 0x70, 0x7e, 0x7b, 0xb7, 0x65, 0xfc, 0xfe, 0x6e, 0xcb, 0xf8, 0xe3, 0xdd, 0x96,
-	0xf1, 0xe3, 0x9f, 0x5b, 0x2b, 0x93, 0x16, 0xfe, 0x75, 0xbf, 0xf7, 0x4f, 0x00, 0x00, 0x00, 0xff,
-	0xff, 0x06, 0x5e, 0x68, 0x3f, 0xe8, 0x0b, 0x00, 0x00,
-}

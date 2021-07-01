@@ -154,11 +154,14 @@ message OfflinePrepareParams {
 }
 
 message OfflineExecParams {
-  // If len(jobs) > 1, jobs[0] must be a zbuf offline job,
-  // and jobs[i] (i >= 1) must be jobs[0]'s sons.
-  repeated metapb.OfflineJob jobs = 1;
-  repeated metapb.Extent exts = 2;
+  OfflineJob zBuf_Job = 1;
+  repeated OfflineDiskExecParams disk_job = 2;
   uint64 version = 3;
+}
+
+message OfflineDiskExecParams {
+  metapb.OfflineJob job = 1;
+  repeated metapb.Extent exts = 2;
 }
 
 enum OfflineState {
