@@ -63,8 +63,9 @@ message ExtParams {
   uint32 version = 1; // ext_version.
   // It's the estimated size of this extent for keeper ensuring a disk having enough free space.
   // If zero, STM will invoke function in zaipkg/extutil to calculate the size.
-  uint64 size = 2;
-  bytes params = 3; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
+  uint64 disk_size = 2;
+  uint64 ext_size = 3;
+  bytes params = 4; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
 }
 
 message ExtV1Params {
