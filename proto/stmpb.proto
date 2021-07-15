@@ -29,16 +29,15 @@ message STM {
   map<uint32, metapb.Group> groups = 9;
 
   map<uint64, metapb.OfflineJob> offlines = 10;
-  map<uint64, uint32> clones = 11;  // clone_job_id:group_id, for monitor.
-  uint64 next_job_id = 12;
+  uint64 next_job_id = 11;
 
-  map<uint32, ExtParams> ext_params = 13; // ext_version:params. Each box will have fixed params for every extent version.
-  uint32 replicas = 14;
+  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
+  uint32 replicas = 13;
 
   // zbuf:disk:extents pair.
   //
   // This inverted index helping for searching extents belong to device faster.
-  map<string, DiskExtent> device_exts = 15;
+  map<string, DiskExtent> device_exts = 14;
 }
 
 message DiskExtent {
