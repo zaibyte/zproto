@@ -37,6 +37,7 @@ service KEEPER {
 
     rpc DeleteObjs(DeleteObjsRequest) returns (ResponseHeader) {}
     rpc GetPutPolicy(RequestHeader) returns (GetPutPolicyResponse) {}
+    rpc GetZBufParams(RequestHeader) returns (GetZBufParamsResponse) {}
 }
 
 message RequestHeader {
@@ -181,6 +182,11 @@ message PutPolicy  {
 message GetPutPolicyResponse {
     ResponseHeader header = 1;
     repeated PutPolicy policies = 2;
+}
+
+message GetZBufParamsResponse {
+    ResponseHeader header = 1;
+    stmpb.ZBufParams params = 2;
 }
 
 message CleanRequest {
