@@ -77,6 +77,7 @@ message Extent {
   string instance_id = 6;
   int64 last_update = 7;
   CloneJob clone_job = 8;
+  bool created = 9;
 }
 
 enum ExtentState {
