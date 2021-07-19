@@ -38,6 +38,8 @@ message STM {
   //
   // This inverted index helping for searching extents belong to device faster.
   map<string, DiskExtent> device_exts = 14;
+
+  map<uint64, uint64> clone_oids = 15; // clone_job_id : oids_oid. For oids_oid created, passing oids_oid to clone job dst.
 }
 
 message DiskExtent {
