@@ -40,6 +40,7 @@ message STM {
   map<string, DiskExtent> device_exts = 14;
 
   map<uint64, uint64> clone_oids = 15; // clone_job_id : oids_oid. For oids_oid created, passing oids_oid to clone job dst.
+  map<uint64, uint64> clone_total = 16; // clone_job_id : total. For oids_oid created, passing total to clone job dst.
 }
 
 message DiskExtent {
