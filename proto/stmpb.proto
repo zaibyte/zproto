@@ -15,32 +15,30 @@ message STM {
   // Only use version when the there may be a race in updating process.
   uint64 version = 1;
 
-  uint64 box_id = 2;
+  uint64 cluster_id = 2;  // Raft cluster_id, usually be same as box_id.
+  uint64 node_id = 3; //  Raft node_id in cluster.
 
-  uint64 cluster_id = 3;  // Raft cluster_id, usually be same as box_id.
-  uint64 node_id = 4; //  Raft node_id in cluster.
+  map<uint64, string> keepers = 4;  // raft_node_id:keeper_address
 
-  map<uint64, string> keepers = 5;  // raft_node_id:keeper_address
+  map<string, metapb.ZBuf> zbufs = 5;
 
-  map<string, metapb.ZBuf> zbufs = 6;
+  uint32 last_group_id = 6;
+  bytes group_ids_bitmap = 7;
+  map<uint32, metapb.Group> groups = 8;
 
-  uint32 last_group_id = 7;
-  bytes group_ids_bitmap = 8;
-  map<uint32, metapb.Group> groups = 9;
+  map<uint64, metapb.OfflineJob> offlines = 9;
+  uint64 next_job_id = 10;
 
-  map<uint64, metapb.OfflineJob> offlines = 10;
-  uint64 next_job_id = 11;
-
-  map<uint32, ExtParams> ext_params = 12; // ext_version:params. Each box will have fixed params for every extent version.
-  uint32 replicas = 13;
+  map<uint32, ExtParams> ext_params = 11; // ext_version:params. Each box will have fixed params for every extent version.
+  uint32 replicas = 12;
 
   // zbuf:disk:extents pair.
   //
   // This inverted index helping for searching extents belong to device faster.
-  map<string, DiskExtent> device_exts = 14;
+  map<string, DiskExtent> device_exts = 13;
 
-  map<uint64, uint64> clone_oids = 15; // clone_job_id : oids_oid. For oids_oid created, passing oids_oid to clone job dst.
-  map<uint64, uint64> clone_total = 16; // clone_job_id : total. For oids_oid created, passing total to clone job dst.
+  map<uint64, uint64> clone_oids = 14; // clone_job_id : oids_oid. For oids_oid created, passing oids_oid to clone job dst.
+  map<uint64, uint64> clone_total = 15; // clone_job_id : total. For oids_oid created, passing total to clone job dst.
 }
 
 message DiskExtent {
