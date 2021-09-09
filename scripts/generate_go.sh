@@ -19,8 +19,8 @@ GO_PREFIX_PATH=g.tesamc.com/IT/zproto/pkg
 export PATH=$ZPROTO_ROOT/_tools/bin:$GOPATH/bin:$PATH
 
 echo "install tools..."
-go get golang.org/x/tools/cmd/goimports@v0.0.0-20210106214847-113979e3529a
-go get github.com/gogo/protobuf/protoc-gen-gofast@v1.3.2
+go install golang.org/x/tools/cmd/goimports@v0.0.0-20210106214847-113979e3529a
+go install github.com/gogo/protobuf/protoc-gen-gofast@v1.3.2
 echo "install tools done"
 
 function collect() {
