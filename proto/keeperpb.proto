@@ -41,20 +41,16 @@ service KEEPER {
 }
 
 message RequestHeader {
-    // box_id is the Keeper's box id.
-    uint64 box_id = 1;
     // cluster_id is the ID of the cluster which be sent to.
-    uint64 cluster_id = 2;
+    uint64 cluster_id = 1;
     // sender_id is the ID of the sender server instance id.
-    string sender_id = 3;
+    string sender_id = 2;
 }
 
 message ResponseHeader {
-    // box_id is the Keeper's box id.
-    uint64 box_id = 1;
     // cluster_id is the ID of the cluster which sent the response.
-    uint64 cluster_id = 2;
-    Error error = 3;
+    uint64 cluster_id = 1;
+    Error error = 2;
 }
 
 message GetMemberResponse {
