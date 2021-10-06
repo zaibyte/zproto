@@ -17,7 +17,9 @@ message DBBoot {
   uint32 id = 1;
   DBState state = 2;
   DBEngine engine = 3;
-  uint32 engine_state = 4;  // Every engine must use an uint32 to describe all states.
+  // Every engine must use an uint32 to describe all states.
+  // Every engine has its own design of states.
+  uint32 engine_state = 4;
   string path = 5;
 }
 
@@ -26,7 +28,7 @@ enum DBState {
   // When disk is broken, all database on it will be broken.
   DB_Broken = 1;
   // When it's sealed, no more data could be written:
-  // 1. disk full
+  // 1. disk full (in present, disk full won't cause sealed but just return disk full error, because space will be released after compaction or other operation)
   // 2. manually seal
   DB_Sealed = 2;
   DB_Removed = 3; // Has been marked removed, files belong to this database could be entirely removed from local file system safely.

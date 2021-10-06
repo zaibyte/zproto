@@ -31,7 +31,7 @@ const (
 	// When disk is broken, all database on it will be broken.
 	DBState_DB_Broken DBState = 1
 	// When it's sealed, no more data could be written:
-	// 1. disk full
+	// 1. disk full (in present, disk full won't cause sealed but just return disk full error, because space will be released after compaction or other operation)
 	// 2. manually seal
 	DBState_DB_Sealed  DBState = 2
 	DBState_DB_Removed DBState = 3
@@ -131,9 +131,11 @@ func (m *KeeperBoot) GetDbBootPaths() map[uint32]string {
 }
 
 type DBBoot struct {
-	Id                   uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	State                DBState  `protobuf:"varint,2,opt,name=state,proto3,enum=zmatrixpb.DBState" json:"state,omitempty"`
-	Engine               DBEngine `protobuf:"varint,3,opt,name=engine,proto3,enum=zmatrixpb.DBEngine" json:"engine,omitempty"`
+	Id     uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	State  DBState  `protobuf:"varint,2,opt,name=state,proto3,enum=zmatrixpb.DBState" json:"state,omitempty"`
+	Engine DBEngine `protobuf:"varint,3,opt,name=engine,proto3,enum=zmatrixpb.DBEngine" json:"engine,omitempty"`
+	// Every engine must use an uint32 to describe all states.
+	// Every engine has its own design of states.
 	EngineState          uint32   `protobuf:"varint,4,opt,name=engine_state,json=engineState,proto3" json:"engine_state,omitempty"`
 	Path                 string   `protobuf:"bytes,5,opt,name=path,proto3" json:"path,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
