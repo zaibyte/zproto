@@ -37,3 +37,7 @@ enum DBState {
  enum DBEngine {
   DB_Engine_Neo = 0;
  }
+
+ enum DBNeoState {
+  Neo_Normal = 0;
+ }
