@@ -81,85 +81,11 @@ func (DBEngine) EnumDescriptor() ([]byte, []int) {
 	return fileDescriptor_8cb842218e2caefd, []int{1}
 }
 
-type DBNeoState int32
-
-const (
-	DBNeoState_Neo_Normal DBNeoState = 0
-)
-
-var DBNeoState_name = map[int32]string{
-	0: "Neo_Normal",
-}
-
-var DBNeoState_value = map[string]int32{
-	"Neo_Normal": 0,
-}
-
-func (x DBNeoState) String() string {
-	return proto.EnumName(DBNeoState_name, int32(x))
-}
-
-func (DBNeoState) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_8cb842218e2caefd, []int{2}
-}
-
-// KeeperBoot maintain database_id and its boot path.
-// Separate database for reducing concurrency conflict.
-type KeeperBoot struct {
-	DbBootPaths          map[uint32]string `protobuf:"bytes,1,rep,name=db_boot_paths,json=dbBootPaths,proto3" json:"db_boot_paths,omitempty" protobuf_key:"varint,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
-	XXX_NoUnkeyedLiteral struct{}          `json:"-"`
-	XXX_unrecognized     []byte            `json:"-"`
-	XXX_sizecache        int32             `json:"-"`
-}
-
-func (m *KeeperBoot) Reset()         { *m = KeeperBoot{} }
-func (m *KeeperBoot) String() string { return proto.CompactTextString(m) }
-func (*KeeperBoot) ProtoMessage()    {}
-func (*KeeperBoot) Descriptor() ([]byte, []int) {
-	return fileDescriptor_8cb842218e2caefd, []int{0}
-}
-func (m *KeeperBoot) XXX_Unmarshal(b []byte) error {
-	return m.Unmarshal(b)
-}
-func (m *KeeperBoot) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	if deterministic {
-		return xxx_messageInfo_KeeperBoot.Marshal(b, m, deterministic)
-	} else {
-		b = b[:cap(b)]
-		n, err := m.MarshalToSizedBuffer(b)
-		if err != nil {
-			return nil, err
-		}
-		return b[:n], nil
-	}
-}
-func (m *KeeperBoot) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_KeeperBoot.Merge(m, src)
-}
-func (m *KeeperBoot) XXX_Size() int {
-	return m.Size()
-}
-func (m *KeeperBoot) XXX_DiscardUnknown() {
-	xxx_messageInfo_KeeperBoot.DiscardUnknown(m)
-}
-
-var xxx_messageInfo_KeeperBoot proto.InternalMessageInfo
-
-func (m *KeeperBoot) GetDbBootPaths() map[uint32]string {
-	if m != nil {
-		return m.DbBootPaths
-	}
-	return nil
-}
-
 type DBBoot struct {
-	Id     uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	State  DBState  `protobuf:"varint,2,opt,name=state,proto3,enum=zmatrixpb.DBState" json:"state,omitempty"`
-	Engine DBEngine `protobuf:"varint,3,opt,name=engine,proto3,enum=zmatrixpb.DBEngine" json:"engine,omitempty"`
-	// Every engine must use an uint32 to describe all states.
-	// Every engine has its own design of states.
-	EngineState          uint32   `protobuf:"varint,4,opt,name=engine_state,json=engineState,proto3" json:"engine_state,omitempty"`
-	Path                 string   `protobuf:"bytes,5,opt,name=path,proto3" json:"path,omitempty"`
+	Id                   uint32   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	State                DBState  `protobuf:"varint,2,opt,name=state,proto3,enum=zmatrixpb.DBState" json:"state,omitempty"`
+	Engine               DBEngine `protobuf:"varint,3,opt,name=engine,proto3,enum=zmatrixpb.DBEngine" json:"engine,omitempty"`
+	Path                 string   `protobuf:"bytes,4,opt,name=path,proto3" json:"path,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -169,7 +95,7 @@ func (m *DBBoot) Reset()         { *m = DBBoot{} }
 func (m *DBBoot) String() string { return proto.CompactTextString(m) }
 func (*DBBoot) ProtoMessage()    {}
 func (*DBBoot) Descriptor() ([]byte, []int) {
-	return fileDescriptor_8cb842218e2caefd, []int{1}
+	return fileDescriptor_8cb842218e2caefd, []int{0}
 }
 func (m *DBBoot) XXX_Unmarshal(b []byte) error {
 	return m.Unmarshal(b)
@@ -219,13 +145,6 @@ func (m *DBBoot) GetEngine() DBEngine {
 	return DBEngine_DB_Engine_Neo
 }
 
-func (m *DBBoot) GetEngineState() uint32 {
-	if m != nil {
-		return m.EngineState
-	}
-	return 0
-}
-
 func (m *DBBoot) GetPath() string {
 	if m != nil {
 		return m.Path
@@ -236,84 +155,30 @@ func (m *DBBoot) GetPath() string {
 func init() {
 	proto.RegisterEnum("zmatrixpb.DBState", DBState_name, DBState_value)
 	proto.RegisterEnum("zmatrixpb.DBEngine", DBEngine_name, DBEngine_value)
-	proto.RegisterEnum("zmatrixpb.DBNeoState", DBNeoState_name, DBNeoState_value)
-	proto.RegisterType((*KeeperBoot)(nil), "zmatrixpb.KeeperBoot")
-	proto.RegisterMapType((map[uint32]string)(nil), "zmatrixpb.KeeperBoot.DbBootPathsEntry")
 	proto.RegisterType((*DBBoot)(nil), "zmatrixpb.DBBoot")
 }
 
 func init() { proto.RegisterFile("zmatrixpb.proto", fileDescriptor_8cb842218e2caefd) }
 
 var fileDescriptor_8cb842218e2caefd = []byte{
-	// 374 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x5c, 0x91, 0xb1, 0x8e, 0xd3, 0x40,
-	0x10, 0x86, 0xbd, 0x76, 0x12, 0xc8, 0x24, 0x36, 0xcb, 0x92, 0xc2, 0x8a, 0xc0, 0x0a, 0x29, 0x90,
-	0x15, 0xa4, 0x20, 0x85, 0x06, 0x51, 0x50, 0xac, 0x9c, 0x02, 0x90, 0x2c, 0xe4, 0x14, 0x94, 0x2b,
-	0x5b, 0x1e, 0x05, 0x2b, 0x89, 0xd7, 0x72, 0x96, 0x88, 0xf0, 0x24, 0x79, 0x02, 0x9e, 0x85, 0xf2,
-	0x1e, 0xe1, 0x94, 0x7b, 0x91, 0x93, 0x77, 0x7d, 0x97, 0xbb, 0xab, 0xfc, 0xcf, 0x3f, 0xdf, 0xcc,
-	0xfc, 0xf2, 0xc2, 0x8b, 0xbf, 0xbb, 0x54, 0xd5, 0xc5, 0x9f, 0x2a, 0x9b, 0x57, 0xb5, 0x54, 0x92,
-	0xf5, 0xef, 0x8d, 0xf1, 0x68, 0x2d, 0xd7, 0x52, 0xbb, 0x1f, 0x1a, 0x65, 0x80, 0xe9, 0x89, 0x00,
-	0x7c, 0x47, 0xac, 0xb0, 0xe6, 0x52, 0x2a, 0xf6, 0x0d, 0xdc, 0x3c, 0x13, 0x99, 0x94, 0x4a, 0x54,
-	0xa9, 0xfa, 0xb5, 0xf7, 0xc9, 0xc4, 0x09, 0x07, 0x8b, 0x77, 0xf3, 0xcb, 0xe2, 0x0b, 0x3d, 0x8f,
-	0xb2, 0xe6, 0xf3, 0xa3, 0x01, 0x97, 0xa5, 0xaa, 0x8f, 0xc9, 0x20, 0xbf, 0x38, 0xe3, 0x2f, 0x40,
-	0x9f, 0x02, 0x8c, 0x82, 0xb3, 0xc1, 0xa3, 0x4f, 0x26, 0x24, 0x74, 0x93, 0x46, 0xb2, 0x11, 0x74,
-	0x0f, 0xe9, 0xf6, 0x37, 0xfa, 0xf6, 0x84, 0x84, 0xfd, 0xc4, 0x14, 0x9f, 0xed, 0x4f, 0x64, 0xfa,
-	0x8f, 0x40, 0x2f, 0xe2, 0x3a, 0x96, 0x07, 0x76, 0x91, 0xb7, 0x53, 0x76, 0x91, 0xb3, 0x10, 0xba,
-	0x7b, 0x95, 0x2a, 0x33, 0xe4, 0x2d, 0xd8, 0x83, 0x78, 0x11, 0x5f, 0x35, 0x9d, 0xc4, 0x00, 0xec,
-	0x3d, 0xf4, 0xb0, 0x5c, 0x17, 0x25, 0xfa, 0x8e, 0x46, 0x5f, 0x3d, 0x42, 0x97, 0xba, 0x95, 0xb4,
-	0x08, 0x7b, 0x0b, 0x43, 0xa3, 0x84, 0xd9, 0xde, 0xd1, 0x07, 0x07, 0xc6, 0xd3, 0x6b, 0x19, 0x83,
-	0x4e, 0xf3, 0x63, 0xfc, 0xae, 0x4e, 0xab, 0xf5, 0xec, 0x2b, 0x3c, 0x6b, 0xaf, 0x32, 0x0a, 0xc3,
-	0x88, 0x8b, 0x04, 0xd3, 0xfc, 0x67, 0x5d, 0x28, 0xa4, 0x16, 0x73, 0xa1, 0x1f, 0x71, 0xc1, 0x6b,
-	0xb9, 0xc1, 0x92, 0x92, 0xb6, 0x5c, 0x61, 0xba, 0xc5, 0x9c, 0xda, 0xcc, 0x03, 0xd0, 0xfc, 0x4e,
-	0x1e, 0x30, 0xa7, 0xce, 0xec, 0x0d, 0x3c, 0xbf, 0x4b, 0xc5, 0x5e, 0x82, 0x1b, 0x71, 0x61, 0x0a,
-	0x11, 0xa3, 0xa4, 0xd6, 0xec, 0x75, 0x83, 0xc7, 0x28, 0xcd, 0x31, 0x0f, 0x20, 0x46, 0x29, 0x62,
-	0x59, 0xef, 0xd2, 0x2d, 0xb5, 0x38, 0xfd, 0x7f, 0x0e, 0xc8, 0xd5, 0x39, 0x20, 0xd7, 0xe7, 0x80,
-	0x9c, 0x6e, 0x02, 0x2b, 0xeb, 0xe9, 0x47, 0xfe, 0x78, 0x1b, 0x00, 0x00, 0xff, 0xff, 0xec, 0xd4,
-	0x3e, 0x3c, 0x18, 0x02, 0x00, 0x00,
-}
-
-func (m *KeeperBoot) Marshal() (dAtA []byte, err error) {
-	size := m.Size()
-	dAtA = make([]byte, size)
-	n, err := m.MarshalToSizedBuffer(dAtA[:size])
-	if err != nil {
-		return nil, err
-	}
-	return dAtA[:n], nil
-}
-
-func (m *KeeperBoot) MarshalTo(dAtA []byte) (int, error) {
-	size := m.Size()
-	return m.MarshalToSizedBuffer(dAtA[:size])
-}
-
-func (m *KeeperBoot) MarshalToSizedBuffer(dAtA []byte) (int, error) {
-	i := len(dAtA)
-	_ = i
-	var l int
-	_ = l
-	if m.XXX_unrecognized != nil {
-		i -= len(m.XXX_unrecognized)
-		copy(dAtA[i:], m.XXX_unrecognized)
-	}
-	if len(m.DbBootPaths) > 0 {
-		for k := range m.DbBootPaths {
-			v := m.DbBootPaths[k]
-			baseI := i
-			i -= len(v)
-			copy(dAtA[i:], v)
-			i = encodeVarintZmatrixpb(dAtA, i, uint64(len(v)))
-			i--
-			dAtA[i] = 0x12
-			i = encodeVarintZmatrixpb(dAtA, i, uint64(k))
-			i--
-			dAtA[i] = 0x8
-			i = encodeVarintZmatrixpb(dAtA, i, uint64(baseI-i))
-			i--
-			dAtA[i] = 0xa
-		}
-	}
-	return len(dAtA) - i, nil
+	// 258 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0x54, 0x90, 0xbf, 0x4a, 0xec, 0x40,
+	0x14, 0xc6, 0x33, 0xd9, 0xbd, 0xb9, 0xe6, 0x60, 0xe2, 0x78, 0xb4, 0x08, 0x82, 0x21, 0x58, 0x85,
+	0x15, 0x56, 0xd0, 0x37, 0x18, 0x62, 0x61, 0x63, 0x31, 0x5b, 0x58, 0x86, 0x59, 0xe6, 0x10, 0x07,
+	0xdd, 0x4c, 0x88, 0x83, 0x88, 0xad, 0x2f, 0xe1, 0x23, 0x59, 0xfa, 0x08, 0x12, 0x5f, 0x44, 0x76,
+	0x12, 0x15, 0xbb, 0xef, 0xcf, 0x8f, 0xef, 0xc0, 0x81, 0xbd, 0xe7, 0x8d, 0x72, 0xbd, 0x79, 0xea,
+	0xd6, 0xcb, 0xae, 0xb7, 0xce, 0x62, 0xfc, 0x13, 0x1c, 0x1d, 0x36, 0xb6, 0xb1, 0x3e, 0x3d, 0xdb,
+	0xaa, 0x11, 0x38, 0x79, 0x61, 0x10, 0x55, 0x42, 0x58, 0xeb, 0x30, 0x85, 0xd0, 0xe8, 0x8c, 0x15,
+	0xac, 0x4c, 0x64, 0x68, 0x34, 0x96, 0xf0, 0xef, 0xc1, 0x29, 0x47, 0x59, 0x58, 0xb0, 0x32, 0x3d,
+	0xc7, 0xe5, 0xef, 0x78, 0x25, 0x56, 0xdb, 0x46, 0x8e, 0x00, 0x9e, 0x42, 0x44, 0x6d, 0x63, 0x5a,
+	0xca, 0x66, 0x1e, 0x3d, 0xf8, 0x83, 0x5e, 0xfa, 0x4a, 0x4e, 0x08, 0x22, 0xcc, 0x3b, 0xe5, 0x6e,
+	0xb3, 0x79, 0xc1, 0xca, 0x58, 0x7a, 0xbd, 0xb8, 0x82, 0xff, 0xd3, 0x24, 0x72, 0xd8, 0xad, 0x44,
+	0x2d, 0x49, 0xe9, 0x9b, 0xde, 0x38, 0xe2, 0x01, 0x26, 0x10, 0x57, 0xa2, 0x16, 0xbd, 0xbd, 0xa3,
+	0x96, 0xb3, 0xc9, 0xae, 0x48, 0xdd, 0x93, 0xe6, 0x21, 0xa6, 0x00, 0x9e, 0xdf, 0xd8, 0x47, 0xd2,
+	0x7c, 0xb6, 0x38, 0x86, 0x9d, 0xef, 0x93, 0xb8, 0x0f, 0x49, 0x25, 0xea, 0xd1, 0xd4, 0xd7, 0x64,
+	0x79, 0x20, 0xf8, 0xdb, 0x90, 0xb3, 0xf7, 0x21, 0x67, 0x1f, 0x43, 0xce, 0x5e, 0x3f, 0xf3, 0x60,
+	0x1d, 0xf9, 0x47, 0x5c, 0x7c, 0x05, 0x00, 0x00, 0xff, 0xff, 0x03, 0x9c, 0xf4, 0x50, 0x3c, 0x01,
+	0x00, 0x00,
 }
 
 func (m *DBBoot) Marshal() (dAtA []byte, err error) {
@@ -345,12 +210,7 @@ func (m *DBBoot) MarshalToSizedBuffer(dAtA []byte) (int, error) {
 		copy(dAtA[i:], m.Path)
 		i = encodeVarintZmatrixpb(dAtA, i, uint64(len(m.Path)))
 		i--
-		dAtA[i] = 0x2a
-	}
-	if m.EngineState != 0 {
-		i = encodeVarintZmatrixpb(dAtA, i, uint64(m.EngineState))
-		i--
-		dAtA[i] = 0x20
+		dAtA[i] = 0x22
 	}
 	if m.Engine != 0 {
 		i = encodeVarintZmatrixpb(dAtA, i, uint64(m.Engine))
@@ -381,26 +241,6 @@ func encodeVarintZmatrixpb(dAtA []byte, offset int, v uint64) int {
 	dAtA[offset] = uint8(v)
 	return base
 }
-func (m *KeeperBoot) Size() (n int) {
-	if m == nil {
-		return 0
-	}
-	var l int
-	_ = l
-	if len(m.DbBootPaths) > 0 {
-		for k, v := range m.DbBootPaths {
-			_ = k
-			_ = v
-			mapEntrySize := 1 + sovZmatrixpb(uint64(k)) + 1 + len(v) + sovZmatrixpb(uint64(len(v)))
-			n += mapEntrySize + 1 + sovZmatrixpb(uint64(mapEntrySize))
-		}
-	}
-	if m.XXX_unrecognized != nil {
-		n += len(m.XXX_unrecognized)
-	}
-	return n
-}
-
 func (m *DBBoot) Size() (n int) {
 	if m == nil {
 		return 0
@@ -415,9 +255,6 @@ func (m *DBBoot) Size() (n int) {
 	}
 	if m.Engine != 0 {
 		n += 1 + sovZmatrixpb(uint64(m.Engine))
-	}
-	if m.EngineState != 0 {
-		n += 1 + sovZmatrixpb(uint64(m.EngineState))
 	}
 	l = len(m.Path)
 	if l > 0 {
@@ -434,170 +271,6 @@ func sovZmatrixpb(x uint64) (n int) {
 }
 func sozZmatrixpb(x uint64) (n int) {
 	return sovZmatrixpb(uint64((x << 1) ^ uint64((int64(x) >> 63))))
-}
-func (m *KeeperBoot) Unmarshal(dAtA []byte) error {
-	l := len(dAtA)
-	iNdEx := 0
-	for iNdEx < l {
-		preIndex := iNdEx
-		var wire uint64
-		for shift := uint(0); ; shift += 7 {
-			if shift >= 64 {
-				return ErrIntOverflowZmatrixpb
-			}
-			if iNdEx >= l {
-				return io.ErrUnexpectedEOF
-			}
-			b := dAtA[iNdEx]
-			iNdEx++
-			wire |= uint64(b&0x7F) << shift
-			if b < 0x80 {
-				break
-			}
-		}
-		fieldNum := int32(wire >> 3)
-		wireType := int(wire & 0x7)
-		if wireType == 4 {
-			return fmt.Errorf("proto: KeeperBoot: wiretype end group for non-group")
-		}
-		if fieldNum <= 0 {
-			return fmt.Errorf("proto: KeeperBoot: illegal tag %d (wire type %d)", fieldNum, wire)
-		}
-		switch fieldNum {
-		case 1:
-			if wireType != 2 {
-				return fmt.Errorf("proto: wrong wireType = %d for field DbBootPaths", wireType)
-			}
-			var msglen int
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return ErrIntOverflowZmatrixpb
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				msglen |= int(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-			if msglen < 0 {
-				return ErrInvalidLengthZmatrixpb
-			}
-			postIndex := iNdEx + msglen
-			if postIndex < 0 {
-				return ErrInvalidLengthZmatrixpb
-			}
-			if postIndex > l {
-				return io.ErrUnexpectedEOF
-			}
-			if m.DbBootPaths == nil {
-				m.DbBootPaths = make(map[uint32]string)
-			}
-			var mapkey uint32
-			var mapvalue string
-			for iNdEx < postIndex {
-				entryPreIndex := iNdEx
-				var wire uint64
-				for shift := uint(0); ; shift += 7 {
-					if shift >= 64 {
-						return ErrIntOverflowZmatrixpb
-					}
-					if iNdEx >= l {
-						return io.ErrUnexpectedEOF
-					}
-					b := dAtA[iNdEx]
-					iNdEx++
-					wire |= uint64(b&0x7F) << shift
-					if b < 0x80 {
-						break
-					}
-				}
-				fieldNum := int32(wire >> 3)
-				if fieldNum == 1 {
-					for shift := uint(0); ; shift += 7 {
-						if shift >= 64 {
-							return ErrIntOverflowZmatrixpb
-						}
-						if iNdEx >= l {
-							return io.ErrUnexpectedEOF
-						}
-						b := dAtA[iNdEx]
-						iNdEx++
-						mapkey |= uint32(b&0x7F) << shift
-						if b < 0x80 {
-							break
-						}
-					}
-				} else if fieldNum == 2 {
-					var stringLenmapvalue uint64
-					for shift := uint(0); ; shift += 7 {
-						if shift >= 64 {
-							return ErrIntOverflowZmatrixpb
-						}
-						if iNdEx >= l {
-							return io.ErrUnexpectedEOF
-						}
-						b := dAtA[iNdEx]
-						iNdEx++
-						stringLenmapvalue |= uint64(b&0x7F) << shift
-						if b < 0x80 {
-							break
-						}
-					}
-					intStringLenmapvalue := int(stringLenmapvalue)
-					if intStringLenmapvalue < 0 {
-						return ErrInvalidLengthZmatrixpb
-					}
-					postStringIndexmapvalue := iNdEx + intStringLenmapvalue
-					if postStringIndexmapvalue < 0 {
-						return ErrInvalidLengthZmatrixpb
-					}
-					if postStringIndexmapvalue > l {
-						return io.ErrUnexpectedEOF
-					}
-					mapvalue = string(dAtA[iNdEx:postStringIndexmapvalue])
-					iNdEx = postStringIndexmapvalue
-				} else {
-					iNdEx = entryPreIndex
-					skippy, err := skipZmatrixpb(dAtA[iNdEx:])
-					if err != nil {
-						return err
-					}
-					if (skippy < 0) || (iNdEx+skippy) < 0 {
-						return ErrInvalidLengthZmatrixpb
-					}
-					if (iNdEx + skippy) > postIndex {
-						return io.ErrUnexpectedEOF
-					}
-					iNdEx += skippy
-				}
-			}
-			m.DbBootPaths[mapkey] = mapvalue
-			iNdEx = postIndex
-		default:
-			iNdEx = preIndex
-			skippy, err := skipZmatrixpb(dAtA[iNdEx:])
-			if err != nil {
-				return err
-			}
-			if (skippy < 0) || (iNdEx+skippy) < 0 {
-				return ErrInvalidLengthZmatrixpb
-			}
-			if (iNdEx + skippy) > l {
-				return io.ErrUnexpectedEOF
-			}
-			m.XXX_unrecognized = append(m.XXX_unrecognized, dAtA[iNdEx:iNdEx+skippy]...)
-			iNdEx += skippy
-		}
-	}
-
-	if iNdEx > l {
-		return io.ErrUnexpectedEOF
-	}
-	return nil
 }
 func (m *DBBoot) Unmarshal(dAtA []byte) error {
 	l := len(dAtA)
@@ -686,25 +359,6 @@ func (m *DBBoot) Unmarshal(dAtA []byte) error {
 				}
 			}
 		case 4:
-			if wireType != 0 {
-				return fmt.Errorf("proto: wrong wireType = %d for field EngineState", wireType)
-			}
-			m.EngineState = 0
-			for shift := uint(0); ; shift += 7 {
-				if shift >= 64 {
-					return ErrIntOverflowZmatrixpb
-				}
-				if iNdEx >= l {
-					return io.ErrUnexpectedEOF
-				}
-				b := dAtA[iNdEx]
-				iNdEx++
-				m.EngineState |= uint32(b&0x7F) << shift
-				if b < 0x80 {
-					break
-				}
-			}
-		case 5:
 			if wireType != 2 {
 				return fmt.Errorf("proto: wrong wireType = %d for field Path", wireType)
 			}
