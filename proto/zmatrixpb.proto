@@ -11,7 +11,6 @@ message DBBoot {
   uint32 id = 1;
   DBState state = 2;
   DBEngine engine = 3;
-  string path = 4;
 }
 
 enum DBState {
