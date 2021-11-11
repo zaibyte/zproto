@@ -17,11 +17,9 @@ enum DBState {
   DB_ReadWrite = 0;
   // When disk is broken, all database on it will be broken.
   DB_Broken = 1;
-  // When it's sealed, no more data could be written:
-  // 1. disk full (in present, disk full won't cause sealed but just return disk full error, because space will be released after compaction or other operation)
-  // 2. manually seal
-  DB_Sealed = 2;
-  DB_Removed = 3; // Has been marked removed, files belong to this database could be entirely removed from local file system safely.
+  DB_Full = 2;
+  DB_Sealed = 3;    // When it's sealed, no more data could be written:
+  DB_Removed = 4; // Has been marked removed, files belong to this database could be entirely removed from local file system safely.
  }
 
  enum DBEngine {
