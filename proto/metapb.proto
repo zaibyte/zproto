@@ -1,11 +1,7 @@
 syntax = "proto3";
 package metapb;
 
-import "gogoproto/gogo.proto";
-
-option (gogoproto.sizer_all) = true;
-option (gogoproto.marshaler_all) = true;
-option (gogoproto.unmarshaler_all) = true;
+option go_package = "github.com/zaibyte/zproto/pkg/metapb;metapb";
 
 message InsZBuf {
   map<string, ZBuf> zbufs = 1;

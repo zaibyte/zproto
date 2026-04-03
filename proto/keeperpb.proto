@@ -1,13 +1,10 @@
 syntax = "proto3";
 package keeperpb;
 
-import "gogoproto/gogo.proto";
 import "metapb.proto";
 import "stmpb.proto";
 
-option (gogoproto.sizer_all) = true;
-option (gogoproto.marshaler_all) = true;
-option (gogoproto.unmarshaler_all) = true;
+option go_package = "github.com/zaibyte/zproto/pkg/keeperpb;keeperpb";
 
 service KEEPER {
 

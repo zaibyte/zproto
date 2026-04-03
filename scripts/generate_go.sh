@@ -1,62 +1,42 @@
 #!/usr/bin/env bash
 
-SCRIPTS_DIR=$(dirname "$0")
-source $SCRIPTS_DIR/common.sh
+set -euo pipefail
 
-push $SCRIPTS_DIR/..
-ZPROTO_ROOT=`pwd`
-pop
+SCRIPTS_DIR=$(cd "$(dirname "$0")" && pwd)
+ZPROTO_ROOT=$(cd "$SCRIPTS_DIR/.." && pwd)
+PROTO_DIR="$ZPROTO_ROOT/proto"
+INCLUDE_DIR="$ZPROTO_ROOT/include"
+MODULE_PATH="github.com/zaibyte/zproto"
+ENABLE_GRPC_GATEWAY="${ENABLE_GRPC_GATEWAY:-0}"
 
-PROGRAM=$(basename "$0")
-GOPATH=$(go env GOPATH)
-
-if [ -z $GOPATH ]; then
-    printf "Error: the environment variable GOPATH is not set, please set it before running %s\n" $PROGRAM > /dev/stderr
-    exit 1
-fi
-
-GO_PREFIX_PATH=g.tesamc.com/IT/zproto/pkg
-export PATH=$ZPROTO_ROOT/_tools/bin:$GOPATH/bin:$PATH
+export PATH="$(go env GOPATH)/bin:$PATH"
 
 echo "install tools..."
-go install golang.org/x/tools/cmd/goimports@v0.0.0-20210106214847-113979e3529a
-go install github.com/gogo/protobuf/protoc-gen-gofast@v1.3.2
+go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.10
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.5.1
+if [ "$ENABLE_GRPC_GATEWAY" = "1" ]; then
+    go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@v2.27.2
+fi
 echo "install tools done"
 
-function collect() {
-    file=$(basename $1)
-    base_name=$(basename $file ".proto")
-    mkdir -p ../pkg/$base_name
-    if [ -z $GO_OUT_M ]; then
-        GO_OUT_M="M$file=$GO_PREFIX_PATH/$base_name"
-    else
-        GO_OUT_M="$GO_OUT_M,M$file=$GO_PREFIX_PATH/$base_name"
-    fi
-}
-
-cd proto
-for file in `ls *.proto`
-    do
-    collect $file
-done
+rm -rf "$ZPROTO_ROOT/pkg"
+mkdir -p "$ZPROTO_ROOT/pkg"
 
 echo "generate go code..."
-ret=0
+protoc \
+  -I"$PROTO_DIR" \
+  -I"$INCLUDE_DIR" \
+  --go_out="$ZPROTO_ROOT" \
+  --go_opt=module="$MODULE_PATH" \
+  --go-grpc_out="$ZPROTO_ROOT" \
+  --go-grpc_opt=module="$MODULE_PATH",require_unimplemented_servers=false \
+  "$PROTO_DIR"/*.proto
 
-function gen() {
-    base_name=$(basename $1 ".proto")
-    protoc -I.:../include --grpc-gateway_out=logtostderr=true:../pkg/$base_name --gofast_out=plugins=grpc,$GO_OUT_M:../pkg/$base_name $1 || ret=$?
-    cd ../pkg/$base_name
-    sed_inplace -E 's/import _ \"gogoproto\"//g' *.pb*.go
-    sed_inplace -E 's/import fmt \"fmt\"//g' *.pb*.go
-    sed_inplace -E 's/import io \"io\"//g' *.pb*.go
-    sed_inplace -E 's/import math \"math\"//g' *.pb*.go
-    goimports -w *.pb*.go
-    cd ../../proto
-}
-
-for file in `ls *.proto`
-    do
-    gen $file
-done
-exit $ret
+if [ "$ENABLE_GRPC_GATEWAY" = "1" ]; then
+  protoc \
+    -I"$PROTO_DIR" \
+    -I"$INCLUDE_DIR" \
+    --grpc-gateway_out="$ZPROTO_ROOT" \
+    --grpc-gateway_opt=module="$MODULE_PATH",generate_unbound_methods=true \
+    "$PROTO_DIR"/keeperpb.proto
+fi

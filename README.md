@@ -4,28 +4,29 @@ Protocol buffer files for Zai & ZaiFS
 # Dependencies
 
 * Go
-* Protoc 3.8.0
+* `protoc` (3.21+ recommended)
+* Go plugins (installed automatically by `make`):
+  * `protoc-gen-go`
+  * `protoc-gen-go-grpc`
+  * Optional: `protoc-gen-grpc-gateway` (set `ENABLE_GRPC_GATEWAY=1`)
 
 # Usage
 
 + Write your own protocol file in proto folder.
-+ Run `make` to generate go code.
-    We generate all go codes in pkg folder.
-+ Update the dependent projects.
++ Add `go_package` in each proto, for example:
 
-# Multiple `protoc` Versions
-
-If you need to override your version of `protoc` because you have a later version you can install the correct version like so:
-
-```bash
-PROTOC_VERSION=3.8.0
-case `uname` in
-  'Darwin') export OS='osx';; 
-  'Linux') export OS='linux';;
-esac
-curl -L https://github.com/google/protobuf/releases/download/v$PROTOC_VERSION/protoc-$PROTOC_VERSION-$OS-x86_64.zip -o protoc.zip &&\
-unzip protoc.zip -d protoc &&\
-rm protoc.zip
+```proto
+option go_package = "github.com/zaibyte/zproto/pkg/keeperpb;keeperpb";
 ```
 
-Then you can run `PATH="$(pwd)/protoc/bin:$PATH" make`
++ Run `make` to generate Go code.
+  We generate all Go code in `pkg/`.
++ Update the dependent projects.
+
+# Optional: Generate grpc-gateway
+
+Gateway code generation is disabled by default to keep dependencies minimal.
+
+```bash
+ENABLE_GRPC_GATEWAY=1 make
+```

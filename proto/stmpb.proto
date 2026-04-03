@@ -1,12 +1,9 @@
 syntax = "proto3";
 package stmpb;
 
-import "gogoproto/gogo.proto";
 import "metapb.proto";
 
-option (gogoproto.sizer_all) = true;
-option (gogoproto.marshaler_all) = true;
-option (gogoproto.unmarshaler_all) = true;
+option go_package = "github.com/zaibyte/zproto/pkg/stmpb;stmpb";
 
 // STM is keeper's memory state machine structure.
 // It's the version 1 State Machine.
@@ -68,7 +65,7 @@ message ExtParams {
   bytes params = 4; // The bytes will be passed to zbuf creator for creating extent. The creator will unmarshal it by itself.
 }
 
-message ExtV1Params {
+message ExtV1Params { // All derivatives of ext.v1 are using the same params structure.
   uint64 segment_size = 1;
 }
 

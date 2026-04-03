@@ -1,11 +1,7 @@
 syntax = "proto3";
 package zmatrixpb;
 
-import "gogoproto/gogo.proto";
-
-option (gogoproto.sizer_all) = true;
-option (gogoproto.marshaler_all) = true;
-option (gogoproto.unmarshaler_all) = true;
+option go_package = "github.com/zaibyte/zproto/pkg/zmatrixpb;zmatrixpb";
 
 message DBBoot {
   uint32 id = 1;
@@ -14,7 +10,7 @@ message DBBoot {
 }
 
 enum DBState {
-  DB_ReadWrite = 0;
+  DB_ReadWrite = 0; // TODO Should I start from Unknown state? When get state failed, return unknown state.
   // When disk is broken, all database on it will be broken.
   DB_Broken = 1;
   DB_Full = 2;
